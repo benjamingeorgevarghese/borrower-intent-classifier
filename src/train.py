@@ -26,6 +26,7 @@ from torch.utils.data import DataLoader
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
                           get_linear_schedule_with_warmup)
 
+from baseline import make_model as make_tfidf
 from build_dataset import LABELS, ROOT
 from evaluate import extra_test_sets, load_challenge, load_jsonl, mistakes, score, write_result
 
@@ -96,13 +97,37 @@ def batches(rows: List[Dict], tokenizer, max_len: int, batch_size: int, shuffle:
 
 
 @torch.no_grad()
-def predict(model, tokenizer, rows: List[Dict], max_len: int, batch_size: int = 64) -> List[str]:
+def predict_proba(model, tokenizer, rows: List[Dict], max_len: int, batch_size: int = 64) -> np.ndarray:
     model.eval()
     out = []
     for batch in batches(rows, tokenizer, max_len, batch_size, shuffle=False, seed=0):
         batch.pop("labels", None)
-        out += [LABELS[i] for i in model(**batch).logits.argmax(-1).tolist()]
+        out.append(model(**batch).logits.softmax(-1).numpy())
+    return np.concatenate(out)
+
+
+def predict(model, tokenizer, rows: List[Dict], max_len: int) -> List[str]:
+    return to_labels(predict_proba(model, tokenizer, rows, max_len))
+
+
+def to_labels(probs: np.ndarray) -> List[str]:
+    return [LABELS[i] for i in probs.argmax(-1)]
+
+
+def tfidf_proba(tfidf, rows: List[Dict]) -> np.ndarray:
+    """TF-IDF probabilities with columns in LABELS order."""
+    p = tfidf.predict_proba([r["text"] for r in rows])
+    out = np.zeros((len(rows), len(LABELS)))
+    for j, label in enumerate(tfidf.classes_):
+        out[:, LABELS.index(label)] = p[:, j]
     return out
+
+
+def scored(rows: List[Dict], probs: np.ndarray) -> Dict:
+    pred = to_labels(probs)
+    result = score([r["label"] for r in rows], pred, [r["lang"] for r in rows])
+    result["mistakes"] = mistakes(rows, pred)
+    return result
 
 
 @torch.no_grad()
@@ -118,7 +143,7 @@ def latency_ms(model, tokenizer, rows: List[Dict], max_len: int, n: int = 50) ->
     return round(statistics.median(times), 1)
 
 
-def train_one(args, seed: int, train, val, challenge) -> Dict:
+def train_one(args, seed: int, train, val, challenge, tfidf) -> Dict:
     set_seed(seed)
     if args.smoke:
         model, tokenizer = smoke_model_and_tokenizer([r["text"] for r in train])
@@ -168,10 +193,17 @@ def train_one(args, seed: int, train, val, challenge) -> Dict:
     model.load_state_dict(best_state)
     run = {"seed": seed, "train_seconds": round(time.time() - start), "epochs": history,
            "best_epoch": max(history, key=lambda h: h["val_macro_f1"])["epoch"]}
-    for name, rows in [("val", val), ("challenge", challenge), *args.extra.items()]:
-        pred = predict(model, tokenizer, rows, args.max_len)
-        run[name] = score([r["label"] for r in rows], pred, [r["lang"] for r in rows])
-        run[name]["mistakes"] = mistakes(rows, pred)
+    sets = [("val", val), ("challenge", challenge), *args.extra.items()]
+    probs = {name: predict_proba(model, tokenizer, rows, args.max_len) for name, rows in sets}
+    for name, rows in sets:
+        run[name] = scored(rows, probs[name])
+
+    # Ensemble: average the fine-tuned model's probabilities with the TF-IDF
+    # baseline's. The weight is picked on validation only, then applied to the rest.
+    tf = {name: tfidf_proba(tfidf, rows) for name, rows in sets}
+    best_w = max((0.25, 0.5, 0.75), key=lambda w: scored(val, w * probs["val"] + (1 - w) * tf["val"])["macro_f1"])
+    run["ensemble_weight_on_finetuned"] = best_w
+    run["ensemble"] = {name: scored(rows, best_w * probs[name] + (1 - best_w) * tf[name]) for name, rows in sets}
     run["latency_ms_cpu_one_reply"] = latency_ms(model, tokenizer, challenge, args.max_len)
     run["parameters_millions"] = round(sum(p.numel() for p in model.parameters()) / 1e6, 1)
     return {"run": run, "model": model, "tokenizer": tokenizer}
@@ -226,11 +258,13 @@ def main() -> None:
         train, val, challenge = train[:64], val[:24], challenge[:24]
         args.epochs, args.seeds, args.model = 1, args.seeds[:1], "smoke-tiny-bert"
 
+    tfidf = make_tfidf().fit([r["text"] for r in train], [r["label"] for r in train])
     results = []
     for seed in args.seeds:
-        results.append(train_one(args, seed, train, val, challenge))
+        results.append(train_one(args, seed, train, val, challenge, tfidf))
         run = results[-1]["run"]
         notice(f"seed {seed} done", json.dumps({"val": run["val"]["macro_f1"], "challenge": run["challenge"]["macro_f1"],
+                                                "ensemble_challenge": run["ensemble"]["challenge"]["macro_f1"],
                                                 "by_lang": run["challenge"]["macro_f1_by_lang"],
                                                 "minutes": round(run["train_seconds"] / 60, 1)}))
     runs = [r["run"] for r in results]
@@ -242,10 +276,17 @@ def main() -> None:
         "settings": {k: getattr(args, k) for k in ("epochs", "lr", "batch_size", "max_len", "seeds", "freeze_embeddings")},
         "val_macro_f1": mean_std([r["val"]["macro_f1"] for r in runs]),
         "challenge_macro_f1": mean_std([r["challenge"]["macro_f1"] for r in runs]),
+        "ensemble_val_macro_f1": mean_std([r["ensemble"]["val"]["macro_f1"] for r in runs]),
+        "ensemble_challenge_macro_f1": mean_std([r["ensemble"]["challenge"]["macro_f1"] for r in runs]),
+        "ensemble_challenge_macro_f1_by_lang": {
+            lang: mean_std([r["ensemble"]["challenge"]["macro_f1_by_lang"][lang] for r in runs])["mean"]
+            for lang in runs[0]["challenge"]["macro_f1_by_lang"]},
+        "ensemble_weights": [r["ensemble_weight_on_finetuned"] for r in runs],
         "challenge_macro_f1_by_lang": {
             lang: mean_std([r["challenge"]["macro_f1_by_lang"][lang] for r in runs])["mean"]
             for lang in runs[0]["challenge"]["macro_f1_by_lang"]},
         **{f"{name}_macro_f1": mean_std([r[name]["macro_f1"] for r in runs]) for name in args.extra},
+        **{f"ensemble_{name}_macro_f1": mean_std([r["ensemble"][name]["macro_f1"] for r in runs]) for name in args.extra},
         "latency_ms_cpu_one_reply": statistics.median(r["latency_ms_cpu_one_reply"] for r in runs),
         "train_minutes_per_seed": round(statistics.mean(r["train_seconds"] for r in runs) / 60, 1),
         "parameters_millions": runs[0]["parameters_millions"],
@@ -260,6 +301,10 @@ def main() -> None:
         save_dir = Path(args.save_dir or ROOT / "model")
         best["model"].save_pretrained(save_dir)
         best["tokenizer"].save_pretrained(save_dir)
+        import joblib
+        joblib.dump(tfidf, save_dir / "tfidf.joblib")
+        (save_dir / "ensemble.json").write_text(json.dumps(
+            {"weight_on_finetuned": best["run"]["ensemble_weight_on_finetuned"], "labels": LABELS}), encoding="utf-8")
         (save_dir / "README.md").write_text(model_card(summary), encoding="utf-8")
         print(f"saved the best run to {save_dir}")
         if args.push_to_hub:
