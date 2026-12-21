@@ -1,0 +1,65 @@
+# Replies that refuse to pay, without saying the loan or amount is wrong.
+label: refuses_to_pay
+en:
+  - I'm not going to pay.
+  - Do whatever you want, I won't pay.
+  - I won't pay a single rupee more.
+  - Stop calling me, I'm not paying.
+  - Take me to court if you want, no payment from me.
+  - I've decided not to pay this loan.
+  - not paying, dont call again
+  - You people harass me, so I won't pay.
+  - I don't care about my CIBIL score, I'm not paying.
+  - Forget it, you won't get the money.
+  - No. I refuse to pay.
+  - Send whoever you want, I won't pay.
+  - I'm done with this loan, I won't pay anything.
+  - Why should I pay? I'm not paying.
+  - Not interested in paying, bye.
+  - Your recovery calls won't change anything, no payment.
+  - I'll never pay this EMI.
+  - Mark it as default, I don't care.
+  - Write it off, I'm not paying back.
+  - nope not paying
+hinglish:
+  - Main nahi bharunga.
+  - Jo karna hai karo, paise nahi dunga.
+  - Ek rupaya bhi aur nahi dunga.
+  - Call karna band karo, main pay nahi kar raha.
+  - Court le jao chahe, payment nahi milega.
+  - Maine decide kar liya, ye loan nahi bharunga.
+  - nahi bharna mujhe dobara call mat karna
+  - Tum log pareshaan karte ho, isliye nahi dunga.
+  - CIBIL ki parwah nahi, nahi bharunga.
+  - Bhool jao, paisa nahi milega.
+  - Nahi. Main mana karta hoon.
+  - Kisi ko bhi bhejo, nahi dunga.
+  - Is loan se tang aa gaya, kuch nahi bharunga.
+  - Kyu bharu? Nahi bhar raha.
+  - Bharne ka koi irada nahi, bye.
+  - Recovery wale call se kuch nahi hoga, paisa nahi.
+  - Ye EMI kabhi nahi bharunga.
+  - Default kar do, mujhe farak nahi padta.
+  - Write off kar do, wapas nahi dunga.
+  - na nahi dunga
+tanglish:
+  - Naan katta maatten.
+  - Enna venumnaalum pannikonga, katta maatten.
+  - Innum oru rooba kooda kudukka maatten.
+  - Call panradha niruthunga, naan pay panna maatten.
+  - Court ku vena ponga, payment kidaiyadhu.
+  - Indha loan katta koodadhu nu mudivu pannitten.
+  - katta maatten thirumba call pannadheenga
+  - Neenga ellam torture panreenga, adhanala katta maatten.
+  - CIBIL pathi kavalai illa, katta maatten.
+  - Marandhudunga, panam varadhu.
+  - Illa. Naan katta maatten nu solren.
+  - Yaarai venumnaalum anuppunga, katta maatten.
+  - Indha loan pothum, onnum katta maatten.
+  - Naan yen kattanum? Katta maatten.
+  - Katta interest illa, bye.
+  - Recovery call panni onnum aagadhu, panam illa.
+  - Indha EMI eppavume katta maatten.
+  - Default nu podunga, enakku kavalai illa.
+  - Write off pannikonga, thirumba kudukka maatten.
+  - mudiyaadhu katta maatten

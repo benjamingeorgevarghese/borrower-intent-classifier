@@ -1,0 +1,227 @@
+# Challenge set: written separately from the seed sentences and never used for
+# training. Longer, messier replies in a speech-to-text style, with words the
+# seeds do not use, and replies that mix intents (the rules in LABELS.md pick one).
+promise_to_pay:
+  en:
+    - uh yeah i know its pending i will clear it on the 12th when my pay comes in
+    - honestly money is short right now but 7th i will pay for sure
+    - send me the link on whatsapp and i'll do it right away
+    - how much is it exactly? ill pay by saturday anyway
+    - cant talk im driving but ill pay it tomorrow morning
+    - give me till the weekend i am arranging the cash
+    - transferred 2000 just now the remaining i will send on payday
+    - yes yes noted will make the payment before 6 pm today
+  hinglish:
+    - haan pata hai pending hai, 12 tarikh ko salary aayegi tab clear kar dunga
+    - abhi thoda tight hai par 7 ko pakka bhej dunga
+    - whatsapp pe link bhej do turant kar deta hoon
+    - kitna hai exactly? saturday tak de dunga waise bhi
+    - gaadi chala raha hoon baat nahi kar sakta, kal subah pay kar dunga
+    - weekend tak ruk jao paise ka intezaam kar raha hoon
+    - abhi 2000 bheja hai baaki salary wale din
+    - haan ji note kar liya aaj 6 baje se pehle kar dungi
+  tanglish:
+    - aama theriyum pending dhaan, 12th salary vandha clear panniduren
+    - ippo konjam tight ah irukku aana 7th kandippa anuppiduren
+    - whatsapp la link podunga udane panniduren
+    - correct ah evlo? eppadiyum saturday kulla kuduthuduren
+    - vandi otitu irukken pesa mudiyadhu, naalai kaalaila pay panniduren
+    - weekend varaikkum wait pannunga panam ready panren
+    - ippo 2000 anuppitten meedhi salary andaiku
+    - seri sir note pannitten innaiku 6 manikku munnadi kattiduren
+already_paid:
+  en:
+    - um i think you have old data i paid this on monday
+    - the amount was debited from my sbi account check your side
+    - my son did the payment through paytm yesterday
+    - i have the screenshot of the payment can i send it
+    - i made the payment but your app still says overdue
+    - i cleared it at the counter and they gave me a stamped receipt
+    - this month is done already sir dont worry
+    - it auto deducted from my salary account on the 3rd
+  hinglish:
+    - lagta hai aapke paas purana data hai monday ko bhar diya tha
+    - sbi account se paisa kat gaya hai aap apni taraf check karo
+    - mere bete ne kal paytm se pay kar diya
+    - payment ka screenshot hai mere paas bhej du kya
+    - payment kar diya phir bhi app mein overdue dikha raha hai
+    - counter pe jama kiya tha stamp wali receipt mili
+    - is mahine ka ho chuka hai sir tension mat lo
+    - 3 tarikh ko salary account se apne aap kat gaya
+  tanglish:
+    - unga kitta pazhaya data irukku nu nenaikkiren monday ae kattiten
+    - sbi account la irundhu panam edutthuttanga neenga check pannunga
+    - en paiyan nethu paytm la pay pannitaan
+    - payment screenshot irukku anuppava
+    - pay pannitten aana unga app la innum overdue nu varudhu
+    - counter la kattinen stamp potta receipt kuduthaanga
+    - indha maasam already aayiduchu sir kavalai padadheenga
+    - 3rd salary account la irundhu auto ah poiduchu
+financial_hardship:
+  en:
+    - my hours got cut at the factory i dont have anything to pay with
+    - wife had surgery last week all the money went there please wait
+    - i am trying to find a job, until then i cant manage the emi
+    - is there some scheme to lower the monthly amount i am really struggling
+    - busy right now and anyway there is no money in the account
+    - flood damaged my shop, i have no income this month
+    - can you hold the payment for a while, situation is very bad
+    - i cant pay this month, please dont add penalty
+  hinglish:
+    - factory mein kaam kam ho gaya hai dene ko kuch nahi hai
+    - pichle hafte wife ka operation hua saara paisa wahan gaya thoda ruko
+    - naukri dhoondh raha hoon tab tak emi nahi sambhal paunga
+    - koi scheme hai jisse monthly amount kam ho jaye bahut pareshani hai
+    - abhi busy hoon aur waise bhi account mein paisa nahi hai
+    - baadh mein dukaan kharab ho gayi is mahine koi kamai nahi
+    - thode time ke liye payment rok sakte ho kya halat bahut kharab hai
+    - is mahine nahi de paunga penalty mat lagana please
+  tanglish:
+    - factory la velai kammi aayiduchu kudukka onnum illa
+    - pona vaaram wife ku operation ella panamum anga pochu konjam wait pannunga
+    - velai thedittu irukken adhu varaikkum emi samaalikka mudiyadhu
+    - monthly amount korakka edhavadhu scheme irukka romba kashtapadren
+    - ippo busy ah irukken adhu illama account la kaasu illa
+    - vellathula kadai poiduchu indha maasam varumanam illa
+    - konja naal payment ah hold panna mudiyuma nelamai romba mosam
+    - indha maasam katta mudiyadhu penalty podadheenga please
+refuses_to_pay:
+  en:
+    - im not paying you people anything stop bothering me
+    - go ahead and send your recovery guys i still wont pay
+    - i have no intention of repaying this
+    - you can call a hundred times my answer is no
+    - i dont want to pay so dont expect any money
+    - do whatever legal action you want i am not paying
+    - forget about this emi you are not getting it
+    - block my account if you want not paying
+  hinglish:
+    - tum logon ko kuch nahi dunga pareshaan mat karo
+    - recovery wale bhejo phir bhi nahi bharunga
+    - mera ye loan chukane ka koi iraada nahi hai
+    - sau baar call karo jawab na hi hai
+    - mujhe nahi bharna toh paise ki ummeed mat rakho
+    - jo legal action lena hai lo main nahi bhar raha
+    - is emi ko bhool jao nahi milega
+    - account block karna hai toh karo nahi dunga
+  tanglish:
+    - ungalukku onnum kudukka maatten thollai pannadheenga
+    - recovery aala anuppunga appavum katta maatten
+    - indha loan ah thirumba kudukura ennam illa
+    - nooru thadava call pannunga answer illa dhaan
+    - enakku katta venam adhanala panam edhirpaakaadheenga
+    - enna legal action venumnaalum edunga naan katta maatten
+    - indha emi ah marandhudunga kidaikkadhu
+    - account block pannanumna pannikonga katta maatten
+dispute:
+  en:
+    - i paid on time so why is there a 500 rupee late charge
+    - the emi in my agreement is 3100 not what you are saying
+    - i never applied for this loan someone misused my pan card
+    - i already closed this loan and got the noc so nothing is due
+    - you have added gst and processing fee that nobody told me about
+    - i wont pay this because the amount you are showing is wrong
+    - two deductions happened for november please reverse one
+    - the loan was cancelled the same week i took it
+  hinglish:
+    - time pe bhara tha phir 500 ka late charge kyu
+    - agreement mein emi 3100 hai aap jo bol rahe ho wo nahi
+    - maine ye loan apply hi nahi kiya kisi ne mera pan card use kiya
+    - loan pehle hi close kar diya noc bhi mili kuch due nahi hai
+    - gst aur processing fee jod diya jo kisi ne bataya hi nahi
+    - ye nahi bharunga kyunki jo amount dikha rahe ho wo galat hai
+    - november ka do baar kata hai ek wapas karo
+    - jis hafte loan liya usi hafte cancel kar diya tha
+  tanglish:
+    - correct time la kattinen appuram yen 500 late charge
+    - agreement la emi 3100 dhaan neenga solradhu illa
+    - indha loan ku naan apply pannave illa yaaro en pan card use panni irukkanga
+    - loan already close pannitten noc um vaanginen onnum due illa
+    - gst um processing fee um serthurukeenga yaarum sollave illa
+    - neenga kaatura amount thappu adhanala katta maatten
+    - november ku rendu thadava eduthurukeenga onna thirupi kudunga
+    - loan eduttha andha vaaramae cancel pannitten
+wrong_person:
+  en:
+    - who is this i dont know any kumar you got the wrong guy
+    - this number was given to me by the company he left long ago
+    - he is my uncle but he doesnt use this phone
+    - you are calling the wrong person please update your records
+    - madam this is a shop landline no one by that name
+    - i am not the one who took the loan i am his neighbour
+    - sorry i only got this number last month
+    - she got married and moved this is her old number
+  hinglish:
+    - kaun hai ye main kisi kumar ko nahi jaanta galat aadmi
+    - ye number company ne diya tha wo kab ka chala gaya
+    - wo mere chacha hain par ye phone use nahi karte
+    - aap galat insaan ko call kar rahe ho record update karo
+    - madam ye dukaan ka landline hai is naam ka koi nahi
+    - loan maine nahi liya main unka padosi hoon
+    - sorry ye number mujhe pichle mahine hi mila
+    - unki shaadi ho gayi wo chali gayi ye unka purana number hai
+  tanglish:
+    - yaaru idhu enakku kumar nu yaarum theriyadhu thappana aal
+    - indha number company kuduthadhu avar eppovo poyitaaru
+    - avar en chithappa aana indha phone use panna maataaru
+    - thappana aal ku call panreenga record update pannunga
+    - madam idhu kadai landline andha perla yaarum illa
+    - loan vaanginadhu naan illa naan avaroda pakkathu veetu kaaran
+    - sorry indha number enakku pona maasam dhaan kidaichadhu
+    - avangalukku kalyanam aagi poyitaanga idhu avanga pazhaya number
+call_back_later:
+  en:
+    - hello im in the middle of something can you ring me after lunch
+    - at a funeral right now please call tomorrow
+    - im boarding a flight call me tonight
+    - kids exam is going on cant talk now call later
+    - in the lab right now ping me in two hours
+    - cant hear you properly im on the train call back
+    - doing night shift call me after 11 in the morning
+    - can we do this later im with my boss
+  hinglish:
+    - hello abhi kuch kaam kar raha hoon lunch ke baad phone karna
+    - abhi ek funeral mein hoon kal call karo
+    - flight pakad raha hoon raat ko call karna
+    - bacchon ka exam chal raha hai abhi baat nahi kar sakti baad mein call karo
+    - lab mein hoon do ghante baad ping karo
+    - train mein hoon awaaz nahi aa rahi baad mein call karo
+    - night shift karta hoon subah 11 ke baad call karna
+    - baad mein baat karte hain boss ke saath hoon
+  tanglish:
+    - hello ippo oru velai la irukken lunch apram phone pannunga
+    - ippo oru saavu veetla irukken naalaikku call pannunga
+    - flight ku poitu irukken night call pannunga
+    - pasangaluku exam nadakkudhu ippo pesa mudiyadhu apram call pannunga
+    - lab la irukken rendu mani neram kalichu ping pannunga
+    - train la irukken sariya kekkala apram call pannunga
+    - night shift paakuren kaalaila 11 manikku mela call pannunga
+    - apram pesalama boss kooda irukken
+asks_for_details:
+  en:
+    - before anything tell me how much i owe in total
+    - which bank is this and what loan are you talking about
+    - can i pay through phonepe or do i need to come there
+    - what will be the charge if i pay 10 days late
+    - please send the repayment schedule to my email
+    - how many installments are still pending
+    - give me the ifsc and account number to transfer
+    - what is the foreclosure amount if i close it now
+  hinglish:
+    - pehle batao total kitna dena hai
+    - kaun sa bank hai aur kaun se loan ki baat kar rahe ho
+    - phonepe se de sakta hoon ya wahan aana padega
+    - 10 din late bharu toh kitna charge lagega
+    - repayment schedule mere email pe bhej do
+    - abhi kitni kisht baaki hain
+    - transfer ke liye ifsc aur account number do
+    - abhi band karu toh foreclosure amount kitna hoga
+  tanglish:
+    - mudhalla sollunga total evlo kodukkanum
+    - idhu endha bank endha loan pathi pesureenga
+    - phonepe la kattalama illa anga varanuma
+    - 10 naal late ah katta evlo charge aagum
+    - repayment schedule en email ku anuppunga
+    - innum evlo installment pending
+    - transfer panna ifsc account number kudunga
+    - ippo close panna foreclosure amount evlo

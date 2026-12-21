@@ -1,0 +1,59 @@
+# Replies from someone who is not the borrower, or a wrong number.
+label: wrong_person
+en:
+  - Wrong number.
+  - I'm not Rahul, you have the wrong person.
+  - This is not his number anymore.
+  - He doesn't live here, I don't know him.
+  - I think you dialled the wrong number {hon}.
+  - This is his friend, he's not with me.
+  - I bought this SIM recently, I don't know who that is.
+  - She's my sister, she's abroad now.
+  - No one by that name here.
+  - Sorry, I'm not the person you're looking for.
+  - he passed away last year, this is his son
+  - This is an office number, no such employee.
+  - You've got the wrong person, please remove my number.
+  - I'm just the driver, the owner isn't here.
+  - That's my tenant, he moved out months ago.
+  - Who? I don't know any Suresh.
+  - This number belongs to me, not the borrower.
+  - wrong no pls check
+hinglish:
+  - Galat number hai.
+  - Main Rahul nahi hoon, galat aadmi ko call kiya.
+  - Ye ab uska number nahi hai.
+  - Wo yahan nahi rehta, main usko nahi jaanta.
+  - Lagta hai aapne galat number milaya hai {hon}.
+  - Main uska dost hoon, wo mere saath nahi hai.
+  - Ye SIM abhi naya liya hai, wo kaun hai pata nahi.
+  - Wo meri behen hai, abhi bahar gayi hui hai.
+  - Is naam ka koi nahi hai yahan.
+  - Sorry, jisko dhoondh rahe ho wo main nahi hoon.
+  - wo pichle saal guzar gaye main unka beta bol raha hoon
+  - Ye office ka number hai, aisa koi employee nahi.
+  - Galat aadmi hai, mera number hata do.
+  - Main toh driver hoon, malik yahan nahi hai.
+  - Wo mera kirayedar tha, mahino pehle chala gaya.
+  - Kaun? Main kisi Suresh ko nahi jaanta.
+  - Ye number mera hai, loan wale ka nahi.
+  - galat no hai check karo
+tanglish:
+  - Wrong number pa, thappa pottuteenga.
+  - Naan Rahul illa, thappana aal kitta pesureenga.
+  - Idhu ippo avaroda number illa.
+  - Avar inga illa, avara enakku theriyadhu.
+  - Neenga thappana number ku call panniteenganu nenaikkiren {hon}.
+  - Naan avaroda friend, avar en kooda illa.
+  - Indha SIM ippo dhaan vaanginen, avar yaarunu theriyadhu.
+  - Avanga en akka, ippo foreign la irukkanga.
+  - Andha perla inga yaarum illa.
+  - Sorry, neenga thedura aal naan illa.
+  - avar pona varusham iranthutaru naan avaroda paiyan
+  - Idhu office number, appadi oru employee illa.
+  - Thappana aal, en number ah remove pannunga.
+  - Naan driver dhaan, owner inga illa.
+  - Avar en tenant, maasakanakkula kaali pannitaru.
+  - Yaaru? Enakku Suresh nu yaarum theriyadhu.
+  - Indha number ennodadhu, loan vaanginavar illa.
+  - wrong no check pannunga

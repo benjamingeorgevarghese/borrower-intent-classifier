@@ -1,0 +1,71 @@
+# Replies that say they cannot pay now and give no firm date, or ask for more time.
+label: financial_hardship
+en:
+  - I don't have money right now {hon}.
+  - I lost my job last month, I can't pay this EMI.
+  - My father is in hospital, all my money went there.
+  - Please give me some more time, things are very tight.
+  - Can you extend the due date? I'm struggling.
+  - Salary hasn't come for two months, I can't pay.
+  - I can't pay the full {amount} now, can it be reduced?
+  - Business is down, no income at all these days.
+  - Is there any option to restructure the loan?
+  - honestly i have nothing in my account
+  - I want to pay but I really can't this month.
+  - Can I skip this month's EMI? Medical emergency at home.
+  - My shop was closed for weeks, I have no cash.
+  - I'm unemployed now, please understand.
+  - Can you waive the penalty? I'm in a bad situation.
+  - I need a few more months to recover.
+  - Busy now and anyway I have no money.
+  - Crop failed this season, I can't pay.
+  - All my savings are gone, I don't know when I can pay.
+  - Can I pay smaller amounts instead of the full EMI?
+  - sir pls understand no salary no money
+  - My husband passed away recently, I can't manage the payments.
+hinglish:
+  - Abhi paise nahi hai {hon}.
+  - Pichle mahine naukri chali gayi, EMI nahi bhar sakta.
+  - Papa hospital mein hain, saare paise wahan lag gaye.
+  - Thoda aur time de do please, bahut tight chal raha hai.
+  - Due date aage badha sakte ho kya? Bahut mushkil hai.
+  - Do mahine se salary nahi aayi, kaise bharu.
+  - Poora {amount} abhi nahi de sakta, kam ho sakta hai kya?
+  - Dhandha bilkul band pada hai, koi income nahi.
+  - Loan restructure ka koi option hai kya?
+  - sach bolu toh account mein kuch nahi hai
+  - Bharna chahta hoon par is mahine sach mein nahi ho payega.
+  - Is mahine ki EMI skip kar sakte hain? Ghar mein emergency hai.
+  - Dukaan hafton se band thi, haath mein paisa nahi.
+  - Abhi berozgaar hoon, samjho na.
+  - Penalty maaf kar do, halat kharab hai.
+  - Sambhalne mein kuch mahine lagenge.
+  - Busy hoon aur waise bhi paise nahi hai.
+  - Is baar fasal kharab ho gayi, nahi bhar paunga.
+  - Saari savings khatam, pata nahi kab de paunga.
+  - Poori EMI ki jagah thoda thoda de sakta hoon kya?
+  - sir samjho salary nahi toh paisa nahi
+  - Mere pati guzar gaye, main kist nahi bhar pa rahi.
+tanglish:
+  - Ippo kaasu illa {hon}.
+  - Pona maasam velai poiduchu, EMI katta mudiyadhu.
+  - Appa hospital la irukkaru, ella panamum anga pochu.
+  - Konjam time kudunga please, romba kashtama irukku.
+  - Due date extend panna mudiyuma? Romba kashtam.
+  - Rendu maasama salary varala, eppadi kattuven.
+  - Full {amount} ippo katta mudiyadhu, korachu tharuveengala?
+  - Business sutthama illa, endha income um illa.
+  - Loan restructure panna edhavadhu option irukka?
+  - unmaiya sonna account la onnum illa
+  - Katta aasai dhaan, aana indha maasam mudiyave mudiyadhu.
+  - Indha maasa EMI skip panna mudiyuma? Veetla emergency.
+  - Kadai pala vaarama moodi irundhuchu, kaila kaasu illa.
+  - Ippo velai illama irukken, purinjukonga.
+  - Penalty ah thallupadi pannunga, nelamai sari illa.
+  - Sari aaga innum konja maasam aagum.
+  - Busy ah irukken, adhu illama kaasum illa.
+  - Indha thadava vivasayam poiduchu, katta mudiyadhu.
+  - Savings ellam theernjiduchu, eppo kattuven nu theriyala.
+  - Full EMI ku badhila konjam konjama kattalama?
+  - sir purinjukonga salary illa kaasu illa
+  - En husband sameebathula iranthutaru, EMI katta mudiyala.

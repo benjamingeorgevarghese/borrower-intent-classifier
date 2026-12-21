@@ -1,0 +1,71 @@
+# Replies that say the EMI is already paid.
+label: already_paid
+en:
+  - I already paid it {hon}.
+  - Paid yesterday, please check.
+  - The EMI was auto-debited on the 5th.
+  - I made the payment this morning through GPay.
+  - Already paid {amount} last week, why are you calling?
+  - I paid at the branch, I have the receipt.
+  - It's done, I transferred it on {date}.
+  - paid already pls check ur system
+  - I cleared this month's EMI two days ago.
+  - My wife paid it on my behalf yesterday.
+  - The money went from my account, check again.
+  - I paid but it still shows due in the app.
+  - Already done sir, UTR number I can send.
+  - Paid in full on {date}.
+  - This was settled last Saturday.
+  - I've paid every month on time, this one too.
+  - Check your records, it's paid.
+  - Payment done via net banking yesterday night.
+  - The ECS went through, the bank SMS came.
+  - Already paid bro
+  - I paid the agent who came home.
+  - Sent it on {date}, you should have it.
+hinglish:
+  - Maine already pay kar diya hai {hon}.
+  - Kal hi bhar diya tha, check karo.
+  - EMI toh 5 tarikh ko auto debit ho gaya.
+  - Subah GPay se payment kar diya.
+  - "{amount} pichle hafte de diya, phir call kyu?"
+  - Branch mein jama kiya tha, receipt hai mere paas.
+  - Ho gaya payment, {date} ko transfer kiya tha.
+  - pay ho chuka hai system check karo
+  - Is mahine ki EMI do din pehle hi bhar di.
+  - Meri wife ne kal pay kar diya.
+  - Account se paise kat gaye hain, dobara dekho.
+  - Pay kar diya par app mein abhi bhi due dikh raha hai.
+  - Ho gaya ji, UTR number bhej deta hoon.
+  - Poora {date} ko clear kar diya tha.
+  - Pichle Saturday ko settle ho gaya.
+  - Har mahine time pe bharta hoon, ye bhi bhar diya.
+  - Apna record dekho, paid hai.
+  - Kal raat net banking se kar diya.
+  - ECS ho gaya, bank ka SMS bhi aaya.
+  - bhar diya bhai
+  - Ghar pe jo agent aaya tha usko de diya.
+  - "{date} ko bhej diya, aapko mil jana chahiye."
+tanglish:
+  - Already kattiten {hon}.
+  - Nethu kattiten, check pannunga.
+  - EMI 5th ae auto debit aayiduchu.
+  - Kaalaila GPay la pay pannitten.
+  - "{amount} pona vaaram kattiten, ippo yen call panreenga?"
+  - Branch la kattiten, receipt irukku.
+  - Mudinjiduchu, {date} transfer pannitten.
+  - pay pannitten system check pannunga
+  - Indha maasa EMI rendu naal munnadiye kattiten.
+  - En wife nethu kattitanga.
+  - Account la irundhu panam poiduchu, thirumba paarunga.
+  - Kattiten aana app la innum due nu kaatudhu.
+  - Aachu {hon}, UTR number anuppuren.
+  - "{date} full ah clear pannitten."
+  - Pona Saturday settle aayiduchu.
+  - Ovvoru maasamum correct ah kattuven, idhuvum kattiten.
+  - Unga record paarunga, paid nu irukkum.
+  - Nethu night net banking la pannitten.
+  - ECS pochu, bank SMS um vandhuchu.
+  - kattiten bro
+  - Veetuku vandha agent kitta kuduthutten.
+  - "{date} anuppitten, ungalukku vandhirukkanum."

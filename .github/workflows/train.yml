@@ -1,0 +1,100 @@
+name: Train
+
+# Fine-tunes on GitHub's CPU runner and reports the scores as annotations on
+# the run. Started by hand: Actions -> Train -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Base model on Hugging Face
+        default: google/muril-base-cased
+      epochs:
+        description: Epochs per seed
+        default: "4"
+      seeds:
+        description: Seeds, space-separated (one run each)
+        default: "13 21 42"
+      hub_repo:
+        description: Hugging Face repo to publish the best run to, such as yourname/borrower-intent-muril (needs the HF_TOKEN secret). Leave empty to skip.
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ inputs.model }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Data and baseline
+        run: |
+          python src/build_dataset.py
+          python src/baseline.py
+
+      - name: Fine-tune
+        env:
+          MODEL: ${{ inputs.model }}
+          EPOCHS: ${{ inputs.epochs }}
+          SEEDS: ${{ inputs.seeds }}
+          HUB_REPO: ${{ inputs.hub_repo }}
+        run: |
+          set +e
+          extra=()
+          if [ -n "$HUB_REPO" ]; then extra=(--push-to-hub "$HUB_REPO"); fi
+          # shellcheck disable=SC2086
+          python src/train.py --model "$MODEL" --epochs "$EPOCHS" --seeds $SEEDS "${extra[@]}" 2>&1 | tee train.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Training failed::$(tail -c 4000 train.log | tr '\n' ' ')"
+            exit "$status"
+          fi
+
+      - name: Report scores
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for f in sorted(pathlib.Path("results").glob("*.json")):
+              r = json.loads(f.read_text())
+              r.pop("runs", None)
+              for part in ("val", "challenge"):
+                  if isinstance(r.get(part), dict):
+                      r[part].pop("mistakes", None)
+              runs = json.loads(f.read_text()).get("runs", [])
+              print(f"::notice title={f.stem}::{json.dumps(r)}")
+              for run in runs:
+                  detail = {"seed": run["seed"], "epochs": run["epochs"],
+                            "challenge_f1_by_label": run["challenge"]["f1_by_label"],
+                            "challenge_mistakes": run["challenge"]["mistakes"][:20]}
+                  print(f"::notice title={f.stem} seed {run['seed']}::{json.dumps(detail, ensure_ascii=False)}")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: |
+            results/*.json
+            train.log

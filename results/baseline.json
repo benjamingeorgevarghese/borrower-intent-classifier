@@ -1,0 +1,596 @@
+{
+  "model": "tfidf-char-word + logistic regression",
+  "train_rows": 1493,
+  "val": {
+    "rows": 379,
+    "macro_f1": 0.8784,
+    "accuracy": 0.8786,
+    "f1_by_label": {
+      "promise_to_pay": 0.864,
+      "already_paid": 0.898,
+      "financial_hardship": 0.8039,
+      "refuses_to_pay": 0.9762,
+      "dispute": 0.8506,
+      "wrong_person": 0.9278,
+      "call_back_later": 0.9333,
+      "asks_for_details": 0.7733
+    },
+    "macro_f1_by_lang": {
+      "en": 0.8845,
+      "hinglish": 0.8624,
+      "tanglish": 0.8744
+    },
+    "confusion": {
+      "labels": [
+        "promise_to_pay",
+        "already_paid",
+        "financial_hardship",
+        "refuses_to_pay",
+        "dispute",
+        "wrong_person",
+        "call_back_later",
+        "asks_for_details"
+      ],
+      "matrix": [
+        [
+          54,
+          5,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          44,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          41,
+          1,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          41,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          37,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          2,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          42,
+          0
+        ],
+        [
+          7,
+          0,
+          4,
+          0,
+          4,
+          0,
+          0,
+          29
+        ]
+      ]
+    },
+    "mistakes": [
+      {
+        "text": "Tenure 12 mahine ka tha khatam ho gaya kuch due nahi",
+        "lang": "hinglish",
+        "gold": "dispute",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "hmm tenure 12 maasam dhaan mudinjiduchu onnum due illa",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "what is the total outstanding amount",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "dispute"
+      },
+      {
+        "text": "I cleared this month's EMI two days ago.",
+        "lang": "en",
+        "gold": "already_paid",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Will do it through GPay in an hour.",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "5 tarikh ko bhej diya, aapko mil jana chahiye.",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Appa hospital la irukkaru, ella pnaamum anga pochu.",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "Will do it through GPay in an hour",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "i'm at work can't talk",
+        "lang": "en",
+        "gold": "call_back_later",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "kaise pay karu link h kya",
+        "lang": "hinglish",
+        "gold": "asks_for_details",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "tenure 12 maasam dhaan mudinjiduchu onnum due ila",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Eppadi pay pannanum, link irukka?",
+        "lang": "tanglish",
+        "gold": "asks_for_details",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Tenure 12 maasam dhaan, mudinjiduchu, onnum due illa.",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "account detalis anuppa mudiyuma",
+        "lang": "tanglish",
+        "gold": "asks_for_details",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Which loan is this about?",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "dispute"
+      },
+      {
+        "text": "naalaiku kaalalia first velaiye idhu dhaan",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "haan Friday ko bhej diya apako mil jana chahiye",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "₹2500 mein penalty bhi hai kya",
+        "lang": "hinglish",
+        "gold": "asks_for_details",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "3,999 mein penalty bhi hai kya?",
+        "lang": "hinglish",
+        "gold": "asks_for_details",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "inga paarunga idhu en loan account illa",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "naalaiku kaalaila first velaiye idhu dhaan",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "hlelo I'm at work can't talk",
+        "lang": "en",
+        "gold": "call_back_later",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "haan Wo meri bheen h, abhi bahar gayi hui h.",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "idhu en loan account illa",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "see Will do it through GPay in an hour.",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "₹2,500 mein penalty bhi hai kya?",
+        "lang": "hinglish",
+        "gold": "asks_for_details",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "ok not paynig dont call again",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "I cleared this month's EMI two days ago",
+        "lang": "en",
+        "gold": "already_paid",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "acha wo mera kirayedar tha mahino pehle chala gaya",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "dispute"
+      },
+      {
+        "text": "dhandha bilkul band pada h koi icnome nhi",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "refuses_to_pay"
+      }
+    ]
+  },
+  "challenge": {
+    "rows": 192,
+    "macro_f1": 0.8433,
+    "accuracy": 0.8438,
+    "f1_by_label": {
+      "promise_to_pay": 0.8696,
+      "already_paid": 0.8571,
+      "financial_hardship": 0.7843,
+      "refuses_to_pay": 0.7805,
+      "dispute": 0.8571,
+      "wrong_person": 0.8889,
+      "call_back_later": 0.8519,
+      "asks_for_details": 0.8571
+    },
+    "macro_f1_by_lang": {
+      "en": 0.8119,
+      "hinglish": 0.8588,
+      "tanglish": 0.8601
+    },
+    "confusion": {
+      "labels": [
+        "promise_to_pay",
+        "already_paid",
+        "financial_hardship",
+        "refuses_to_pay",
+        "dispute",
+        "wrong_person",
+        "call_back_later",
+        "asks_for_details"
+      ],
+      "matrix": [
+        [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          21,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          3,
+          20,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          16,
+          2,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          21,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          20,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          21
+        ]
+      ]
+    },
+    "mistakes": [
+      {
+        "text": "how much is it exactly? ill pay by saturday anyway",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "whatsapp pe link bhej do turant kar deta hoon",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "gaadi chala raha hoon baat nahi kar sakta, kal subah pay kar dunga",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "vandi otitu irukken pesa mudiyadhu, naalai kaalaila pay panniduren",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "payment ka screenshot hai mere paas bhej du kya",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "is mahine ka ho chuka hai sir tension mat lo",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "payment screenshot irukku anuppava",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "wife had surgery last week all the money went there please wait",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "already_paid"
+      },
+      {
+        "text": "i am trying to find a job, until then i cant manage the emi",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "dispute"
+      },
+      {
+        "text": "pichle hafte wife ka operation hua saara paisa wahan gaya thoda ruko",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "already_paid"
+      },
+      {
+        "text": "pona vaaram wife ku operation ella panamum anga pochu konjam wait pannunga",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "already_paid"
+      },
+      {
+        "text": "go ahead and send your recovery guys i still wont pay",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "i have no intention of repaying this",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "you can call a hundred times my answer is no",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "i dont want to pay so dont expect any money",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "mera ye loan chukane ka koi iraada nahi hai",
+        "lang": "hinglish",
+        "gold": "refuses_to_pay",
+        "pred": "dispute"
+      },
+      {
+        "text": "sau baar call karo jawab na hi hai",
+        "lang": "hinglish",
+        "gold": "refuses_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "indha loan ah thirumba kudukura ennam illa",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "dispute"
+      },
+      {
+        "text": "nooru thadava call pannunga answer illa dhaan",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "two deductions happened for november please reverse one",
+        "lang": "en",
+        "gold": "dispute",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "november ka do baar kata hai ek wapas karo",
+        "lang": "hinglish",
+        "gold": "dispute",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "neenga kaatura amount thappu adhanala katta maatten",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "i am not the one who took the loan i am his neighbour",
+        "lang": "en",
+        "gold": "wrong_person",
+        "pred": "dispute"
+      },
+      {
+        "text": "aap galat insaan ko call kar rahe ho record update karo",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "thappana aal ku call panreenga record update pannunga",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "madam idhu kadai landline andha perla yaarum illa",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "can we do this later im with my boss",
+        "lang": "en",
+        "gold": "call_back_later",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "can i pay through phonepe or do i need to come there",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "what will be the charge if i pay 10 days late",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "transfer panna ifsc account number kudunga",
+        "lang": "tanglish",
+        "gold": "asks_for_details",
+        "pred": "already_paid"
+      }
+    ]
+  }
+}

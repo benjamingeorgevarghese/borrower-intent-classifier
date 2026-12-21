@@ -1,0 +1,78 @@
+# Replies that commit to paying by a stated time or event.
+# Slots: {date}, {amount}, {hon}. See LABELS.md for the rules.
+label: promise_to_pay
+en:
+  - I will pay the EMI by {date}.
+  - Will clear it tomorrow morning {hon}.
+  - ok {hon} will pay today evening
+  - My salary comes on the 1st, I'll pay right after that.
+  - Send me the payment link, I'm paying now.
+  - I've paid half already, the rest by {date}.
+  - Don't worry, it will be done before {date}.
+  - Yes yes, I'll transfer {amount} tonight.
+  - Give me till Friday, I'll definitely pay.
+  - I'll pay on {date}, that's a promise.
+  - Will do it through GPay in an hour.
+  - Paying this weekend for sure.
+  - Got it, I'll pay before the due date.
+  - I'll go to the branch tomorrow and pay in cash.
+  - My brother is sending money, I'll pay on {date}.
+  - I know I'm late, I'll pay by {date} without fail.
+  - fine will pay by eod
+  - Bonus is due next week, I'll clear the full amount then.
+  - No money today but I will pay on {date} for sure.
+  - Just send the UPI ID, paying in 5 minutes.
+  - I'll pay {amount} now and the balance next Monday.
+  - sure {hon} tmrw i will pay
+  - Busy right now but I'll pay before {date}.
+  - I'm at the ATM now, paying in a bit.
+hinglish:
+  - Kal tak pay kar dunga {hon}.
+  - Salary aate hi EMI bhar dunga.
+  - "{date} ko pakka payment ho jayega."
+  - Aaj shaam tak kar deti hoon.
+  - Haan ji, Monday ko daal dunga.
+  - Aadha abhi bhej diya, baaki {date} tak kar dunga.
+  - Link bhejo, abhi pay karta hoon.
+  - Chinta mat karo, is hafte clear kar dunga.
+  - "{amount} aaj raat ko transfer kar dunga."
+  - Bas do din do, pakka bhar dungi.
+  - Bhai ke paise aa rahe hain, {date} ko de dunga.
+  - Kal branch jaake cash jama kar dunga.
+  - ok ok kal tak ho jayega
+  - Paise abhi nahi hai par {date} ko pakka bharunga.
+  - UPI ID bhejo, 5 minute mein karta hoon.
+  - Is mahine ke end tak pura clear kar dunga.
+  - Haan haan yaad hai, aaj hi karunga.
+  - Bonus aane wala hai, uske baad poora bhar dunga.
+  - Late ho gaya sorry, {date} tak pakka.
+  - Abhi busy hoon par shaam ko pay kar dunga.
+  - GPay se abhi bhejta hoon {hon}.
+  - Thoda thoda karke {date} tak sab de dunga.
+  - kal subah pehla kaam yahi karunga
+  - Mummy se le ke kal bhar deta hoon.
+tanglish:
+  - Naalaikku kattiduren {hon}.
+  - Salary vandhadhum pay panren.
+  - "{date} kulla kandippa kattiduren."
+  - Innaiku evening ulla pay pannidren.
+  - Seri {hon}, Monday kattiduven.
+  - Half ippo kattiten, meedhi {date} kattiduren.
+  - Link anuppunga, udane pay panren.
+  - Tension aagadheenga, indha week ulla clear panniduren.
+  - "{amount} innaiku night transfer panren."
+  - Rendu naal time kudunga, kandippa kattiduren.
+  - Anna kitta irundhu panam varudhu, {date} kattiduren.
+  - Naalaikku branch poi cash ah kattiduren.
+  - seri seri naalaiku pannidren
+  - Ippo kaasu illa, aana {date} kandippa kattiduren.
+  - UPI ID anuppunga, anju nimishathula panren.
+  - Month end kulla full ah clear panniduren.
+  - Theriyum {hon}, innaike kattiduren.
+  - Bonus vandha udane full ah kattiduren.
+  - Late aayiduchu sorry, {date} kulla kandippa.
+  - Busy ah irukken, evening pay pannidren.
+  - GPay la ippove anuppuren {hon}.
+  - Amma kitta vaangi naalaikku kattiduren.
+  - naalaiku kaalaila first velaiye idhu dhaan
+  - Konjam konjama {date} kulla full ah kattiduren.

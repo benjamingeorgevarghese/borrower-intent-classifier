@@ -1,0 +1,59 @@
+# Replies that say they cannot talk now, with no other content.
+label: call_back_later
+en:
+  - I'm driving, call me later.
+  - In a meeting right now, talk in an hour.
+  - Can you call back in the evening?
+  - Busy now {hon}, please call tomorrow.
+  - I'm at work, can't talk.
+  - call after 6
+  - I'm in the hospital with a patient, call later.
+  - Network is bad here, call me after some time.
+  - I'll call you back.
+  - Not a good time, try again later.
+  - I'm travelling, call me on Monday.
+  - In class right now, call after lunch.
+  - Can we talk later? I'm with customers.
+  - Sleeping, call in the morning.
+  - I'm in a temple, call after half an hour.
+  - Please message me, I can't take calls now.
+  - Call my number after 8 pm.
+  - busy pls call later
+hinglish:
+  - Gaadi chala raha hoon, baad mein call karo.
+  - Abhi meeting mein hoon, ek ghante baad baat karte hain.
+  - Shaam ko call kar sakte ho?
+  - Abhi busy hoon {hon}, kal call karna.
+  - Office mein hoon, baat nahi kar sakta.
+  - 6 baje ke baad call karo
+  - Hospital mein hoon, baad mein call karo.
+  - Yahan network nahi hai, thodi der baad call karo.
+  - Main aapko call back karta hoon.
+  - Abhi sahi time nahi hai, baad mein try karo.
+  - Safar mein hoon, Monday ko call karna.
+  - Class mein hoon, lunch ke baad call karo.
+  - Baad mein baat karein? Customer ke saath hoon.
+  - So raha tha, subah call karna.
+  - Mandir mein hoon, aadhe ghante baad call karo.
+  - Message kar do, abhi call nahi utha sakta.
+  - Raat 8 baje ke baad call karna.
+  - busy hoon baad me call karo
+tanglish:
+  - Vandi otitu irukken, apram call pannunga.
+  - Ippo meeting la irukken, oru mani neram kalichu pesalam.
+  - Saayangalam call panna mudiyuma?
+  - Ippo busy {hon}, naalaikku call pannunga.
+  - Office la irukken, pesa mudiyadhu.
+  - 6 manikku apram call pannunga
+  - Hospital la irukken, apram call pannunga.
+  - Inga network sari illa, konja neram kalichu call pannunga.
+  - Naane thirumba call panren.
+  - Ippo correct time illa, apram try pannunga.
+  - Travel la irukken, Monday call pannunga.
+  - Class la irukken, lunch apram call pannunga.
+  - Apram pesalama? Customers kooda irukken.
+  - Thoongitu irundhen, kaalaila call pannunga.
+  - Kovil la irukken, arai mani neram kalichu call pannunga.
+  - Message pannunga, ippo call edukka mudiyadhu.
+  - Night 8 manikku apram call pannunga.
+  - busy apram call pannunga

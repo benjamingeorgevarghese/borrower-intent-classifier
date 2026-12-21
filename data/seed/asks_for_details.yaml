@@ -1,0 +1,65 @@
+# Replies that ask for information about the loan or how to pay.
+label: asks_for_details
+en:
+  - How much is due this month?
+  - What's the due date for this EMI?
+  - Which loan is this about?
+  - How do I pay, is there a link?
+  - Can you send me the account details?
+  - What is the total outstanding amount?
+  - How many EMIs are left?
+  - Is the penalty included in {amount}?
+  - can u send the statement
+  - Who is calling, which company?
+  - Can I pay by UPI or only at the branch?
+  - What happens if I pay a few days late?
+  - Send me the receipt for last month.
+  - What's my loan account number?
+  - Is there a foreclosure option? How much would it be?
+  - When was my last payment received?
+  - How much is the late fee?
+  - Where can I see my repayment schedule?
+  - what is the amount {hon}
+  - Can you share the customer care number?
+hinglish:
+  - Is mahine kitna due hai?
+  - Is EMI ki due date kya hai?
+  - Kaun sa loan hai ye?
+  - Kaise pay karu, link hai kya?
+  - Account details bhej sakte ho?
+  - Total kitna baaki hai?
+  - Kitni EMI bachi hain?
+  - "{amount} mein penalty bhi hai kya?"
+  - statement bhej do
+  - Kaun bol raha hai, kaun si company?
+  - UPI se de sakta hoon ya sirf branch mein?
+  - Do teen din late bharu toh kya hoga?
+  - Pichle mahine ki receipt bhejo.
+  - Mera loan account number kya hai?
+  - Foreclose kar sakte hain kya? Kitna lagega?
+  - Meri last payment kab mili thi?
+  - Late fee kitni hai?
+  - Repayment schedule kahan dekhu?
+  - kitna amount hai {hon}
+  - Customer care ka number de do.
+tanglish:
+  - Indha maasam evlo due?
+  - Indha EMI due date enna?
+  - Idhu endha loan?
+  - Eppadi pay pannanum, link irukka?
+  - Account details anuppa mudiyuma?
+  - Total evlo balance irukku?
+  - Innum evlo EMI irukku?
+  - "{amount} la penalty um serthu irukka?"
+  - statement anuppunga
+  - Yaaru pesureenga, endha company?
+  - UPI la kattalama illa branch la dhaan kattanuma?
+  - Rendu moonu naal late ah katta enna aagum?
+  - Pona maasa receipt anuppunga.
+  - En loan account number enna?
+  - Foreclose panna mudiyuma? Evlo aagum?
+  - En last payment eppo vandhuchu?
+  - Late fee evlo?
+  - Repayment schedule enga paakalam?
+  - evlo amount {hon}
+  - Customer care number kudunga.

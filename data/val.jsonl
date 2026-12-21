@@ -1,0 +1,379 @@
+{"text": "abhi busy hoon didi kal call krana", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/3"}
+{"text": "Ye ab uska number nahi hai.", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/2"}
+{"text": "Tenure 12 mahine ka tha khatam ho gaya kuch due nahi", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/17"}
+{"text": "Kal hi bhar diya tha, check karo.", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/1"}
+{"text": "hmm tenure 12 maasam dhaan mudinjiduchu onnum due illa", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/17"}
+{"text": "Sambhalne mein kuch mahine lagenge.", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/15"}
+{"text": "aama Foreclose panna mudiyuma Evlo aagum", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/14"}
+{"text": "busy now and anwyay i have no money.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/16"}
+{"text": "ok ho gaya ji utr number bhej deta hoon", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/12"}
+{"text": "yes payment done via net banking yesterday night", "label": "already_paid", "lang": "en", "group": "already_paid/en/17"}
+{"text": "Indha SIM ippo dhaan vaanginen avar yaaurnu theriyadhu", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/6"}
+{"text": "Abhi busy hoon par shaam ko pay kar dunga.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/19"}
+{"text": "Account details bhej skate ho?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/4"}
+{"text": "5 tarikh ko bhej diya aapko mil jana chahiye", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/21"}
+{"text": "inga paarunga Ovvoru maasamum correct ah kattuven idhuvum katiten", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/15"}
+{"text": "what is the total outstanding amount", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/5"}
+{"text": "Your statement doesn't match my agreement.", "label": "dispute", "lang": "en", "group": "dispute/en/15"}
+{"text": "Ntehu katiten check panunga", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/1"}
+{"text": "see i'm done with this loan, i won't pay anything.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/12"}
+{"text": "Lagta h aapne galat number milaya h didi", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/4"}
+{"text": "account details anuppa mudiyuma", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/4"}
+{"text": "my brother is sending money i'll pay on month end", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/14"}
+{"text": "Busy right now but I'll pay before next Wednesday.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/22"}
+{"text": "I cleared this month's EMI two days ago.", "label": "already_paid", "lang": "en", "group": "already_paid/en/8"}
+{"text": "Aapka sttaement mere agreement se match nahi karta.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/15"}
+{"text": "ok bhool jao paisa nhi milega", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/9"}
+{"text": "Maine sirf ₹5,150 liya tha, total itna kaise?", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/18"}
+{"text": "busy right now but i'll pay before saturday", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/22"}
+{"text": "hmm check ur records, it's paid.", "label": "already_paid", "lang": "en", "group": "already_paid/en/16"}
+{"text": "hmm avar pona varusham iranthutaru naan avaorda paiyan", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/10"}
+{"text": "Wrong EMI amount please correct it first", "label": "dispute", "lang": "en", "group": "dispute/en/19"}
+{"text": "Will do it through GPay in an hour.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/10"}
+{"text": "hmm Pona Saturday settle aayiduchu.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/14"}
+{"text": "seri Appa hospital la irukkaru ella panamum anga pochu", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/2"}
+{"text": "hmm what is the amount bro", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/18"}
+{"text": "5 tarikh ko bhej diya, aapko mil jana chahiye.", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/21"}
+{"text": "sorry, neenga thedura aal naan ila.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/9"}
+{"text": "haan busy hoon baad me call karo", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/17"}
+{"text": "I think you dialled the wrong number madam", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/4"}
+{"text": "na nahi dunga", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/19"}
+{"text": "hello that's my tenant, he moved out months ago.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/14"}
+{"text": "late fee kitni hai", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/16"}
+{"text": "saalry aate hi emi bhar dunga.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/1"}
+{"text": "Customer care number kudunga", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/19"}
+{"text": "send me the receipt for last month", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/12"}
+{"text": "listen The loan amount I received was less than what u show.", "label": "dispute", "lang": "en", "group": "dispute/en/13"}
+{"text": "seri naalaiku kaalaila first velaiye idhu dhaan", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/22"}
+{"text": "Appa hospital la irukkaru, ella pnaamum anga pochu.", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/2"}
+{"text": "wrong no pls check", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/17"}
+{"text": "aama emi amount thappu, mudhalla sari panunga.", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/19"}
+{"text": "haan Hospital mein hoon baad mein call karo", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/6"}
+{"text": "inhda thadava vivasayam poiduchu, katta mudiyadhu.", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/17"}
+{"text": "this is an ofifce number, no such employee.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/11"}
+{"text": "class la irukken lucnh apram call pannunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/11"}
+{"text": "ECS pochu, bank SMS um vandhuchu.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/18"}
+{"text": "ye ab uska number nhi h.", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/2"}
+{"text": "Account details anuppa mudiuyma", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/4"}
+{"text": "nalaaikku kattiduren anna", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/0"}
+{"text": "maine sirf rs 12000 liya tha total itna kaise", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/18"}
+{"text": "Abhi busy hoon ji, kal call karna.", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/3"}
+{"text": "Will do it through GPay in an hour", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/10"}
+{"text": "see not paying, dont call again", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/6"}
+{"text": "My brother is sending money, I'll pay on Saturday.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/14"}
+{"text": "indha emi eppavume katta maatten", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/16"}
+{"text": "suniye Tenrue 12 mahine ka tha khatam ho gaya kuch due nhi", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/17"}
+{"text": "Ovvoru maasamum correct ah kattuven, idhuvum kattiten.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/15"}
+{"text": "hmm My wife paid it on my behalf yesterday.", "label": "already_paid", "lang": "en", "group": "already_paid/en/9"}
+{"text": "emi toh 5 tarikh ko auto debit ho gaya", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/2"}
+{"text": "lagta h aapne galat number milaya h madam", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/4"}
+{"text": "emi toh 5 tairkh ko auto debit ho gaya", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/2"}
+{"text": "GPay se abhi bhejta hoon.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/20"}
+{"text": "Send me the receipt for last month.", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/12"}
+{"text": "i'm at work can't talk", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/4"}
+{"text": "ye ab uska number nahi hai", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/2"}
+{"text": "not paying dont call again", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/6"}
+{"text": "pona saturday settle aayiduchu", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/14"}
+{"text": "Rendu maasama salary varala, eppadi kattuven.", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/5"}
+{"text": "kaise pay karu link h kya", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/3"}
+{"text": "arre Aapka statement mere agreement se match nahi karta.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/15"}
+{"text": "acha aaj shaam tak kar deti hoon", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/3"}
+{"text": "tenure 12 maasam dhaan mudinjiduchu onnum due ila", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/17"}
+{"text": "ipo busy nalaiku call panunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/3"}
+{"text": "payment done via net banking yesterday night", "label": "already_paid", "lang": "en", "group": "already_paid/en/17"}
+{"text": "send whoever you want i won't pay", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/11"}
+{"text": "₹5,150 me peanlty bhi h kya?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/7"}
+{"text": "seri vandi otitu irukken, apram call pannunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/0"}
+{"text": "Abhi busy hoon, kal call karna.", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/3"}
+{"text": "ok call my number afetr 8 pm.", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/16"}
+{"text": "Full EMI ku badhila konjam konajma kattalama", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/19"}
+{"text": "hmm ecs pochu bank sms um vandhuchu", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/18"}
+{"text": "hello Not a good time, try again later.", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/9"}
+{"text": "Bonus is due next week, I'll clear the full amount then.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/17"}
+{"text": "suniye gpay se abhi bhejta hoon ji", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/20"}
+{"text": "rendu maasama salary varala eppadi kattuven", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/5"}
+{"text": "My wife paid it on my behalf yesterday.", "label": "already_paid", "lang": "en", "group": "already_paid/en/9"}
+{"text": "hello Send whoever u want I won't pay", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/11"}
+{"text": "acha bhool jao, paisa nahi milega.", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/9"}
+{"text": "hmm All my savings are gone, I don't know when I can pay.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/18"}
+{"text": "All my savigns are gone I don't know when I can pay", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/18"}
+{"text": "hmm anna kitta irundhu panam varudhu, 1st kattiduren.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/10"}
+{"text": "Full EMI ku badhila konjam konjama kattalama", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/19"}
+{"text": "Payment done via net banking yesterday ngiht", "label": "already_paid", "lang": "en", "group": "already_paid/en/17"}
+{"text": "aama class la irukken lunch apram call panunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/11"}
+{"text": "Eppadi pay pannanum, link irukka?", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/3"}
+{"text": "Naalaikku kattiduren sir.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/0"}
+{"text": "Tenure 12 maasam dhaan, mudinjiduchu, onnum due illa.", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/17"}
+{"text": "Call my number after 8 pm.", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/16"}
+{"text": "Mummy se le ke kal bhar deta hoon", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/23"}
+{"text": "account detalis anuppa mudiyuma", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/4"}
+{"text": "listen my brother is sending money, i'll pay on next monday.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/14"}
+{"text": "EMI toh 5 tarikh ko auto debit ho gaya.", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/2"}
+{"text": "wo meri behen h abhi bahar gayi hui h", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/7"}
+{"text": "Nethu kattiten, check pannunga.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/1"}
+{"text": "Which loan is this about?", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/2"}
+{"text": "seri Anna kitta irundhu panam varudhu next Monday kattiduren", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/10"}
+{"text": "ok wrong no pls check", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/17"}
+{"text": "nethu kattiten check pannunga", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/1"}
+{"text": "arre busy hoon baad me call karo", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/17"}
+{"text": "yes i'm done with this loan i won't pay anything", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/12"}
+{"text": "see got it i'll pay before the due date", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/12"}
+{"text": "Write off pannikonga, thirumba kudukka maatten.", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/18"}
+{"text": "paarunga Indha EMI eppavume katta maatten.", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/16"}
+{"text": "Payment done via net banking yesterday night.", "label": "already_paid", "lang": "en", "group": "already_paid/en/17"}
+{"text": "cooling off period la ye loan cancel pannitten", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/14"}
+{"text": "Busy right now but I'll pay before Friday.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/22"}
+{"text": "inga paarunga ovvoru maasamum correct ah kattuven idhuvum kattiten", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/15"}
+{"text": "yes That's my tenant, he moved out months ago.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/14"}
+{"text": "dekho aaj saham tak kar deti hoon", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/3"}
+{"text": "papa hospital mein hain saare paise wahan lag gaye", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/2"}
+{"text": "ok ye chhupe hue charges kabhi bataye hi nahi.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/16"}
+{"text": "Travel la irukken, Monday call pannunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/10"}
+{"text": "suniye abhi busy hoon sir kal call karna", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/3"}
+{"text": "papa hsopital me hain saare pese wahan lag gaye", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/2"}
+{"text": "suniye ye ab uska number nhi h", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/2"}
+{"text": "theriyum bro innakie kattiduren", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/16"}
+{"text": "my brother is sending money i'll pay on saturday", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/14"}
+{"text": "naalaiku kaalalia first velaiye idhu dhaan", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/22"}
+{"text": "haan mummy se le ke kal bhar deta hoon", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/23"}
+{"text": "hospital me hoon baad me call karo", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/6"}
+{"text": "hmm cooling off period la ye loan cancel pannitten.", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/14"}
+{"text": "Not interested in paying, bye.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/14"}
+{"text": "That's my tenant, he moved out months ago.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/14"}
+{"text": "Not inetrested in paying, bye.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/14"}
+{"text": "EMI amount thappu, mudhalla sari pannunga.", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/19"}
+{"text": "dekho ho gaya ji utr number bhej deta hoon", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/12"}
+{"text": "All my savings are gone, I don't know when I can pay.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/18"}
+{"text": "hello send whoever u want, i won't pay.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/11"}
+{"text": "Foreclose panna mudiyuma? Evlo aagum?", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/14"}
+{"text": "haan Friday ko bhej diya apako mil jana chahiye", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/21"}
+{"text": "yes bonus is due next week, i'll clear the full amount then.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/17"}
+{"text": "yes this is not my loan account", "label": "dispute", "lang": "en", "group": "dispute/en/10"}
+{"text": "late fee kitni h?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/16"}
+{"text": "Abhi paise nahi hai didi", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/0"}
+{"text": "₹2500 mein penalty bhi hai kya", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/7"}
+{"text": "not a good time try again later", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/9"}
+{"text": "Month end kulla full ah clear panniduren.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/15"}
+{"text": "ok indha emi eppavume katta maatten.", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/16"}
+{"text": "indha thadava vivasayam poiduchu ktata mudiyadhu", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/17"}
+{"text": "Ho gaya ji, UTR number bhej deta hoon.", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/12"}
+{"text": "abhi pese nhi h sir", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/0"}
+{"text": "arre abhi busy hoon par shaam ko pay kar dunga", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/19"}
+{"text": "safar me hoon monday ko call karna", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/10"}
+{"text": "Busy right now but I'll pay beofre Saturday", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/22"}
+{"text": "3,999 mein penalty bhi hai kya?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/7"}
+{"text": "nahi bharna mujhe dobara call mat karna", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/6"}
+{"text": "Aapka statement mere agreement se match nahi karta.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/15"}
+{"text": "this is not my loan account", "label": "dispute", "lang": "en", "group": "dispute/en/10"}
+{"text": "hmm bonus is due next week, i'll clear the full amount then.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/17"}
+{"text": "hmm ipo busy nalaiku call panunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/3"}
+{"text": "what is the amount sir", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/18"}
+{"text": "inga paarunga idhu en loan account illa", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/10"}
+{"text": "Send whoever you want, I won't pay.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/11"}
+{"text": "naalaiku kaalaila first velaiye idhu dhaan", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/22"}
+{"text": "hmm that's my tenant, he moevd out months ago.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/14"}
+{"text": "Check your records, it's paid.", "label": "already_paid", "lang": "en", "group": "already_paid/en/16"}
+{"text": "my husband passed away recently i can't manage the payments", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/21"}
+{"text": "This is an office number, no such employee.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/11"}
+{"text": "Indha loan katta koodadhu nu mudivu pannitten", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/5"}
+{"text": "Papa hospital mein hain, saare paise wahan lag gaye.", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/2"}
+{"text": "hlelo I'm at work can't talk", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/4"}
+{"text": "yes i lost my job last month, i can't pay this emi.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/1"}
+{"text": "hlelo got it i'll pay before the due date", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/12"}
+{"text": "inga paarunga indha loan katta koodadhu nu mudivu pannitten", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/5"}
+{"text": "suniye kal hi bhar diya tha, check karo.", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/1"}
+{"text": "avar pona varusham iranthutaru naan aavroda paiyan", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/10"}
+{"text": "acha tum log pareshaan karte ho isliye nhi dnuga", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/7"}
+{"text": "That's my tenant, he moved out monhts ago.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/14"}
+{"text": "Customer care number kudunga.", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/19"}
+{"text": "tenure 12 mahine ka tha khatam ho gaya kuch due nhi", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/17"}
+{"text": "inga paarunga indha emi eppavume katta maatten.", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/16"}
+{"text": "Hospital mein hoon, baad mein call karo.", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/6"}
+{"text": "Wo meri behen hai, abhi bahar gayi hui hai.", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/7"}
+{"text": "Account details bhej sakte ho?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/4"}
+{"text": "write off pannikonga thirumba kudukka maatten", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/18"}
+{"text": "acha Aaj shaam tak kar deti hoon.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/3"}
+{"text": "Vandi otitu irukken, apram call pannunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/0"}
+{"text": "ok Accuont details anuppa mudiyuma?", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/4"}
+{"text": "Salary aate hi EMI bhar dunga", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/1"}
+{"text": "Andha perla inga yaarum illa.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/8"}
+{"text": "i think u dialled the worng number.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/4"}
+{"text": "nalaiku kattiduren bro", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/0"}
+{"text": "I lost my job last month, I can't pay this EMI.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/1"}
+{"text": "ecs pochu bank sms um vandhuchu", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/18"}
+{"text": "Appa hospital la irukkaru, ella panamum anga pochu.", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/2"}
+{"text": "Busy now and anyway I have no money", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/16"}
+{"text": "ok Month end kulla full ah clear panniduren", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/15"}
+{"text": "hmm wrong no pls check", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/17"}
+{"text": "ok I lost my job last month, I can't pay this EMI.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/1"}
+{"text": "lagta h aapne glaat number milaya h bhaiya", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/4"}
+{"text": "haan Wo meri bheen h, abhi bahar gayi hui h.", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/7"}
+{"text": "idhu en loan account illa", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/10"}
+{"text": "Ippo busy, naalaikku call pannunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/3"}
+{"text": "bhool jao paisa nahi milgea", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/9"}
+{"text": "My husband passed away recently, I can't manage the payments.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/21"}
+{"text": "Busy now and anyway I have no money.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/16"}
+{"text": "Late fee kitni h", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/16"}
+{"text": "suniye Abhi busy hoon par shaam ko pay kar dunga", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/19"}
+{"text": "see Will do it through GPay in an hour.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/10"}
+{"text": "abhi pese nhi h didi", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/0"}
+{"text": "na nhi dunga", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/19"}
+{"text": "my wife paid it on my bhealf yesterday", "label": "already_paid", "lang": "en", "group": "already_paid/en/9"}
+{"text": "Indha thadava vivasayam poiduchu, katta mudiyadhu.", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/17"}
+{"text": "₹2,500 mein penalty bhi hai kya?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/7"}
+{"text": "Ho gaya ji UTR number bhej deta hoon", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/12"}
+{"text": "hmm Andha perla inga yaarum illa.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/8"}
+{"text": "what is the amount ma'am", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/18"}
+{"text": "ippo busy akka, naalakiku call pannunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/3"}
+{"text": "hmm indha sim ipo dhaan vaanginen avar yaarunu theriyadhu", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/6"}
+{"text": "Wrong EMI amount, please correct it first.", "label": "dispute", "lang": "en", "group": "dispute/en/19"}
+{"text": "listen wrnog emi amount, please correct it first.", "label": "dispute", "lang": "en", "group": "dispute/en/19"}
+{"text": "not paying, dont call again", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/6"}
+{"text": "ok indha sim ippo dhaan vaanginen avar yaarunu theriyadhu", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/6"}
+{"text": "ok not paynig dont call again", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/6"}
+{"text": "agle Wednesday ko bhej diya aapko mil jana chahiye", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/21"}
+{"text": "Safar me hoon, Monday ko call karna.", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/10"}
+{"text": "check ur records it's paid", "label": "already_paid", "lang": "en", "group": "already_paid/en/16"}
+{"text": "Cooling off period la ye loan cancel pannitten.", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/14"}
+{"text": "Not interesetd in paying, bye.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/14"}
+{"text": "Tum log pareshaan karte ho, isliye nahi dunga.", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/7"}
+{"text": "I cleared this month's EMI two days ago", "label": "already_paid", "lang": "en", "group": "already_paid/en/8"}
+{"text": "acha wo mera kirayedar tha mahino pehle chala gaya", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/14"}
+{"text": "haan tenure 12 mahine ka tha khatam ho gaya kuch due nhi", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/17"}
+{"text": "Indha thadava vivasayam poiduchu, ktata mudiyadhu.", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/17"}
+{"text": "inga paarunga sorry, neenga thedura aal naan illa.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/9"}
+{"text": "dhandha bilkul band pada h koi icnome nhi", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/7"}
+{"text": "Pona Saturday settle aayiduchu.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/14"}
+{"text": "indha thadava vivasayam poiduchu katta mudiyadhu", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/17"}
+{"text": "Indha SIM ippo dhaan vaanginen, avar yaarunu theriyadhu.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/6"}
+{"text": "Ye chhupe hue charges kabhi bataye hi nahi.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/16"}
+{"text": "listen bonus is due next week i'll clear the full amount then", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/17"}
+{"text": "Full EMI ku badhila konjam konjama kattalama?", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/19"}
+{"text": "Lagta hai aapne galat number milaya hai bhaiya.", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/4"}
+{"text": "Travel la irukken, Monady call panunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/10"}
+{"text": "I think you dialled the wrong number bro.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/4"}
+{"text": "acha abhi paise nahi hai madam", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/0"}
+{"text": "Abhi paise nahi hai sir.", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/0"}
+{"text": "Theriyum, innaike kattiduren.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/16"}
+{"text": "emi amount thappu, mudhalla sari panunga.", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/19"}
+{"text": "listen ur statement doesn't match my agreement", "label": "dispute", "lang": "en", "group": "dispute/en/15"}
+{"text": "ok Ye ab uska number nhi h", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/2"}
+{"text": "Aaj shaam tak kar deti hoon.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/3"}
+{"text": "inga paarunga katta maatten thirumba call pannadheenga", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/6"}
+{"text": "naalaiku kalaaila first velaiye idhu dhaan", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/22"}
+{"text": "suniye Dhandha bilkul band pada h, koi income nhi.", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/7"}
+{"text": "suniye Lagta h aapne galat number milaya h mdaam", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/4"}
+{"text": "Indha EMI eppavume katta maatten.", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/16"}
+{"text": "ok check ur records it's paid", "label": "already_paid", "lang": "en", "group": "already_paid/en/16"}
+{"text": "yes This is an office number no such employee", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/11"}
+{"text": "eppadi pay pannanum link irukka", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/3"}
+{"text": "nethu katiten check panunga", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/1"}
+{"text": "gpay se abhi bhejta hoon sir", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/20"}
+{"text": "class la irukken, lunch apram call panunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/11"}
+{"text": "mahine ke end ko bhej diya aapko mil jana chahiye", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/21"}
+{"text": "I'm at work, can't talk.", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/4"}
+{"text": "ok Hospital me hoon baad me call karo", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/6"}
+{"text": "appa hospital la irukkaru ella panamum anga pcohu", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/2"}
+{"text": "listen this is not my loan acconut", "label": "dispute", "lang": "en", "group": "dispute/en/10"}
+{"text": "gpay se abhi bhejta hoon didi", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/20"}
+{"text": "Sambhalne mein kuch mahnie lagenge.", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/15"}
+{"text": "Sorry, neenga thedura aal naan illa.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/9"}
+{"text": "adnha perla inga yaarum ila", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/8"}
+{"text": "Not a good time, try again later.", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/9"}
+{"text": "ok ippo busy bro naalaikku call pannunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/3"}
+{"text": "Salary aate hi EMI bhar dunga.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/1"}
+{"text": "kaise pay karu, link h kya?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/3"}
+{"text": "paarunga Foreclose panna mudiyuma Evlo aagum", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/14"}
+{"text": "bonus is due next week i'll clear the full amount then", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/17"}
+{"text": "maine sirf 3999 liya tha total itna kaise", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/18"}
+{"text": "ktata maatten thirumba call pannadheenga", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/6"}
+{"text": "Can we talk later I'm with customers", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/12"}
+{"text": "send me the recepit for last month", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/12"}
+{"text": "na nhi dnuga", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/19"}
+{"text": "Bhool jao paisa nhi milega", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/9"}
+{"text": "Cooling off preiod la ye loan cancel pannitten.", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/14"}
+{"text": "Busy right now but I'll pay before next Wednesday", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/22"}
+{"text": "papa hospital me hain saare pese wahan lag gaye", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/2"}
+{"text": "avar pona varusham iranthutaru naan avaroda paiyan", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/10"}
+{"text": "Safar mein hoon Monday ko call karna", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/10"}
+{"text": "hosiptal mein hoon baad mein call karo", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/6"}
+{"text": "Wo meri behen h abhi baahr gayi hui h", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/7"}
+{"text": "Appa hosiptal la irukkaru, ella panamum anga pochu.", "label": "financial_hardship", "lang": "tanglish", "group": "financial_hardship/tanglish/2"}
+{"text": "aapka statmeent mere agreement se match nhi karta.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/15"}
+{"text": "Tum log pareshaan karte ho isliye nahi dunga", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/7"}
+{"text": "Got it I'll pay befroe the due date", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/12"}
+{"text": "Safar mein hoon, Monday ko call karna.", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/10"}
+{"text": "dekho Saalry aate hi EMI bhar dunga", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/1"}
+{"text": "katta maatten thirumba call pannadheenga", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/6"}
+{"text": "kal hi bhar diya tha check karo", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/1"}
+{"text": "Dhandha bilkul band pada hai, koi income nahi.", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/7"}
+{"text": "haan Kasie pay karu, link h kya?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/3"}
+{"text": "acha Kal hi bhar diya tha check karo", "label": "already_paid", "lang": "hinglish", "group": "already_paid/hinglish/1"}
+{"text": "busy hoon baad me call karo", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/17"}
+{"text": "listen send whoever u want, i won't pay.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/11"}
+{"text": "month end kulla full ah clear panniduern", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/15"}
+{"text": "Sambhalne me kuch mahine lagenge.", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/15"}
+{"text": "send me the rceeipt for last month.", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/12"}
+{"text": "my wife paid it on my behalf yesterday", "label": "already_paid", "lang": "en", "group": "already_paid/en/9"}
+{"text": "listen My wife paid it on my behalf yesterday", "label": "already_paid", "lang": "en", "group": "already_paid/en/9"}
+{"text": "pona saturady settle aayiduchu.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/14"}
+{"text": "Tenure 12 mahine ka tha, khatam ho gaya, kuch due nahi.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/17"}
+{"text": "The loan amount I received was less than what you show.", "label": "dispute", "lang": "en", "group": "dispute/en/13"}
+{"text": "Got it, I'll pay before the due date.", "label": "promise_to_pay", "lang": "en", "group": "promise_to_pay/en/12"}
+{"text": "indha sim ipo dhaan vaanginen, avar yaarunu theriyadhu.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/6"}
+{"text": "ok nalaiku kattiduren sir.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/0"}
+{"text": "Bhool jao, paisa nahi milega.", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/9"}
+{"text": "nahi bhrana mujhe dobara call mat karna", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/6"}
+{"text": "i lost my job last motnh i can't pay this emi", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/1"}
+{"text": "seri month end kulla full ah clear panniduren.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/15"}
+{"text": "i think you dialled the wrong number madam.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/4"}
+{"text": "pona satudray settle aayiduchu.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/14"}
+{"text": "travel la irukken monday call panunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/10"}
+{"text": "hello ur statement doesn't match my agreement", "label": "dispute", "lang": "en", "group": "dispute/en/15"}
+{"text": "yes Busy now and anyway I have no money.", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/16"}
+{"text": "Ovvoru maasaumm correct ah kattuven, idhuvum katiten.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/15"}
+{"text": "Account details anuppa mudiyuma?", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/4"}
+{"text": "inga paarunga customer care numebr kudunga", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/19"}
+{"text": "travel la irukken monday call pannunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/10"}
+{"text": "Kaise pay karu, link hai kya?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/3"}
+{"text": "hmm send me the receipt for last month", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/12"}
+{"text": "Indha loan katta koodadhu nu mudivu pannitten.", "label": "refuses_to_pay", "lang": "tanglish", "group": "refuses_to_pay/tanglish/5"}
+{"text": "ovvoru maasamum correct ah kattuven, idhuvum katiten.", "label": "already_paid", "lang": "tanglish", "group": "already_paid/tanglish/15"}
+{"text": "kiase pay karu, link h kya?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/3"}
+{"text": "tenure 12 maasam dhaan mudinjiduchu onnum due illa", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/17"}
+{"text": "Late fee kitni hai?", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/16"}
+{"text": "hmm Which loan is this about?", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/2"}
+{"text": "abhi busy hoon par shaam ko pay kr dunga.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/19"}
+{"text": "nhi bharna mujhe dobara call mat karna", "label": "refuses_to_pay", "lang": "hinglish", "group": "refuses_to_pay/hinglish/6"}
+{"text": "Account details bhej sakte ho", "label": "asks_for_details", "lang": "hinglish", "group": "asks_for_details/hinglish/4"}
+{"text": "Mummy se le ke kal bhar deta hoon.", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/23"}
+{"text": "Ye chhupe hue chrages kabhi bataye hi nahi.", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/16"}
+{"text": "listen all my savings are gone i don't know when i can pay", "label": "financial_hardship", "lang": "en", "group": "financial_hardship/en/18"}
+{"text": "paarunga month end kulla full ah clear panniduren.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/15"}
+{"text": "I think u dialled the wrong number.", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/4"}
+{"text": "Abhi busy hoon didi, kal call karna.", "label": "call_back_later", "lang": "hinglish", "group": "call_back_later/hinglish/3"}
+{"text": "Class la irukken, lunch apram call pannunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/11"}
+{"text": "yes The loan amount I received was less than what you show.", "label": "dispute", "lang": "en", "group": "dispute/en/13"}
+{"text": "This is an office number no such employee", "label": "wrong_person", "lang": "en", "group": "wrong_person/en/11"}
+{"text": "foreclose panna mudiyuma evlo aagum", "label": "asks_for_details", "lang": "tanglish", "group": "asks_for_details/tanglish/14"}
+{"text": "Can we talk later? I'm with customers.", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/12"}
+{"text": "Dhandha bilkul band pada hai koi income nahi", "label": "financial_hardship", "lang": "hinglish", "group": "financial_hardship/hinglish/7"}
+{"text": "Theriyum bro, innaike kattiduren.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/16"}
+{"text": "Wo meri bheen h abhi bahar gayi hui h", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/7"}
+{"text": "hmm Vandi otitu irukken apram call pannunga", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/0"}
+{"text": "ye chhupe hue chagres kabhi bataye hi nhi", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/16"}
+{"text": "Anna kitta irundhu panam varudhu, 20th kattiduren.", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/10"}
+{"text": "Wihch loan is this about?", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/2"}
+{"text": "What is the total outstanding amount?", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/5"}
+{"text": "call my number after 8 pm", "label": "call_back_later", "lang": "en", "group": "call_back_later/en/16"}
+{"text": "abhi busy hoon par shaam ko pay kar dnuga", "label": "promise_to_pay", "lang": "hinglish", "group": "promise_to_pay/hinglish/19"}
+{"text": "hmm Anna kitta irundhu panam varudhu Friday kattiduren", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/10"}
+{"text": "ok what is the amount ma'am", "label": "asks_for_details", "lang": "en", "group": "asks_for_details/en/18"}
+{"text": "ok vandi ottiu irukken, apram call panunga.", "label": "call_back_later", "lang": "tanglish", "group": "call_back_later/tanglish/0"}
+{"text": "Maine sirf 6k liya tha, total itna kaise?", "label": "dispute", "lang": "hinglish", "group": "dispute/hinglish/18"}
+{"text": "cooling off period la ye loan canecl pannitten", "label": "dispute", "lang": "tanglish", "group": "dispute/tanglish/14"}
+{"text": "Theriyum innaike kattiduren", "label": "promise_to_pay", "lang": "tanglish", "group": "promise_to_pay/tanglish/16"}
+{"text": "I'm done with this loan, I won't pay anything.", "label": "refuses_to_pay", "lang": "en", "group": "refuses_to_pay/en/12"}
+{"text": "adnha perla inga yaarum illa.", "label": "wrong_person", "lang": "tanglish", "group": "wrong_person/tanglish/8"}
+{"text": "ok ur statement doesn't match my agreement", "label": "dispute", "lang": "en", "group": "dispute/en/15"}
+{"text": "Wo mera kirayedar tha, mahino pehle chala gaya.", "label": "wrong_person", "lang": "hinglish", "group": "wrong_person/hinglish/14"}

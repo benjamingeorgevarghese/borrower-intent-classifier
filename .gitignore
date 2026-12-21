@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.pytest_cache/
+model/
+results/smoke.json
+*.log
+.env

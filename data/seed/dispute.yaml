@@ -1,0 +1,65 @@
+# Replies that say the amount, charges or loan are wrong.
+label: dispute
+en:
+  - This amount is wrong, my EMI is not {amount}.
+  - Why is there a late fee? I paid on time.
+  - I never took this loan.
+  - These penalty charges are incorrect.
+  - My loan was closed last year, how is there an EMI?
+  - The interest you're charging is not what was agreed.
+  - I was told the EMI would be lower, this is wrong.
+  - I didn't sign up for any insurance, remove that charge.
+  - Someone took this loan using my documents, it's fraud.
+  - The bounce charge is wrong, my account had money.
+  - this is not my loan account
+  - You've charged me twice for the same month.
+  - I foreclosed the loan, I have the NOC.
+  - The loan amount I received was less than what you show.
+  - I cancelled this loan within the cooling-off period.
+  - Your statement doesn't match my agreement.
+  - I'm not paying these hidden charges, they were never explained.
+  - The tenure was 12 months and it's over, nothing is due.
+  - I only took {amount}, why is the total so high?
+  - Wrong EMI amount, please correct it first.
+hinglish:
+  - Ye amount galat hai, meri EMI {amount} nahi hai.
+  - Late fee kyu lagayi? Maine time pe bhara tha.
+  - Maine ye loan liya hi nahi.
+  - Ye penalty charges galat hain.
+  - Mera loan pichle saal band ho gaya tha, EMI kaise?
+  - Jo interest laga rahe ho wo tay nahi hua tha.
+  - Mujhe EMI kam batayi thi, ye galat hai.
+  - Maine koi insurance nahi liya, wo charge hatao.
+  - Kisi ne mere documents se loan liya, ye fraud hai.
+  - Bounce charge galat hai, account mein paise the.
+  - ye mera loan account nahi hai
+  - Ek hi mahine ka do baar kaat liya.
+  - Loan foreclose kar diya tha, NOC hai mere paas.
+  - Jitna loan mila wo aapke dikhaye se kam tha.
+  - Cooling off period mein loan cancel kar diya tha.
+  - Aapka statement mere agreement se match nahi karta.
+  - Ye chhupe hue charges kabhi bataye hi nahi.
+  - Tenure 12 mahine ka tha, khatam ho gaya, kuch due nahi.
+  - Maine sirf {amount} liya tha, total itna kaise?
+  - EMI amount galat hai, pehle theek karo.
+tanglish:
+  - Indha amount thappu, en EMI {amount} illa.
+  - Late fee yen pottirukeenga? Naan correct time la kattinen.
+  - Indha loan naan edukkave illa.
+  - Indha penalty charges thappu.
+  - En loan pona varusham close aayiduchu, eppadi EMI?
+  - Neenga podra interest pesinadhu illa.
+  - EMI kammi nu sonneenga, idhu thappu.
+  - Naan endha insurance um edukkala, andha charge ah eduthudunga.
+  - Yaaro en documents vachu loan eduthirukkanga, idhu fraud.
+  - Bounce charge thappu, account la panam irundhuchu.
+  - idhu en loan account illa
+  - Ore maasathukku rendu thadava eduthirukeenga.
+  - Loan foreclose pannitten, NOC irukku.
+  - Enakku vandha loan amount neenga kaatradha vida kammi.
+  - Cooling off period la ye loan cancel pannitten.
+  - Unga statement en agreement oda match aagala.
+  - Indha hidden charges munnadi sollave illa.
+  - Tenure 12 maasam dhaan, mudinjiduchu, onnum due illa.
+  - Naan {amount} dhaan vaanginen, total eppadi ivlo?
+  - EMI amount thappu, mudhalla sari pannunga.
