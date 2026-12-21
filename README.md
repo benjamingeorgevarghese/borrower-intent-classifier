@@ -11,7 +11,50 @@ transcribes the reply, this model labels it in a few milliseconds on a CPU,
 and the agent decides what to say next. A low-confidence reply is treated as
 unclear and the agent asks again.
 
-<!-- RESULTS -->
+## Results
+
+| Model | Challenge macro F1 | English | Hinglish | Tanglish | Validation macro F1 |
+| --- | --- | --- | --- | --- | --- |
+| TF-IDF + logistic regression (baseline) | 0.838 | 0.812 | 0.843 | 0.860 | 0.873 |
+| Fine-tuned MuRIL | 0.820 ± 0.040 | 0.836 | 0.848 | 0.771 | 0.874 ± 0.010 |
+| **MuRIL + TF-IDF ensemble** | **0.868 ± 0.002** | 0.873 | 0.858 | 0.874 | 0.904 ± 0.014 |
+
+The challenge set is 192 replies written separately from the training data
+and never trained on. Fine-tuned rows are the mean and standard deviation over
+three training seeds. Macro F1 averages the F1 score of the eight labels, so
+every label counts equally. Scores are from
+[results/](results) and GitHub Actions run 50896805465.
+
+- **The ensemble wins.** Averaging the two models' probabilities beats either
+  one alone, and it is steady across seeds (± 0.002). The two make different
+  mistakes: TF-IDF keys on word endings ("kattiten" paid, "kattiduren" will
+  pay); MuRIL reads the reply as a whole. The weight between them was picked on
+  the validation set only.
+- **MuRIL alone is no better than the baseline here,** and it varies a lot
+  between seeds. With 1,493 training rows that is not a surprise; the
+  independent test set will show whether it generalises better.
+- **Speed:** the fine-tuned model labels one reply in about 54 ms on a GitHub
+  Actions CPU runner. One training seed takes about 16 minutes there.
+- **Honest caveat:** the challenge set was also used to compare the first
+  attempts (below), so it is not fully untouched. The independent test set
+  from other models is the next check.
+
+### What did not work first
+
+| Try | Change | Challenge macro F1 |
+| --- | --- | --- |
+| 1 | 4 epochs at learning rate 3e-5, all weights trained | 0.765 (3 seeds) |
+| 2 | Word embeddings frozen, 8 epochs at 5e-5 | 0.838 (1 seed) |
+| 3 | Same, 6 epochs, 3 seeds, plus the ensemble | 0.820 alone, 0.868 ensemble |
+
+The first run barely learned: training loss was still 1.6 after four epochs
+(it starts at 2.08, the loss of a random guess between eight labels). A check
+that the pretrained weights loaded, and that the tokenizer splits Hinglish and
+Tanglish without unknown tokens, ruled out a broken setup. The fix was a
+higher learning rate and longer training; by the end of try 2 the loss was 0.12.
+MuRIL's vocabulary of 197,000 words makes up most of its 238M parameters, so
+that table is frozen: it keeps what pretraining learned about rare words.
+
 
 ## Labels
 

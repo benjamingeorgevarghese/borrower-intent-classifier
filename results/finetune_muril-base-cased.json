@@ -1,0 +1,71 @@
+{
+  "base_model": "google/muril-base-cased",
+  "train_rows": 1493,
+  "settings": {
+    "epochs": 6,
+    "lr": 5e-05,
+    "batch_size": 16,
+    "max_len": 64,
+    "seeds": [
+      13,
+      21,
+      42
+    ],
+    "freeze_embeddings": true
+  },
+  "val_macro_f1": {
+    "mean": 0.8735,
+    "std": 0.0096,
+    "runs": [
+      0.8724,
+      0.8645,
+      0.8836
+    ]
+  },
+  "challenge_macro_f1": {
+    "mean": 0.8195,
+    "std": 0.0399,
+    "runs": [
+      0.8603,
+      0.7805,
+      0.8178
+    ]
+  },
+  "ensemble_val_macro_f1": {
+    "mean": 0.9035,
+    "std": 0.0139,
+    "runs": [
+      0.9025,
+      0.8901,
+      0.9178
+    ]
+  },
+  "ensemble_challenge_macro_f1": {
+    "mean": 0.8682,
+    "std": 0.0024,
+    "runs": [
+      0.87,
+      0.8655,
+      0.869
+    ]
+  },
+  "ensemble_challenge_macro_f1_by_lang": {
+    "en": 0.8727,
+    "hinglish": 0.858,
+    "tanglish": 0.8742
+  },
+  "ensemble_weights": [
+    0.25,
+    0.5,
+    0.5
+  ],
+  "challenge_macro_f1_by_lang": {
+    "en": 0.8361,
+    "hinglish": 0.848,
+    "tanglish": 0.7707
+  },
+  "latency_ms_cpu_one_reply": 53.6,
+  "train_minutes_per_seed": 16.4,
+  "parameters_millions": 237.6,
+  "note": "Reported run: GitHub Actions run 50896805465 (per-seed detail is in that run's results artifact). MuRIL with frozen word embeddings, 6 epochs at 5e-5, best epoch picked on validation; ensemble weight picked on validation from 0.25, 0.5 and 0.75."
+}

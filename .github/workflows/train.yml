@@ -10,7 +10,7 @@ on:
         default: google/muril-base-cased
       epochs:
         description: Epochs per seed
-        default: "8"
+        default: "6"
       seeds:
         description: Seeds, space-separated (one run each)
         default: "13 21 42"
