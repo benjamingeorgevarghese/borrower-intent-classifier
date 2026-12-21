@@ -1,0 +1,42 @@
+{
+  "base_model": "google/muril-base-cased",
+  "train_rows": 1493,
+  "settings": {
+    "epochs": 4,
+    "lr": 3e-05,
+    "batch_size": 16,
+    "max_len": 64,
+    "seeds": [
+      13,
+      21,
+      42
+    ]
+  },
+  "val_macro_f1": {
+    "mean": 0.8047,
+    "std": 0.0364,
+    "runs": [
+      0.8267,
+      0.8247,
+      0.7626
+    ]
+  },
+  "challenge_macro_f1": {
+    "mean": 0.7647,
+    "std": 0.0255,
+    "runs": [
+      0.759,
+      0.7926,
+      0.7425
+    ]
+  },
+  "challenge_macro_f1_by_lang": {
+    "en": 0.784,
+    "hinglish": 0.8147,
+    "tanglish": 0.6865
+  },
+  "latency_ms_cpu_one_reply": 52.4,
+  "train_minutes_per_seed": 22.2,
+  "parameters_millions": 237.6,
+  "note": "First run: 4 epochs at 3e-5, all weights trained. Underfit (training loss still 1.6 after 4 epochs)."
+}

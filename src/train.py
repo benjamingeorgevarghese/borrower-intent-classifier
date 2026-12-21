@@ -32,6 +32,12 @@ from evaluate import extra_test_sets, load_challenge, load_jsonl, mistakes, scor
 LABEL_TO_ID = {label: i for i, label in enumerate(LABELS)}
 
 
+def notice(title: str, message: str) -> None:
+    """On GitHub Actions, show progress as an annotation on the run while it is still going."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::notice title={title}::{message}", flush=True)
+
+
 def set_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
@@ -61,9 +67,21 @@ def smoke_model_and_tokenizer(texts: List[str]):
 
 def load_model_and_tokenizer(name: str):
     tokenizer = AutoTokenizer.from_pretrained(name)
-    model = AutoModelForSequenceClassification.from_pretrained(
-        name, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id=LABEL_TO_ID)
+    model, info = AutoModelForSequenceClassification.from_pretrained(
+        name, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id=LABEL_TO_ID,
+        output_loading_info=True)
+    # Only the new classification head should be missing. Anything else means the
+    # pretrained weights did not load and the model would train from scratch.
+    missing = [k for k in info.get("missing_keys", []) if not k.startswith("classifier")]
+    notice("weights loaded", json.dumps({"missing_besides_head": missing[:20],
+                                         "unexpected": list(info.get("unexpected_keys", []))[:20]}))
     return model, tokenizer
+
+
+def unknown_token_share(tokenizer, rows: List[Dict]) -> float:
+    ids = tokenizer([r["text"] for r in rows], truncation=True, max_length=64)["input_ids"]
+    total = sum(len(x) for x in ids)
+    return round(sum(x.count(tokenizer.unk_token_id) for x in ids) / total, 4) if total else 0.0
 
 
 def batches(rows: List[Dict], tokenizer, max_len: int, batch_size: int, shuffle: bool, seed: int):
@@ -107,8 +125,22 @@ def train_one(args, seed: int, train, val, challenge) -> Dict:
     else:
         model, tokenizer = load_model_and_tokenizer(args.model)
 
+    if seed == args.seeds[0]:
+        sample = tokenizer.tokenize(train[0]["text"])
+        notice("tokenizer", json.dumps({"unknown_share": unknown_token_share(tokenizer, train),
+                                        "example": train[0]["text"], "tokens": sample[:20]}, ensure_ascii=False))
+    if args.freeze_embeddings:
+        # The word-embedding table is most of MuRIL's weights (197k words x 768).
+        # Freezing it keeps what pretraining learned about rare words and makes each step cheaper.
+        model.base_model.embeddings.word_embeddings.weight.requires_grad = False
+
     loader = batches(train, tokenizer, args.max_len, args.batch_size, shuffle=True, seed=seed)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
+    decay, no_decay = [], []
+    for n, p in model.named_parameters():
+        if p.requires_grad:
+            (no_decay if n.endswith("bias") or "LayerNorm" in n or "layer_norm" in n else decay).append(p)
+    optimizer = torch.optim.AdamW([{"params": decay, "weight_decay": 0.01},
+                                   {"params": no_decay, "weight_decay": 0.0}], lr=args.lr)
     total_steps = len(loader) * args.epochs
     scheduler = get_linear_schedule_with_warmup(optimizer, int(0.1 * total_steps), total_steps)
 
@@ -129,6 +161,7 @@ def train_one(args, seed: int, train, val, challenge) -> Dict:
         val_f1 = score([r["label"] for r in val], val_pred, [r["lang"] for r in val])["macro_f1"]
         history.append({"epoch": epoch, "train_loss": round(statistics.mean(losses), 4), "val_macro_f1": val_f1})
         print(f"seed {seed} epoch {epoch}: loss {history[-1]['train_loss']:.4f}  val macro F1 {val_f1:.4f}", flush=True)
+        notice(f"seed {seed} epoch {epoch}", f"{json.dumps(history[-1])} after {round(time.time() - start)} s")
         if val_f1 > best_f1:
             best_f1, best_state = val_f1, copy.deepcopy(model.state_dict())
 
@@ -173,8 +206,9 @@ how they were made and what that means for these numbers.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", default="google/muril-base-cased")
-    parser.add_argument("--epochs", type=int, default=4)
-    parser.add_argument("--lr", type=float, default=3e-5)
+    parser.add_argument("--epochs", type=int, default=8)
+    parser.add_argument("--lr", type=float, default=5e-5)
+    parser.add_argument("--freeze-embeddings", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--max-len", type=int, default=64)
     parser.add_argument("--seeds", type=int, nargs="+", default=[13, 21, 42])
@@ -192,14 +226,20 @@ def main() -> None:
         train, val, challenge = train[:64], val[:24], challenge[:24]
         args.epochs, args.seeds, args.model = 1, args.seeds[:1], "smoke-tiny-bert"
 
-    results = [train_one(args, seed, train, val, challenge) for seed in args.seeds]
+    results = []
+    for seed in args.seeds:
+        results.append(train_one(args, seed, train, val, challenge))
+        run = results[-1]["run"]
+        notice(f"seed {seed} done", json.dumps({"val": run["val"]["macro_f1"], "challenge": run["challenge"]["macro_f1"],
+                                                "by_lang": run["challenge"]["macro_f1_by_lang"],
+                                                "minutes": round(run["train_seconds"] / 60, 1)}))
     runs = [r["run"] for r in results]
     best = max(results, key=lambda r: r["run"]["val"]["macro_f1"])
 
     summary = {
         "base_model": args.model,
         "train_rows": len(train),
-        "settings": {k: getattr(args, k) for k in ("epochs", "lr", "batch_size", "max_len", "seeds")},
+        "settings": {k: getattr(args, k) for k in ("epochs", "lr", "batch_size", "max_len", "seeds", "freeze_embeddings")},
         "val_macro_f1": mean_std([r["val"]["macro_f1"] for r in runs]),
         "challenge_macro_f1": mean_std([r["challenge"]["macro_f1"] for r in runs]),
         "challenge_macro_f1_by_lang": {

@@ -10,10 +10,13 @@ on:
         default: google/muril-base-cased
       epochs:
         description: Epochs per seed
-        default: "4"
+        default: "8"
       seeds:
         description: Seeds, space-separated (one run each)
         default: "13 21 42"
+      lr:
+        description: Learning rate
+        default: "5e-5"
       hub_repo:
         description: Hugging Face repo to publish the best run to, such as yourname/borrower-intent-muril (needs the HF_TOKEN secret). Leave empty to skip.
         default: ""
@@ -57,6 +60,7 @@ jobs:
         env:
           MODEL: ${{ inputs.model }}
           EPOCHS: ${{ inputs.epochs }}
+          LR: ${{ inputs.lr }}
           SEEDS: ${{ inputs.seeds }}
           HUB_REPO: ${{ inputs.hub_repo }}
         run: |
@@ -64,7 +68,7 @@ jobs:
           extra=()
           if [ -n "$HUB_REPO" ]; then extra=(--push-to-hub "$HUB_REPO"); fi
           # shellcheck disable=SC2086
-          python src/train.py --model "$MODEL" --epochs "$EPOCHS" --seeds $SEEDS "${extra[@]}" 2>&1 | tee train.log
+          python src/train.py --model "$MODEL" --epochs "$EPOCHS" --lr "$LR" --seeds $SEEDS "${extra[@]}" 2>&1 | tee train.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             echo "::error title=Training failed::$(tail -c 4000 train.log | tr '\n' ' ')"
