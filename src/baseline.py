@@ -10,7 +10,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline, make_union
 
 from build_dataset import ROOT
-from evaluate import load_challenge, load_jsonl, mistakes, score, write_result
+from evaluate import extra_test_sets, load_challenge, load_jsonl, mistakes, score, write_result
 
 
 def make_model():
@@ -30,7 +30,7 @@ def main() -> None:
     model.fit([r["text"] for r in train], [r["label"] for r in train])
 
     result = {"model": "tfidf-char-word + logistic regression", "train_rows": len(train)}
-    for name, rows in (("val", val), ("challenge", challenge)):
+    for name, rows in [("val", val), ("challenge", challenge), *extra_test_sets().items()]:
         pred = list(model.predict([r["text"] for r in rows]))
         result[name] = score([r["label"] for r in rows], pred, [r["lang"] for r in rows])
         result[name]["mistakes"] = mistakes(rows, pred)

@@ -27,7 +27,7 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
                           get_linear_schedule_with_warmup)
 
 from build_dataset import LABELS, ROOT
-from evaluate import load_challenge, load_jsonl, mistakes, score, write_result
+from evaluate import extra_test_sets, load_challenge, load_jsonl, mistakes, score, write_result
 
 LABEL_TO_ID = {label: i for i, label in enumerate(LABELS)}
 
@@ -135,7 +135,7 @@ def train_one(args, seed: int, train, val, challenge) -> Dict:
     model.load_state_dict(best_state)
     run = {"seed": seed, "train_seconds": round(time.time() - start), "epochs": history,
            "best_epoch": max(history, key=lambda h: h["val_macro_f1"])["epoch"]}
-    for name, rows in (("val", val), ("challenge", challenge)):
+    for name, rows in [("val", val), ("challenge", challenge), *args.extra.items()]:
         pred = predict(model, tokenizer, rows, args.max_len)
         run[name] = score([r["label"] for r in rows], pred, [r["lang"] for r in rows])
         run[name]["mistakes"] = mistakes(rows, pred)
@@ -187,6 +187,7 @@ def main() -> None:
     train = load_jsonl(ROOT / "data" / "train.jsonl")
     val = load_jsonl(ROOT / "data" / "val.jsonl")
     challenge = load_challenge()
+    args.extra = {} if args.smoke else extra_test_sets()
     if args.smoke:
         train, val, challenge = train[:64], val[:24], challenge[:24]
         args.epochs, args.seeds, args.model = 1, args.seeds[:1], "smoke-tiny-bert"
@@ -204,6 +205,7 @@ def main() -> None:
         "challenge_macro_f1_by_lang": {
             lang: mean_std([r["challenge"]["macro_f1_by_lang"][lang] for r in runs])["mean"]
             for lang in runs[0]["challenge"]["macro_f1_by_lang"]},
+        **{f"{name}_macro_f1": mean_std([r[name]["macro_f1"] for r in runs]) for name in args.extra},
         "latency_ms_cpu_one_reply": statistics.median(r["latency_ms_cpu_one_reply"] for r in runs),
         "train_minutes_per_seed": round(statistics.mean(r["train_seconds"] for r in runs) / 60, 1),
         "parameters_millions": runs[0]["parameters_millions"],

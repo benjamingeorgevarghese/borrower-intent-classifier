@@ -23,6 +23,12 @@ def load_challenge(path: Path = ROOT / "data" / "challenge.yaml") -> List[Dict]:
     return rows
 
 
+def extra_test_sets() -> Dict[str, List[Dict]]:
+    """Test sets that exist only after someone builds them (see make_test_set.py)."""
+    path = ROOT / "data" / "test_groq.jsonl"
+    return {"groq_test": load_jsonl(path)} if path.exists() else {}
+
+
 def score(gold: Sequence[str], pred: Sequence[str], langs: Sequence[str]) -> Dict:
     """Macro F1 overall and per language, F1 per label, accuracy and the confusion matrix."""
     result = {
