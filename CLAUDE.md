@@ -18,6 +18,7 @@ src/baseline.py      TF-IDF + logistic regression
 src/train.py         PyTorch fine-tuning loop, several seeds, optional publish
 src/predict.py       label replies with a trained model
 src/make_test_set.py independent test set through Groq
+src/agent_demo.py    LangGraph demo: the classifier routes an EMI reminder conversation
 results/*.json       scores; finetune_*.json come from the Train workflow
 notebooks/train_colab.ipynb   same training on a free Colab GPU
 ```

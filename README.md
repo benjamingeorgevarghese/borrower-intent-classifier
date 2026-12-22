@@ -127,6 +127,32 @@ Label replies with a trained model:
 python src/predict.py --model model "salary aate hi bhar dunga" "already kattiten sir"
 ```
 
+## Agent demo: the classifier as a router
+
+[src/agent_demo.py](src/agent_demo.py) runs the EMI reminder conversation as a
+LangGraph graph. The reply goes to a classify node; a conditional edge picks the
+next step from the label; an in-memory checkpointer keeps the state between
+turns of the same call.
+
+| Label | Next step |
+| --- | --- |
+| promise_to_pay | Ask for and note the date |
+| already_paid | Ask for the UTR or receipt number |
+| financial_hardship, refuses_to_pay, dispute | Hand over to a person |
+| wrong_person | Apologise and close |
+| call_back_later | Ask for a time to call back |
+| asks_for_details | Send the EMI details and payment link |
+| unclear (confidence below 0.6) | Ask again; hand over after two unclear replies in a row |
+
+```bash
+python src/agent_demo.py "salary aate hi bhar dunga" "ye penalty galat hai" "hmm"
+python src/agent_demo.py --chat      # several replies on one call
+```
+
+By default the router is the TF-IDF baseline, so the demo needs no GPU or
+download; `--model <folder>` uses a trained model instead. Money questions
+(hardship, refusals, disputes) always go to a person.
+
 ## Limits
 
 - Synthetic data only. Real borrowers will say things these sets do not cover;
