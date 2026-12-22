@@ -1,0 +1,52 @@
+{
+  "base_model": "google/muril-base-cased",
+  "data": "DravidianCodeMix Tamil-English comments (CC BY 4.0), labels ignored",
+  "files": [
+    {
+      "file": "DravidianCodeMix/tamil_sentiment_full_train.csv",
+      "rows": 35220
+    },
+    {
+      "file": "DravidianCodeMix/tamil_sentiment_full.csv",
+      "rows": 44161
+    },
+    {
+      "file": "DravidianCodeMix/tamil_offensive_full_train.csv",
+      "rows": 35139
+    },
+    {
+      "file": "DravidianCodeMix/tamil_offensive_full_test.csv",
+      "rows": 4392
+    },
+    {
+      "file": "DravidianCodeMix/tamil_offensive_full_dev.csv",
+      "rows": 4388
+    },
+    {
+      "file": "DravidianCodeMix/tamil_offensive_full.csv",
+      "rows": 43919
+    },
+    {
+      "file": "DravidianCodeMix/tamil_sentiment_full_test.csv",
+      "rows": 4402
+    },
+    {
+      "file": "DravidianCodeMix/tamil_sentiment_full_dev.csv",
+      "rows": 4398
+    }
+  ],
+  "usable_comments": 41926,
+  "train_comments": 12000,
+  "held_out_comments": 500,
+  "settings": {
+    "epochs": 1,
+    "lr": 5e-05,
+    "batch_size": 32,
+    "max_len": 64,
+    "seed": 13
+  },
+  "held_out_masked_loss_before": 7.135,
+  "held_out_masked_loss_after": 4.0036,
+  "train_minutes": 77.2,
+  "steps": 375
+}
