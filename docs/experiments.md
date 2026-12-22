@@ -112,7 +112,22 @@ result decides how the project is described, not which test numbers are kept.
 **Known bias.** The large model is OpenAI's, and so is the writer of the
 ChatGPT set, which may favour it there. Gemini's set has no such link.
 
-**Result.** Pending. Needs the `GROQ_API_KEY` secret.
+**Result** (GitHub Actions run 51062230973; `results/llm_gpt-oss-120b.json`): **the large model is better on both
+sets.** All 1,008 answers were usable.
+
+| Test set | Measure | MuRIL alone | gpt-oss-120b | Change |
+| --- | --- | --- | --- | --- |
+| ChatGPT's replies | All languages | 0.870 ± 0.011 | 0.970 | +0.100 |
+| ChatGPT's replies | Tanglish | 0.816 | 0.946 | +0.130 |
+| Gemini's replies | All languages | 0.841 ± 0.020 | 0.927 | +0.086 |
+| Gemini's replies | Tanglish | 0.771 | 0.838 | +0.067 |
+
+Both gaps are several times MuRIL's spread, so by the rule set before the run the large model is better. The gap on
+Gemini's set, which has no link to OpenAI, shows that the known bias is not the whole reason.
+
+So when accuracy is all that matters, prompting a large model is the better choice. The case for the small model is
+cost and privacy: it runs on an ordinary CPU, with no fee per call, and borrowers' words stay on the machine. Speed was
+not compared fairly: a request of 20 replies took 1.1 to 1.2 seconds through Groq, and single replies were not timed.
 
 ## Decision 1: MuRIL alone or the MuRIL + TF-IDF ensemble?
 

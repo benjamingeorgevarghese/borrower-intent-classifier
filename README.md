@@ -15,32 +15,43 @@ unclear and the agent asks again.
 
 The three trained models below were fixed before the independent test sets
 existed: the training data, the settings and the ensemble weight were all chosen
-on Claude's data and validation set only. The zero-shot row was added afterwards.
+on Claude's data and validation set only. The two untrained models were added
+afterwards.
 
 | Model | Claude's challenge set (192) | ChatGPT's replies (504) | Gemini's replies (504) |
 | --- | --- | --- | --- |
 | TF-IDF + logistic regression (baseline) | 0.838 | 0.770 | 0.788 |
-| Fine-tuned MuRIL | 0.816 ± 0.025 | **0.870 ± 0.011** | 0.841 ± 0.020 |
-| MuRIL + TF-IDF ensemble | **0.860 ± 0.005** | 0.827 ± 0.010 | **0.847 ± 0.014** |
+| Fine-tuned MuRIL | 0.816 ± 0.025 | 0.870 ± 0.011 | 0.841 ± 0.020 |
+| MuRIL + TF-IDF ensemble | 0.860 ± 0.005 | 0.827 ± 0.010 | 0.847 ± 0.014 |
 | Zero-shot mDeBERTa, no training on our data | 0.428 | 0.428 | 0.407 |
+| Large chat model (gpt-oss-120b) given the label rules, no training | not run | **0.970** | **0.927** |
 
 Macro F1: the F1 score of each of the eight labels, averaged, so every label
 counts equally. Fine-tuned rows are the mean and standard deviation over three
 training seeds. The trained models' numbers come from one run (GitHub Actions run
 50966867224, [results/finetune_muril-base-cased.json](results/finetune_muril-base-cased.json)
 and [results/baseline.json](results/baseline.json)), the zero-shot row from run
-51040432185 ([results/zero_shot_mdeberta.json](results/zero_shot_mdeberta.json)).
+51040432185 ([results/zero_shot_mdeberta.json](results/zero_shot_mdeberta.json)) and
+the large model's from run 51062230973
+([results/llm_gpt-oss-120b.json](results/llm_gpt-oss-120b.json)).
 
 The ChatGPT and Gemini sets were written from [a brief](docs/test_set_brief.md) without
 access to the training or challenge data, so they test whether the models learnt
 the task or only Claude's way of writing. Neither was trained or tuned on.
 
-**Is fine-tuning worth it?** An open multilingual model used zero-shot
+**Is fine-tuning worth it?** It depends on what you compare it with.
+
+*Against a small model without training, yes.* An open multilingual model used zero-shot
 ([MoritzLaurer/mDeBERTa-v3-base-mnli-xnli](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli),
 given one plain-English description per label, written once and not tuned)
 scores 0.41 to 0.43, and only 0.18 to 0.21 on Tanglish. Fine-tuning on 1,493
-replies roughly doubles that. A large chat model given the label rules is the
-next comparison to run; it needs an API key.
+replies roughly doubles that.
+
+*Against a large chat model, not for accuracy.* gpt-oss-120b, given only the rules in
+[LABELS.md](LABELS.md), scores 0.970 and 0.927, about 0.1 and 0.09 above MuRIL. What
+the small model offers is cost and privacy: it runs on an ordinary CPU, with no fee
+per call, and borrowers' words stay on the machine. How this comparison would be read
+was [written down before it ran](docs/experiments.md).
 
 **What the independent sets show:**
 
@@ -84,7 +95,7 @@ before it runs and its result after. Experiment 1 continued MuRIL's
 pretraining on 12,000 real Tamil-English YouTube comments before fine-tuning.
 The model learnt the text (masked-word loss on unseen comments fell from 7.1
 to 4.0) but its Tanglish scores on the independent sets did not rise, so by
-the rule set in advance it was not adopted.
+the rule set in advance it was not adopted. Experiment 2 is the large chat model above.
 
 ### What did not work first
 
