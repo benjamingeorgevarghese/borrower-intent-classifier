@@ -32,18 +32,38 @@ DESCRIPTIONS = {
 }
 
 
-def predict_proba(classifier, texts: List[str], batch_size: int = 16) -> np.ndarray:
-    descriptions = [DESCRIPTIONS[label] for label in LABELS]
-    out = np.zeros((len(texts), len(LABELS)))
-    for start in range(0, len(texts), batch_size):
-        chunk = texts[start:start + batch_size]
-        results = classifier(chunk, descriptions, hypothesis_template=TEMPLATE, multi_label=False)
-        if isinstance(results, dict):
-            results = [results]
-        for i, r in enumerate(results):
-            for description, s in zip(r["labels"], r["scores"]):
-                out[start + i, descriptions.index(description)] = s
-    return out
+class ZeroShot:
+    """Natural-language-inference zero-shot classification, batched by hand.
+
+    For each reply, every label description is put in TEMPLATE as a hypothesis and the
+    model scores how strongly the reply entails it. A softmax over the eight entailment
+    scores gives the label probabilities (the same rule as the transformers
+    zero-shot pipeline with multi_label=False), but the pairs are sent in large
+    padded batches, which is several times faster on a CPU."""
+
+    def __init__(self, model_name: str = MODEL, max_len: int = 96):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        self.torch = torch
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_name).eval()
+        label2id = {k.lower(): v for k, v in self.model.config.label2id.items()}
+        self.entail = label2id["entailment"]
+        self.max_len = max_len
+        self.hypotheses = [TEMPLATE.format(DESCRIPTIONS[label]) for label in LABELS]
+
+    def predict_proba(self, texts: List[str], batch_size: int = 8) -> np.ndarray:
+        out = []
+        with self.torch.no_grad():
+            for start in range(0, len(texts), batch_size):
+                chunk = texts[start:start + batch_size]
+                premises = [t for t in chunk for _ in self.hypotheses]
+                hyps = self.hypotheses * len(chunk)
+                enc = self.tokenizer(premises, hyps, padding=True, truncation=True, max_length=self.max_len,
+                                     return_tensors="pt")
+                logits = self.model(**enc).logits[:, self.entail].reshape(len(chunk), len(LABELS))
+                out.append(logits.softmax(-1).numpy())
+        return np.concatenate(out)
 
 
 def main() -> None:
@@ -51,19 +71,18 @@ def main() -> None:
     parser.add_argument("--model", default=MODEL)
     args = parser.parse_args()
 
-    from transformers import pipeline
-    classifier = pipeline("zero-shot-classification", model=args.model, device=-1)
+    classifier = ZeroShot(args.model)
 
     train = load_jsonl(ROOT / "data" / "train.jsonl")
     val = load_jsonl(ROOT / "data" / "val.jsonl")
-    sets = [("val", val), ("challenge", load_challenge()),
-            *extra_test_sets([r["text"] for r in train + val]).items()]
+    # No choice is made with this model, so the validation set is not needed.
+    sets = [("challenge", load_challenge()), *extra_test_sets([r["text"] for r in train + val]).items()]
 
     result: Dict = {"model": f"zero-shot {args.model}", "training_on_our_data": "none",
                     "hypothesis_template": TEMPLATE, "label_descriptions": DESCRIPTIONS}
     for name, rows in sets:
         start = time.time()
-        probs = predict_proba(classifier, [r["text"] for r in rows])
+        probs = classifier.predict_proba([r["text"] for r in rows])
         pred = [LABELS[i] for i in probs.argmax(axis=1)]
         result[name] = score([r["label"] for r in rows], pred, [r["lang"] for r in rows])
         result[name]["mistakes"] = mistakes(rows, pred)
