@@ -97,14 +97,7 @@ jobs:
 
       - name: Save the scores to the repo
         if: success()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python src/analyze.py
-          git add results/*.json results/error_analysis.md
-          git reset -q results/smoke.json 2>/dev/null || true
-          git commit -m "Scores from Train run ${{ github.run_id }}" || exit 0
-          git pull --rebase -q && git push
+        run: scripts/save_results.sh "Scores from Train run ${{ github.run_id }}" results/baseline.json results/finetune_*.json
 
       - uses: actions/upload-artifact@v7
         if: always()

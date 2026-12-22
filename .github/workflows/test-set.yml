@@ -64,10 +64,4 @@ jobs:
           echo "::notice title=Baseline::$(tr '\n' ' ' < baseline.log)"
 
       - name: Commit the test set
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python src/analyze.py
-          git add data/test_groq.jsonl results/baseline.json results/error_analysis.md
-          git commit -m "Add the independent test set from Groq models (run ${{ github.run_id }})"
-          git push
+        run: scripts/save_results.sh "Add the independent test set from Groq models (run ${{ github.run_id }})" data/test_groq.jsonl results/baseline.json

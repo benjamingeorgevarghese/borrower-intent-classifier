@@ -33,7 +33,7 @@ def models_for(test_set: str) -> Dict[str, Dict]:
                                   "confusion": np.array(b["confusion"]["matrix"]), "mistakes": b.get("mistakes", [])}
     for path in sorted((ROOT / "results").glob("zero_shot_*.json")):
         z = load(path) or {}
-        if test_set in z:
+        if test_set in z and "confusion" in z[test_set]:
             out["Zero-shot (no training)"] = {
                 "f1_by_label": z[test_set]["f1_by_label"], "macro_by_lang": z[test_set]["macro_f1_by_lang"],
                 "confusion": np.array(z[test_set]["confusion"]["matrix"]), "mistakes": z[test_set].get("mistakes", [])}

@@ -73,10 +73,4 @@ jobs:
           grep '^SUMMARY ' train.log | sed 's/^SUMMARY /::notice title=Adapted model scores::/'
 
       - name: Save the scores to the repo
-        run: |
-          python src/analyze.py
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/adapt_tanglish.json results/finetune_muril_tanglish_adapted.json results/error_analysis.md
-          git commit -m "Experiment 1 results from run ${{ github.run_id }}" || exit 0
-          git pull --rebase -q && git push
+        run: scripts/save_results.sh "Experiment 1 results from run ${{ github.run_id }}" results/adapt_tanglish.json results/finetune_muril_tanglish_adapted.json

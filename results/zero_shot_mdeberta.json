@@ -1,0 +1,43 @@
+{
+  "model": "zero-shot MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "training_on_our_data": "none",
+  "hypothesis_template": "In this reply, the person {}.",
+  "label_descriptions": {
+    "promise_to_pay": "promises to pay the instalment by a certain time",
+    "already_paid": "says the instalment has already been paid",
+    "financial_hardship": "says they cannot pay now because they have no money",
+    "refuses_to_pay": "refuses to pay",
+    "dispute": "says the amount, the charges or the loan are wrong",
+    "wrong_person": "says they are not the borrower or that it is a wrong number",
+    "call_back_later": "asks to be called back later because they are busy",
+    "asks_for_details": "asks for details about the loan or how to pay"
+  },
+  "note": "Scores transcribed from the 'Zero-shot scores' annotation of GitHub Actions run 51007597657. The scoring step finished, but the step that commits this file failed on a merge conflict with another run, so per-label scores, confusion matrices and mistakes were not saved. Rerun the Zero-shot baseline workflow to regenerate them in full.",
+  "challenge": {
+    "rows": 192,
+    "macro_f1": 0.42,
+    "macro_f1_by_lang": {
+      "en": 0.6398,
+      "hinglish": 0.3629,
+      "tanglish": 0.2145
+    }
+  },
+  "chatgpt_test": {
+    "rows": 504,
+    "macro_f1": 0.428,
+    "macro_f1_by_lang": {
+      "en": 0.6116,
+      "hinglish": 0.4571,
+      "tanglish": 0.1863
+    }
+  },
+  "gemini_test": {
+    "rows": 504,
+    "macro_f1": 0.406,
+    "macro_f1_by_lang": {
+      "en": 0.6223,
+      "hinglish": 0.3738,
+      "tanglish": 0.171
+    }
+  }
+}
