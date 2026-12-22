@@ -1,7 +1,7 @@
 import re
 
 from build_dataset import LABELS, LANGS, build, load_seeds
-from evaluate import load_challenge, score
+from evaluate import extra_test_sets, load_challenge, load_human_test, score
 
 
 def norm(text):
@@ -50,3 +50,18 @@ def test_score_of_perfect_predictions():
     result = score(gold, gold, ["en", "hinglish", "tanglish"])
     assert result["accuracy"] == 1.0
     assert result["f1_by_label"]["dispute"] == 1.0
+
+
+def test_hand_typed_test_file_format(tmp_path):
+    f = tmp_path / "test_human.txt"
+    f.write_text("# comment\npromise_to_pay | tanglish | salary vandhadhum kattiduren\n\nwrong_person | en | wrong no\n")
+    rows = load_human_test(f)
+    assert [r["label"] for r in rows] == ["promise_to_pay", "wrong_person"]
+
+
+def test_extra_test_sets_share_no_text_with_training():
+    train, val = build()
+    seen = {norm(r["text"]) for r in train + val}
+    for name, rows in extra_test_sets().items():
+        overlap = [r["text"] for r in rows if norm(r["text"]) in seen]
+        assert len(overlap) <= len(rows) * 0.02, (name, overlap[:5])

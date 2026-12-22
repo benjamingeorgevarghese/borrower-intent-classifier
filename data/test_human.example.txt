@@ -1,0 +1,8 @@
+# Copy this file to data/test_human.txt and type real-style replies, one per line:
+#   label | lang | reply
+# Labels: promise_to_pay, already_paid, financial_hardship, refuses_to_pay,
+#         dispute, wrong_person, call_back_later, asks_for_details (rules in LABELS.md)
+# Languages: en, hinglish, tanglish
+# Write them the way people really type. Don't look at the training data first.
+promise_to_pay | tanglish | salary vandhadhum kattiduren sir
+wrong_person | hinglish | aap galat number pe call kar rahe ho

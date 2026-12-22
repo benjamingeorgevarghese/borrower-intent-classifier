@@ -23,10 +23,29 @@ def load_challenge(path: Path = ROOT / "data" / "challenge.yaml") -> List[Dict]:
     return rows
 
 
+def load_human_test(path: Path) -> List[Dict]:
+    """Replies typed by a person, one per line: label | lang | reply. Lines starting with # are skipped."""
+    rows = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = [x.strip() for x in line.split("|", 2)]
+        if len(parts) != 3 or parts[0] not in LABELS or parts[1] not in LANGS or not parts[2]:
+            raise ValueError(f"{path.name} line {n}: expected 'label | lang | reply', got {line!r}")
+        rows.append({"label": parts[0], "lang": parts[1], "text": parts[2]})
+    return rows
+
+
 def extra_test_sets() -> Dict[str, List[Dict]]:
-    """Test sets that exist only after someone builds them (see make_test_set.py)."""
-    path = ROOT / "data" / "test_groq.jsonl"
-    return {"groq_test": load_jsonl(path)} if path.exists() else {}
+    """Test sets that exist only after someone builds them (make_test_set.py, or typed by hand)."""
+    sets = {}
+    groq = ROOT / "data" / "test_groq.jsonl"
+    human = ROOT / "data" / "test_human.txt"
+    if groq.exists():
+        sets["groq_test"] = load_jsonl(groq)
+    if human.exists():
+        sets["human_test"] = load_human_test(human)
+    return sets
 
 
 def score(gold: Sequence[str], pred: Sequence[str], langs: Sequence[str]) -> Dict:
