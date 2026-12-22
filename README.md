@@ -13,31 +13,60 @@ unclear and the agent asks again.
 
 ## Results
 
-| Model | Challenge macro F1 | English | Hinglish | Tanglish | Validation macro F1 |
-| --- | --- | --- | --- | --- | --- |
-| TF-IDF + logistic regression (baseline) | 0.838 | 0.812 | 0.843 | 0.860 | 0.873 |
-| Fine-tuned MuRIL | 0.820 ± 0.040 | 0.836 | 0.848 | 0.771 | 0.874 ± 0.010 |
-| **MuRIL + TF-IDF ensemble** | **0.868 ± 0.002** | 0.873 | 0.858 | 0.874 | 0.904 ± 0.014 |
+Every model below was fixed before the independent test sets existed: the
+training data, the settings and the ensemble weight were all chosen on Claude's
+data and validation set only.
 
-The challenge set is 192 replies written separately from the training data
-and never trained on. Fine-tuned rows are the mean and standard deviation over
-three training seeds. Macro F1 averages the F1 score of the eight labels, so
-every label counts equally. Scores are from
-[results/](results) and GitHub Actions run 50896805465.
+| Model | Claude's challenge set (192) | ChatGPT's replies (504) | Gemini's replies (504) |
+| --- | --- | --- | --- |
+| TF-IDF + logistic regression (baseline) | 0.838 | 0.770 | 0.788 |
+| Fine-tuned MuRIL | 0.816 ± 0.025 | **0.870 ± 0.011** | 0.841 ± 0.020 |
+| MuRIL + TF-IDF ensemble | **0.860 ± 0.005** | 0.827 ± 0.010 | **0.847 ± 0.014** |
 
-- **The ensemble wins.** Averaging the two models' probabilities beats either
-  one alone, and it is steady across seeds (± 0.002). The two make different
-  mistakes: TF-IDF keys on word endings ("kattiten" paid, "kattiduren" will
-  pay); MuRIL reads the reply as a whole. The weight between them was picked on
-  the validation set only.
-- **MuRIL alone is no better than the baseline here,** and it varies a lot
-  between seeds. With 1,493 training rows that is not a surprise; the
-  independent test set will show whether it generalises better.
-- **Speed:** the fine-tuned model labels one reply in about 54 ms on a GitHub
-  Actions CPU runner. One training seed takes about 16 minutes there.
-- **Honest caveat:** the challenge set was also used to compare the first
-  attempts (below), so it is not fully untouched. The independent test set
-  from other models is the next check.
+Macro F1: the F1 score of each of the eight labels, averaged, so every label
+counts equally. Fine-tuned rows are the mean and standard deviation over three
+training seeds. All numbers come from one run (GitHub Actions run 50966867224,
+[results/finetune_muril-base-cased.json](results/finetune_muril-base-cased.json)
+and [results/baseline.json](results/baseline.json)).
+
+The ChatGPT and Gemini sets were written from [a brief](docs/test_set_brief.md) without
+access to the training or challenge data, so they test whether the models learnt
+the task or only Claude's way of writing. Neither was trained or tuned on.
+
+**What the independent sets show:**
+
+- **TF-IDF had learnt Claude's style.** It drops 0.05 to 0.07 when someone else
+  writes the replies, because it relies on exact word and letter patterns.
+- **Fine-tuned MuRIL generalises.** It beats the baseline by 0.10 on ChatGPT's
+  replies and 0.05 on Gemini's. It leads in all three languages, though only
+  by 0.01 on Gemini's Tanglish, its weakest language (0.77 to 0.82). On
+  Claude's own challenge set it had looked no better than the baseline.
+- **The ensemble's lead on Claude's data does not carry over.** It is best on
+  the challenge set, ties MuRIL on Gemini's replies (0.847 against 0.841, within
+  the seed spread) and is 0.04 behind MuRIL on ChatGPT's. Its weight was picked
+  on validation data written by Claude, where the TF-IDF half looks better than
+  it is.
+- **No model is chosen from these results.** Picking MuRIL alone now, because
+  it scored best here, would be tuning on the test sets. The fair next step is a
+  validation set from yet another writer, used to choose between the two.
+- **Speed:** MuRIL labels one reply in about 70 ms on a GitHub Actions CPU
+  runner (54 ms in an earlier run); one training seed took 22 minutes there.
+
+**Where the models still fail** ([results/error_analysis.md](results/error_analysis.md)):
+replies like "I have never applied for a loan with you" are labelled
+`wrong_person` in ChatGPT's set, but a borrower disputing a fraudulent loan says
+the same words; the reply alone cannot settle it. Clear errors remain too: a
+Tanglish refusal spelt "katta maaten" (the training data spells it "maatten")
+is read as hardship, and "payment ho chuka hai, kyu baar baar call kar rahe ho"
+(already paid, why do you keep calling) is read as call back later.
+
+**Confidence:** averaging two models flattens the probabilities. On validation,
+the ensemble is at least 60% sure of 56% of replies (99% accurate on those), so
+the agent's default threshold of 0.6 would ask again on almost half of all
+replies. The threshold should be set on validation for whichever model is used.
+
+An earlier run with the same settings scored the ensemble at 0.868 on the
+challenge set; this run's 0.860 is within the run-to-run spread.
 
 ### What did not work first
 
@@ -197,8 +226,9 @@ download; `--model <folder>` uses a trained model instead. Money questions
 
 ## Limits
 
-- Synthetic data only. Real borrowers will say things these sets do not cover;
-  the next step is a small set of real or role-played replies, labelled by hand.
+- Synthetic data only, from three AI writers (Claude, ChatGPT, Gemini). Real
+  borrowers will say things these sets do not cover; the next step is a small
+  set of real or role-played replies, labelled by hand.
 - Latin letters only. Devanagari and Tamil script are out of scope for now.
 - One label per reply. Replies with two intents are resolved by the tie-break
   order, which suits an agent but loses information.

@@ -213,6 +213,23 @@ def train_one(args, seed: int, train, val, challenge, tfidf) -> Dict:
     return {"run": run, "model": model, "tokenizer": tokenizer}
 
 
+def average_confidence(runs: List[Dict]) -> Dict:
+    """Mean over seeds: share of replies at or above each confidence, and accuracy on those.
+    A seed with no reply above a threshold has no accuracy there, so it is left out of that mean."""
+    out = {}
+    for name, rows in runs[0]["ensemble_confidence"].items():
+        table = []
+        for i, row in enumerate(rows):
+            per_seed = [r["ensemble_confidence"][name][i] for r in runs]
+            accs = [c["accuracy_when_sure"] for c in per_seed if c["accuracy_when_sure"] is not None]
+            table.append({"threshold": row["threshold"],
+                          "coverage": round(statistics.mean(c["coverage"] for c in per_seed), 4),
+                          "accuracy_when_sure": round(statistics.mean(accs), 4) if accs else None,
+                          "seeds_with_replies": len(accs)})
+        out[name] = table
+    return out
+
+
 def mean_std(values: List[float]) -> Dict:
     return {"mean": round(statistics.mean(values), 4),
             "std": round(statistics.stdev(values), 4) if len(values) > 1 else 0.0,
@@ -286,14 +303,7 @@ def main() -> None:
             lang: mean_std([r["ensemble"]["challenge"]["macro_f1_by_lang"][lang] for r in runs])["mean"]
             for lang in runs[0]["challenge"]["macro_f1_by_lang"]},
         "ensemble_weights": [r["ensemble_weight_on_finetuned"] for r in runs],
-        # Mean over seeds: share of replies at or above each confidence, and accuracy on those.
-        "ensemble_confidence": {
-            name: [{"threshold": row["threshold"],
-                    "coverage": round(statistics.mean(r["ensemble_confidence"][name][i]["coverage"] for r in runs), 4),
-                    "accuracy_when_sure": round(statistics.mean(
-                        r["ensemble_confidence"][name][i]["accuracy_when_sure"] or 0 for r in runs), 4)}
-                   for i, row in enumerate(runs[0]["ensemble_confidence"][name])]
-            for name in runs[0]["ensemble_confidence"]},
+        "ensemble_confidence": average_confidence(runs),
         "challenge_macro_f1_by_lang": {
             lang: mean_std([r["challenge"]["macro_f1_by_lang"][lang] for r in runs])["mean"]
             for lang in runs[0]["challenge"]["macro_f1_by_lang"]},

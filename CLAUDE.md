@@ -12,6 +12,8 @@ data/seed/*.yaml     hand-written replies, one file per label, by language
 data/challenge.yaml  separate harder set, never used for training
 data/train.jsonl, data/val.jsonl   built by src/build_dataset.py (committed)
 data/test_groq.jsonl optional, built by src/make_test_set.py with other models
+data/test_chatgpt.txt, data/test_gemini.txt   independent test sets (504 each) written by other models
+                     from docs/test_set_brief.md; evaluation only, never train or tune on them
 src/build_dataset.py fill slots, make rough copies, split by seed sentence
 src/evaluate.py      loading and scoring (macro F1 overall, by language, by label)
 src/baseline.py      TF-IDF + logistic regression
