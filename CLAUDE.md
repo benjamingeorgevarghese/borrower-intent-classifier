@@ -18,6 +18,7 @@ src/build_dataset.py fill slots, make rough copies, split by seed sentence
 src/evaluate.py      loading and scoring (macro F1 overall, by language, by label)
 src/baseline.py      TF-IDF + logistic regression
 src/train.py         PyTorch fine-tuning loop, several seeds, optional publish
+src/model_card.py    the page Hugging Face shows with a published model
 src/predict.py       label replies with a trained model
 src/make_test_set.py independent test set through Groq
 src/zero_shot.py     off-the-shelf multilingual model, no training

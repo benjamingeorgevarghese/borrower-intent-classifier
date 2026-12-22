@@ -13,22 +13,23 @@ unclear and the agent asks again.
 
 ## Results
 
-Every model below was fixed before the independent test sets existed: the
-training data, the settings and the ensemble weight were all chosen on Claude's
-data and validation set only.
+The three trained models below were fixed before the independent test sets
+existed: the training data, the settings and the ensemble weight were all chosen
+on Claude's data and validation set only. The zero-shot row was added afterwards.
 
 | Model | Claude's challenge set (192) | ChatGPT's replies (504) | Gemini's replies (504) |
 | --- | --- | --- | --- |
 | TF-IDF + logistic regression (baseline) | 0.838 | 0.770 | 0.788 |
 | Fine-tuned MuRIL | 0.816 ± 0.025 | **0.870 ± 0.011** | 0.841 ± 0.020 |
 | MuRIL + TF-IDF ensemble | **0.860 ± 0.005** | 0.827 ± 0.010 | **0.847 ± 0.014** |
-| Zero-shot mDeBERTa, no training on our data | 0.420 | 0.428 | 0.406 |
+| Zero-shot mDeBERTa, no training on our data | 0.428 | 0.428 | 0.407 |
 
 Macro F1: the F1 score of each of the eight labels, averaged, so every label
 counts equally. Fine-tuned rows are the mean and standard deviation over three
-training seeds. All numbers come from one run (GitHub Actions run 50966867224,
-[results/finetune_muril-base-cased.json](results/finetune_muril-base-cased.json)
-and [results/baseline.json](results/baseline.json)).
+training seeds. The trained models' numbers come from one run (GitHub Actions run
+50966867224, [results/finetune_muril-base-cased.json](results/finetune_muril-base-cased.json)
+and [results/baseline.json](results/baseline.json)), the zero-shot row from run
+51040432185 ([results/zero_shot_mdeberta.json](results/zero_shot_mdeberta.json)).
 
 The ChatGPT and Gemini sets were written from [a brief](docs/test_set_brief.md) without
 access to the training or challenge data, so they test whether the models learnt
@@ -37,7 +38,7 @@ the task or only Claude's way of writing. Neither was trained or tuned on.
 **Is fine-tuning worth it?** An open multilingual model used zero-shot
 ([MoritzLaurer/mDeBERTa-v3-base-mnli-xnli](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli),
 given one plain-English description per label, written once and not tuned)
-scores 0.41 to 0.43, and only 0.17 to 0.21 on Tanglish. Fine-tuning on 1,493
+scores 0.41 to 0.43, and only 0.18 to 0.21 on Tanglish. Fine-tuning on 1,493
 replies roughly doubles that. A large chat model given the label rules is the
 next comparison to run; it needs an API key.
 

@@ -25,6 +25,7 @@ def test_saved_model_loads_for_prediction_and_the_api(tmp_path, monkeypatch):
     subprocess.run([sys.executable, "src/build_dataset.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "src/train.py", "--smoke", "--save-dir", str(folder)], cwd=ROOT, check=True)
     assert (folder / "tfidf.joblib").exists() and (folder / "ensemble.json").exists()
+    assert "| Test set | This model |" in (folder / "README.md").read_text(encoding="utf-8")
     clf = load_classifier(str(folder))
     probs = clf.predict_proba(["salary aate hi bhar dunga", "wrong number"])
     assert probs.shape == (2, 8) and abs(probs.sum(axis=1) - 1).max() < 1e-4

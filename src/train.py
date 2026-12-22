@@ -30,6 +30,7 @@ from baseline import make_model as make_tfidf
 from build_dataset import LABELS, ROOT
 from evaluate import (confidence_table, extra_test_sets, load_challenge, load_jsonl, mistakes, score,
                       write_result)
+from model_card import model_card
 
 LABEL_TO_ID = {label: i for i, label in enumerate(LABELS)}
 
@@ -236,26 +237,6 @@ def mean_std(values: List[float]) -> Dict:
     return {"mean": round(statistics.mean(values), 4),
             "std": round(statistics.stdev(values), 4) if len(values) > 1 else 0.0,
             "runs": values}
-
-
-def model_card(summary: Dict) -> str:
-    c = summary["challenge_macro_f1"]
-    return f"""---
-language: [en, hi, ta]
-license: apache-2.0
-base_model: {summary['base_model']}
-pipeline_tag: text-classification
----
-# Borrower reply intent classifier
-
-Labels a borrower's reply to an EMI reminder, in English, Hinglish or Tanglish,
-with one of: {', '.join(LABELS)}.
-
-Fine-tuned from `{summary['base_model']}` on {summary['train_rows']} synthetic replies.
-Challenge set macro F1: {c['mean']} (std {c['std']} over {len(c['runs'])} seeds).
-The training and challenge sets are synthetic; see the project repository for
-how they were made and what that means for these numbers.
-"""
 
 
 def main() -> None:
