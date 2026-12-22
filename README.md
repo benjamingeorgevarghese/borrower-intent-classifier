@@ -7,11 +7,14 @@ Hinglish and Tanglish written in Latin letters, the way people type on
 WhatsApp or the way speech-to-text writes Indian speech.
 
 It is meant to sit inside a voice or chat agent for loan reminders: the agent
-transcribes the reply, this model labels it in under 100 ms on a CPU,
+transcribes the reply, the model labels it in under 100 ms on a CPU,
 and the agent decides what to say next. A low-confidence reply is treated as
 unclear and the agent asks again.
 
 ## Results
+
+**The chosen model is MuRIL averaged with TF-IDF.** It was picked by a rule written down
+in advance, on a set of replies used for nothing else ([Decision 1](docs/experiments.md)).
 
 The three trained models below were fixed before the independent test sets
 existed: the training data, the settings and the ensemble weight were all chosen
@@ -21,15 +24,15 @@ afterwards.
 | Model | Claude's challenge set (192) | ChatGPT's replies (504) | Gemini's replies (504) |
 | --- | --- | --- | --- |
 | TF-IDF + logistic regression (baseline) | 0.838 | 0.770 | 0.788 |
-| Fine-tuned MuRIL | 0.816 ± 0.025 | 0.870 ± 0.011 | 0.841 ± 0.020 |
-| MuRIL + TF-IDF ensemble | 0.860 ± 0.005 | 0.827 ± 0.010 | 0.847 ± 0.014 |
+| Fine-tuned MuRIL | 0.806 ± 0.019 | 0.862 ± 0.018 | 0.838 ± 0.022 |
+| MuRIL + TF-IDF ensemble (chosen) | 0.870 ± 0.005 | 0.857 ± 0.024 | 0.863 ± 0.008 |
 | Zero-shot mDeBERTa, no training on our data | 0.428 | 0.428 | 0.407 |
 | Large chat model (gpt-oss-120b) given the label rules, no training | not run | **0.970** | **0.927** |
 
 Macro F1: the F1 score of each of the eight labels, averaged, so every label
 counts equally. Fine-tuned rows are the mean and standard deviation over three
 training seeds. The trained models' numbers come from one run (GitHub Actions run
-50966867224, [results/finetune_muril-base-cased.json](results/finetune_muril-base-cased.json)
+51062293082, [results/finetune_muril-base-cased.json](results/finetune_muril-base-cased.json)
 and [results/baseline.json](results/baseline.json)), the zero-shot row from run
 51040432185 ([results/zero_shot_mdeberta.json](results/zero_shot_mdeberta.json)) and
 the large model's from run 51062230973
@@ -48,7 +51,7 @@ scores 0.41 to 0.43, and only 0.18 to 0.21 on Tanglish. Fine-tuning on 1,493
 replies roughly doubles that.
 
 *Against a large chat model, not for accuracy.* gpt-oss-120b, given only the rules in
-[LABELS.md](LABELS.md), scores 0.970 and 0.927, about 0.1 and 0.09 above MuRIL. What
+[LABELS.md](LABELS.md), scores 0.970 and 0.927, 0.11 and 0.06 above the chosen model. What
 the small model offers is cost and privacy: it runs on an ordinary CPU, with no fee
 per call, and borrowers' words stay on the machine. How this comparison would be read
 was [written down before it ran](docs/experiments.md).
@@ -57,20 +60,22 @@ was [written down before it ran](docs/experiments.md).
 
 - **TF-IDF had learnt Claude's style.** It drops 0.05 to 0.07 when someone else
   writes the replies, because it relies on exact word and letter patterns.
-- **Fine-tuned MuRIL generalises.** It beats the baseline by 0.10 on ChatGPT's
+- **Fine-tuned MuRIL generalises.** It beats the baseline by 0.09 on ChatGPT's
   replies and 0.05 on Gemini's. It leads in all three languages, though only
-  by 0.01 on Gemini's Tanglish, its weakest language (0.77 to 0.82). On
-  Claude's own challenge set it had looked no better than the baseline.
-- **The ensemble's lead on Claude's data does not carry over.** It is best on
-  the challenge set, ties MuRIL on Gemini's replies (0.847 against 0.841, within
-  the seed spread) and is 0.04 behind MuRIL on ChatGPT's. Its weight was picked
-  on validation data written by Claude, where the TF-IDF half looks better than
-  it is.
-- **No model is chosen from these results.** Picking MuRIL alone now, because
-  it scored best here, would be tuning on the test sets. The fair next step is a
-  validation set from yet another writer, used to choose between the two.
-- **Speed:** MuRIL labels one reply in about 70 ms on a GitHub Actions CPU
-  runner (54 ms in an earlier run); one training seed took 22 minutes there.
+  by 0.02 to 0.03 on Tanglish, its weakest language (0.78 to 0.79). On
+  Claude's own challenge set it scores below the baseline.
+- **Averaging the two helps, but less clearly than on Claude's data.** The
+  ensemble leads MuRIL by 0.06 on the challenge set and 0.03 on Gemini's replies,
+  and is level with it on ChatGPT's (0.857 against 0.862).
+- **The choice was not made on these sets.** It was made on 408 replies written by
+  Qwen and GPT-OSS through Groq, where the ensemble scored 0.854 and MuRIL 0.822.
+  That set's Tanglish is noisy, so it is a way to choose, not a result to quote.
+- **Scores move between runs.** An earlier run with the same settings
+  (50966867224) gave the ensemble 0.827 and 0.847 on the two sets, and MuRIL
+  0.870 and 0.841. The ensemble's weight is picked again for each seed, which is
+  part of the reason.
+- **Speed:** MuRIL labels one reply in 55 to 70 ms on a GitHub Actions CPU
+  runner; one training seed takes 12 to 22 minutes there.
 
 **Where the models still fail** ([results/error_analysis.md](results/error_analysis.md)):
 replies like "I have never applied for a loan with you" are labelled
@@ -80,13 +85,11 @@ Tanglish refusal spelt "katta maaten" (the training data spells it "maatten")
 is read as hardship, and "payment ho chuka hai, kyu baar baar call kar rahe ho"
 (already paid, why do you keep calling) is read as call back later.
 
-**Confidence:** averaging two models flattens the probabilities. On validation,
-the ensemble is at least 60% sure of 56% of replies (99% accurate on those), so
-the agent's default threshold of 0.6 would ask again on almost half of all
-replies. The threshold should be set on validation for whichever model is used.
-
-An earlier run with the same settings scored the ensemble at 0.868 on the
-challenge set; this run's 0.860 is within the run-to-run spread.
+**Confidence:** below a cut-off the reply counts as unclear and the agent asks again.
+For the chosen model the cut-off is 0.5, the lowest value tested that is at least 95%
+accurate on the choosing set. On the independent sets it is then sure of 56%
+(ChatGPT's) and 66% (Gemini's) of replies, and right on 95% and 97% of those. So it
+still asks again on more than a third of replies.
 
 ### Experiments
 
@@ -130,6 +133,8 @@ All data is synthetic. No real borrower messages were used.
 | Train | 1,493 | Seeds filled in and roughened: lower case, no punctuation, short forms ("pls", "nalaiku"), filler words, a typo |
 | Validation | 379 | The same process on a held-back fifth of the seed sentences |
 | Challenge | 192 | Written separately and never trained on: longer, messier, speech-to-text style, with other words and mixed intents |
+| Independent tests | 504 + 504 | Written by ChatGPT and Gemini from a brief; used only for the final scores |
+| Choosing set | 408 | Written by Qwen and GPT-OSS; used only to pick the model and its cut-off |
 
 The split is by seed sentence: all copies of one sentence stay on one side,
 so the validation score is not inflated by near-duplicates. Tests check that
@@ -137,9 +142,9 @@ no text is shared between train, validation and challenge.
 
 The training and challenge sets were both written with Claude, so they may
 share a style the model can lean on. [src/make_test_set.py](src/make_test_set.py)
-builds an independent test set with other models through Groq, optionally
-keeping only replies a second model labels the same way. Its score is
-reported automatically once `data/test_groq.jsonl` exists.
+wrote the choosing set, [data/test_groq.jsonl](data/test_groq.jsonl): 480 replies by Qwen
+and GPT-OSS through Groq, of which the 408 that a second model labelled the same way
+were kept.
 
 ## How it is trained
 
@@ -242,7 +247,7 @@ turns of the same call.
 | wrong_person | Apologise and close |
 | call_back_later | Ask for a time to call back |
 | asks_for_details | Send the EMI details and payment link |
-| unclear (confidence below 0.6) | Ask again; hand over after two unclear replies in a row |
+| unclear (confidence below 0.5 for the chosen model, 0.6 for the baseline) | Ask again; hand over after two unclear replies in a row |
 
 ```bash
 python src/agent_demo.py "salary aate hi bhar dunga" "ye penalty galat hai" "hmm"
@@ -255,7 +260,7 @@ download; `--model <folder>` uses a trained model instead. Money questions
 
 ## Limits
 
-- Synthetic data only, from three AI writers (Claude, ChatGPT, Gemini). Real
+- Synthetic data only, all written by AI models. Real
   borrowers will say things these sets do not cover; the next step is a small
   set of real or role-played replies, labelled by hand.
 - Latin letters only. Devanagari and Tamil script are out of scope for now.

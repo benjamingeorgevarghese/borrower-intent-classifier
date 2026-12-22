@@ -9,13 +9,13 @@ A reply whose top probability is below --min-confidence is reported as
 """
 import argparse
 
-from classifier import MIN_CONFIDENCE, load_classifier
+from classifier import load_classifier
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", default=None, help="folder or Hugging Face repo id (default: TF-IDF baseline)")
-    parser.add_argument("--min-confidence", type=float, default=MIN_CONFIDENCE)
+    parser.add_argument("--min-confidence", type=float, default=None, help="default: the model's own cut-off")
     parser.add_argument("texts", nargs="+")
     args = parser.parse_args()
 

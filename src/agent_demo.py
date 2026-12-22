@@ -83,15 +83,15 @@ def build_agent(classify: Classifier, min_confidence: float = MIN_CONFIDENCE):
     return graph.compile(checkpointer=InMemorySaver())
 
 
-def as_router(folder: Optional[str] = None) -> Classifier:
-    """The shared classifier (classifier.py) as a text -> (label, confidence) function."""
+def as_router(folder: Optional[str] = None) -> Tuple[Classifier, float]:
+    """The shared classifier (classifier.py) as a text -> (label, confidence) function, and its cut-off."""
     from classifier import load_classifier
     clf = load_classifier(folder)
 
     def classify(text: str) -> Tuple[str, float]:
         result = clf.predict([text], min_confidence=0.0)[0]
         return result["top_label"], result["confidence"]
-    return classify
+    return classify, clf.min_confidence
 
 
 def turn(agent, thread: str, reply: str) -> CallState:
@@ -105,8 +105,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("replies", nargs="*")
     args = parser.parse_args(argv)
 
-    classify = as_router(args.model)
-    agent = build_agent(classify)
+    agent = build_agent(*as_router(args.model))
     replies = args.replies or (["salary aate hi bhar dunga"] if not args.chat else [])
     for reply in replies:
         state = turn(agent, str(uuid.uuid4()), reply)  # each reply is its own call

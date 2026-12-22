@@ -152,4 +152,18 @@ replies written by `qwen/qwen3.8-27b` and `openai/gpt-oss-20b` (run 51059738840)
 - Its Tanglish is weaker than ChatGPT's and Gemini's: some replies are not natural Tamil. The rule above stays as it
   is, but this set is a way to choose, not a result to quote.
 
-**Outcome.** Pending the Train run that scores both models on it.
+**Outcome** (Train run 51062293082): **the MuRIL + TF-IDF ensemble, with a cut-off of 0.5.**
+
+| Model | Macro F1 on the choosing set | Seeds 13, 21, 42 |
+| --- | --- | --- |
+| MuRIL alone | 0.822 ± 0.022 | 0.844, 0.800, 0.820 |
+| MuRIL + TF-IDF ensemble | **0.854 ± 0.018** | 0.860, 0.834, 0.868 |
+
+- The ensemble leads by 0.032, more than the 0.01 the rule asks for, and with every seed.
+- At 0.5 it is 95.6% accurate on the replies it is sure of, so 0.5, the lowest threshold in the table, is the cut-off.
+  It is sure of 63% of the choosing set and would ask again on the other 37%.
+- The run retrained both models, so their test scores moved too; the README reports this run. The ensemble moved most
+  (0.827 to 0.857 on ChatGPT's replies, 0.847 to 0.863 on Gemini's). Its weight is picked on validation for each
+  seed: this time all three seeds gave MuRIL half the weight, last time two of them gave it a quarter.
+- `results/finetune_muril-base-cased.json` now holds this run. The reference numbers in experiments 1 and 2 are from
+  run 50966867224 and stay as they were; that file is in the git history.

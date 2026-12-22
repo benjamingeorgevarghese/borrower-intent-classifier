@@ -29,7 +29,7 @@ def test_saved_model_loads_for_prediction_and_the_api(tmp_path, monkeypatch):
     clf = load_classifier(str(folder))
     probs = clf.predict_proba(["salary aate hi bhar dunga", "wrong number"])
     assert probs.shape == (2, 8) and abs(probs.sum(axis=1) - 1).max() < 1e-4
-    assert clf.name.endswith("+ tfidf")
+    assert clf.name.endswith("+ tfidf") and clf.min_confidence == 0.5
 
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
@@ -37,4 +37,5 @@ def test_saved_model_loads_for_prediction_and_the_api(tmp_path, monkeypatch):
     monkeypatch.setenv("MODEL_DIR", str(folder))
     with TestClient(api.app) as c:
         assert c.get("/health").json()["model"].endswith("+ tfidf")
+        assert c.get("/labels").json()["unclear_below"] == 0.5
         assert len(c.post("/predict", json={"texts": ["ok"]}).json()["predictions"]) == 1

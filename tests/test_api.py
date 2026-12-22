@@ -18,7 +18,7 @@ def client(monkeypatch):
 
 def test_health_and_labels(client):
     assert client.get("/health").json() == {"status": "ok", "model": "tfidf-baseline"}
-    assert client.get("/labels").json()["labels"] == LABELS
+    assert client.get("/labels").json() == {"labels": LABELS, "unclear_below": 0.6}
 
 
 def test_predict_returns_a_label_and_all_probabilities(client):

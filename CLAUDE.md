@@ -11,7 +11,8 @@ LABELS.md            the eight labels, the tie-break order, what is out of scope
 data/seed/*.yaml     seed replies written by Claude, one file per label, by language
 data/challenge.yaml  separate harder set, never used for training
 data/train.jsonl, data/val.jsonl   built by src/build_dataset.py (committed)
-data/test_groq.jsonl optional, built by src/make_test_set.py with other models
+data/test_groq.jsonl the choosing set (408), built by src/make_test_set.py; picked the model and its
+                     cut-off (Decision 1), never train on it
 data/test_chatgpt.txt, data/test_gemini.txt   independent test sets (504 each) written by other models
                      from docs/test_set_brief.md; evaluation only, never train or tune on them
 src/build_dataset.py fill slots, make rough copies, split by seed sentence

@@ -13,23 +13,27 @@ import numpy as np
 
 from build_dataset import LABELS, ROOT
 
-MIN_CONFIDENCE = 0.6
+MIN_CONFIDENCE = 0.6           # default cut-off below which a reply is "unclear"
+ENSEMBLE_MIN_CONFIDENCE = 0.5  # MuRIL + TF-IDF, the chosen model: Decision 1 in docs/experiments.md
 
 
 class Classifier:
     name = "classifier"
+    min_confidence = MIN_CONFIDENCE
 
     def predict_proba(self, texts: Sequence[str]) -> np.ndarray:
         raise NotImplementedError
 
-    def predict(self, texts: Sequence[str], min_confidence: float = MIN_CONFIDENCE) -> List[Dict]:
-        """One dict per text: label ("unclear" below min_confidence), confidence and all probabilities."""
+    def predict(self, texts: Sequence[str], min_confidence: Optional[float] = None) -> List[Dict]:
+        """One dict per text: label ("unclear" below min_confidence, by default the model's own cut-off),
+        confidence and all probabilities."""
+        cutoff = self.min_confidence if min_confidence is None else min_confidence
         out = []
         for probs in self.predict_proba(texts):
             best = int(probs.argmax())
             conf = float(probs[best])
             out.append({
-                "label": LABELS[best] if conf >= min_confidence else "unclear",
+                "label": LABELS[best] if conf >= cutoff else "unclear",
                 "top_label": LABELS[best],
                 "confidence": round(conf, 4),
                 "probabilities": {label: round(float(p), 4) for label, p in zip(LABELS, probs)},
@@ -78,6 +82,7 @@ class FineTunedClassifier(Classifier):
             import joblib
             self.tfidf = joblib.load(path / "tfidf.joblib")
             self.weight = float(json.loads((path / "ensemble.json").read_text())["weight_on_finetuned"])
+            self.min_confidence = ENSEMBLE_MIN_CONFIDENCE
         self.name = f"{self.model.config.name_or_path or 'fine-tuned'}" + (" + tfidf" if self.tfidf else "")
 
     def predict_proba(self, texts: Sequence[str]) -> np.ndarray:

@@ -7,7 +7,8 @@
          -d '{"texts": ["salary aate hi bhar dunga", "wrong number"]}'
 
 Settings come from the environment: MODEL_DIR (empty = TF-IDF baseline) and
-MIN_CONFIDENCE (default 0.6; below it the label is "unclear").
+MIN_CONFIDENCE (below it the label is "unclear"; default: the model's own cut-off,
+0.5 for MuRIL + TF-IDF and 0.6 otherwise).
 """
 import os
 import time
@@ -18,7 +19,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field, field_validator
 
 from build_dataset import LABELS
-from classifier import MIN_CONFIDENCE, load_classifier
+from classifier import load_classifier
 
 MAX_TEXTS = 32
 MAX_CHARS = 500
@@ -30,7 +31,7 @@ state: Dict = {}
 async def lifespan(_app: FastAPI):
     # Load once at start-up, so /health passes only when the model is ready.
     state["classifier"] = load_classifier(os.getenv("MODEL_DIR") or None)
-    state["min_confidence"] = float(os.getenv("MIN_CONFIDENCE") or MIN_CONFIDENCE)
+    state["min_confidence"] = float(os.getenv("MIN_CONFIDENCE") or state["classifier"].min_confidence)
     yield
     state.clear()
 
