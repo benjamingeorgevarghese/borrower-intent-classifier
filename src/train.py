@@ -28,7 +28,8 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
 
 from baseline import make_model as make_tfidf
 from build_dataset import LABELS, ROOT
-from evaluate import extra_test_sets, load_challenge, load_jsonl, mistakes, score, write_result
+from evaluate import (confidence_table, extra_test_sets, load_challenge, load_jsonl, mistakes, score,
+                      write_result)
 
 LABEL_TO_ID = {label: i for i, label in enumerate(LABELS)}
 
@@ -204,6 +205,9 @@ def train_one(args, seed: int, train, val, challenge, tfidf) -> Dict:
     best_w = max((0.25, 0.5, 0.75), key=lambda w: scored(val, w * probs["val"] + (1 - w) * tf["val"])["macro_f1"])
     run["ensemble_weight_on_finetuned"] = best_w
     run["ensemble"] = {name: scored(rows, best_w * probs[name] + (1 - best_w) * tf[name]) for name, rows in sets}
+    run["ensemble_confidence"] = {
+        name: confidence_table([r["label"] for r in rows], best_w * probs[name] + (1 - best_w) * tf[name])
+        for name, rows in sets}
     run["latency_ms_cpu_one_reply"] = latency_ms(model, tokenizer, challenge, args.max_len)
     run["parameters_millions"] = round(sum(p.numel() for p in model.parameters()) / 1e6, 1)
     return {"run": run, "model": model, "tokenizer": tokenizer}
@@ -282,6 +286,14 @@ def main() -> None:
             lang: mean_std([r["ensemble"]["challenge"]["macro_f1_by_lang"][lang] for r in runs])["mean"]
             for lang in runs[0]["challenge"]["macro_f1_by_lang"]},
         "ensemble_weights": [r["ensemble_weight_on_finetuned"] for r in runs],
+        # Mean over seeds: share of replies at or above each confidence, and accuracy on those.
+        "ensemble_confidence": {
+            name: [{"threshold": row["threshold"],
+                    "coverage": round(statistics.mean(r["ensemble_confidence"][name][i]["coverage"] for r in runs), 4),
+                    "accuracy_when_sure": round(statistics.mean(
+                        r["ensemble_confidence"][name][i]["accuracy_when_sure"] or 0 for r in runs), 4)}
+                   for i, row in enumerate(runs[0]["ensemble_confidence"][name])]
+            for name in runs[0]["ensemble_confidence"]},
         "challenge_macro_f1_by_lang": {
             lang: mean_std([r["challenge"]["macro_f1_by_lang"][lang] for r in runs])["mean"]
             for lang in runs[0]["challenge"]["macro_f1_by_lang"]},

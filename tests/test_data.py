@@ -1,7 +1,7 @@
 import re
 
 from build_dataset import LABELS, LANGS, build, load_seeds
-from evaluate import extra_test_sets, load_challenge, load_human_test, score
+from evaluate import confidence_table, extra_test_sets, load_challenge, load_human_test, score
 
 
 def norm(text):
@@ -65,3 +65,11 @@ def test_extra_test_sets_share_no_text_with_training():
     for name, rows in extra_test_sets().items():
         overlap = [r["text"] for r in rows if norm(r["text"]) in seen]
         assert len(overlap) <= len(rows) * 0.02, (name, overlap[:5])
+
+
+def test_confidence_table():
+    gold = ["promise_to_pay", "dispute"]
+    probs = [[0.9] + [0.1 / 7] * 7, [0.55, 0.45] + [0.0] * 6]
+    table = {row["threshold"]: row for row in confidence_table(gold, probs, thresholds=(0.5, 0.8))}
+    assert table[0.5] == {"threshold": 0.5, "coverage": 1.0, "accuracy_when_sure": 0.5}
+    assert table[0.8] == {"threshold": 0.8, "coverage": 0.5, "accuracy_when_sure": 1.0}

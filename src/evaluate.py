@@ -77,3 +77,22 @@ def write_result(name: str, result: Dict) -> Path:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return out
+
+
+def confidence_table(gold: Sequence[str], probs, thresholds=(0.5, 0.6, 0.7, 0.8, 0.9)) -> List[Dict]:
+    """For each threshold: the share of replies the model is that sure about, and its accuracy on them.
+
+    An agent can act on confident replies and ask again on the rest ("unclear"),
+    so this shows the trade-off between answering more and being right more often.
+    """
+    import numpy as np
+    probs = np.asarray(probs)
+    top = probs.max(axis=1)
+    pred = [LABELS[i] for i in probs.argmax(axis=1)]
+    table = []
+    for t in thresholds:
+        kept = [i for i, p in enumerate(top) if p >= t]
+        correct = sum(pred[i] == gold[i] for i in kept)
+        table.append({"threshold": t, "coverage": round(len(kept) / len(gold), 4),
+                      "accuracy_when_sure": round(correct / len(kept), 4) if kept else None})
+    return table
