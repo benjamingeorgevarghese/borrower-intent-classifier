@@ -8,7 +8,7 @@ Tanglish. Built as a portfolio project; companion to an EMI reminder voice agent
 
 ```
 LABELS.md            the eight labels, the tie-break order, what is out of scope
-data/seed/*.yaml     hand-written replies, one file per label, by language
+data/seed/*.yaml     seed replies written by Claude, one file per label, by language
 data/challenge.yaml  separate harder set, never used for training
 data/train.jsonl, data/val.jsonl   built by src/build_dataset.py (committed)
 data/test_groq.jsonl optional, built by src/make_test_set.py with other models
@@ -20,6 +20,10 @@ src/baseline.py      TF-IDF + logistic regression
 src/train.py         PyTorch fine-tuning loop, several seeds, optional publish
 src/predict.py       label replies with a trained model
 src/make_test_set.py independent test set through Groq
+src/zero_shot.py     off-the-shelf multilingual model, no training
+src/llm_baseline.py  a large chat model prompted with LABELS.md, through Groq (experiment 2)
+src/adapt.py         experiment 1: continue MuRIL's pretraining on real Tanglish
+docs/experiments.md  each experiment's plan, written before it runs, and its result
 src/agent_demo.py    LangGraph demo: the classifier routes an EMI reminder conversation
 src/classifier.py    one loader for the baseline or a saved model (used by api, predict, agent_demo)
 src/api.py           FastAPI service: POST /predict, GET /health, GET /labels

@@ -85,3 +85,48 @@ little vocabulary with loan replies; the word embeddings stayed frozen, so new
 spellings could not get vectors of their own; and one pass over 12,000
 comments is small. A second attempt would need its own plan written here
 first, not a tweak chosen after seeing these numbers.
+
+## Experiment 2: could a prompted large model do this without any training?
+
+Registered 22 Dec 2026, before any run.
+
+**Question.** A company could skip fine-tuning and ask a large chat model to
+label each reply. How does that compare on the independent test sets?
+
+**Set-up** (`src/llm_baseline.py`). `openai/gpt-oss-120b` through Groq,
+temperature 0, low reasoning effort. The prompt holds all of LABELS.md and 20
+replies at a time. The test files are sorted by label, so the replies are
+shuffled first (seed 13). One attempt, no prompt tuning. A missing or invalid
+label, or a list of the wrong length, counts as wrong.
+
+**Compared with** the reported MuRIL run (50966867224): 0.870 ± 0.011 on
+ChatGPT's replies and 0.841 ± 0.020 on Gemini's.
+
+**How it will be read.** The large model is better on a set if it beats MuRIL's
+mean by more than MuRIL's standard deviation there, worse if it falls short by
+more than that, and level otherwise. A better large model is a likely outcome
+and does not make fine-tuning pointless: MuRIL runs offline on a CPU in under
+100 ms with no per-call cost and no borrower data leaving the machine. The
+result decides how the project is described, not which test numbers are kept.
+
+**Known bias.** The large model is OpenAI's, and so is the writer of the
+ChatGPT set, which may favour it there. Gemini's set has no such link.
+
+**Result.** Pending. Needs the `GROQ_API_KEY` secret.
+
+## Decision 1: MuRIL alone or the MuRIL + TF-IDF ensemble?
+
+Registered 22 Dec 2026, before the choosing set existed.
+
+The two models each win on some test sets, and choosing by those scores would
+spend the test sets. The choice is made on a separate **choosing set** instead:
+
+- `data/test_human.txt` if it has at least 72 replies (typed by a native
+  Hinglish and Tanglish speaker), otherwise `data/test_groq.jsonl`.
+- The model with the higher macro F1, averaged over seeds 13, 21 and 42, is
+  chosen. If they are within 0.01, MuRIL alone is chosen, as it is simpler.
+- The "unclear" cut-off is the lowest threshold in the confidence table (0.5 to
+  0.9) at which the chosen model is at least 95% accurate on the choosing set.
+- ChatGPT's and Gemini's sets play no part. They stay the final test.
+
+**Outcome.** Pending the choosing set.

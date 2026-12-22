@@ -1,0 +1,44 @@
+name: Large model comparison
+
+# Experiment 2 in docs/experiments.md: a prompted large model labels the ChatGPT and
+# Gemini test sets. About 52 requests; needs the GROQ_API_KEY secret.
+# Run from Actions -> Large model comparison -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install scikit-learn==1.9.1 PyYAML==6.0.5 numpy==2.4.6
+
+      - name: Label the test sets
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::error title=Missing secret::Add GROQ_API_KEY under Settings, Secrets and variables, Actions."
+            exit 1
+          fi
+          set +e
+          python src/llm_baseline.py 2>&1 | tee llm.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Comparison failed::$(tail -c 2000 llm.log | tr '\n' ' ')"
+            exit "$status"
+          fi
+          echo "::notice title=Large model scores::$(grep 'macro F1' llm.log | tr '\n' ' ')"
+
+      - name: Save the scores to the repo
+        run: scripts/save_results.sh "Large model scores from run ${{ github.run_id }}" results/llm_gpt-oss-120b.json

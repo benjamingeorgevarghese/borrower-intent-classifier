@@ -9,7 +9,7 @@ on:
     inputs:
       models:
         description: Models that write the replies, space-separated (Groq model ids)
-        default: "llama-3.3-70b-versatile openai/gpt-oss-120b"
+        default: "qwen/qwen3.8-27b openai/gpt-oss-20b"
       check_with:
         description: Model that labels every reply without seeing the intended label; only agreements are kept. Empty to skip.
         default: "openai/gpt-oss-120b"

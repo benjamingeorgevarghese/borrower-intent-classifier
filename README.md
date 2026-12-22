@@ -7,7 +7,7 @@ Hinglish and Tanglish written in Latin letters, the way people type on
 WhatsApp or the way speech-to-text writes Indian speech.
 
 It is meant to sit inside a voice or chat agent for loan reminders: the agent
-transcribes the reply, this model labels it in a few milliseconds on a CPU,
+transcribes the reply, this model labels it in under 100 ms on a CPU,
 and the agent decides what to say next. A low-confidence reply is treated as
 unclear and the agent asks again.
 
@@ -114,7 +114,7 @@ All data is synthetic. No real borrower messages were used.
 
 | Set | Rows | How it was made |
 | --- | --- | --- |
-| Seed sentences | 492 | Written by hand per label and language ([data/seed](data/seed)), with slots for dates, amounts and how people address the caller |
+| Seed sentences | 492 | Written one by one by Claude, per label and language ([data/seed](data/seed)), with slots for dates, amounts and how people address the caller |
 | Train | 1,493 | Seeds filled in and roughened: lower case, no punctuation, short forms ("pls", "nalaiku"), filler words, a typo |
 | Validation | 379 | The same process on a held-back fifth of the seed sentences |
 | Challenge | 192 | Written separately and never trained on: longer, messier, speech-to-text style, with other words and mixed intents |

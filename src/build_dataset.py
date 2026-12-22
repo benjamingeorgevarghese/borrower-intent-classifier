@@ -1,4 +1,4 @@
-"""Turn the hand-written seed replies into train and validation files.
+"""Turn the seed replies (written by Claude) into train and validation files.
 
 Each seed sentence is filled in (dates, amounts, how people address the caller)
 and copied with small changes people make when typing: lower case, no

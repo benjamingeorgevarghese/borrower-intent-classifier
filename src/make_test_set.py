@@ -18,54 +18,18 @@ run this on a day you are not also running the RAG project's full evals.
 """
 import argparse
 import json
-import os
-import re
-import sys
-import time
-import urllib.error
-import urllib.request
-from pathlib import Path
+import random
 from typing import Dict, List
 
 from build_dataset import LABELS, LANGS, ROOT
+from groq_client import call, json_list, key_and_models
 
-BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 LANG_NAMES = {
     "en": "English, as Indians type it on WhatsApp or as speech-to-text writes it",
     "hinglish": "Hinglish: Hindi and English mixed, written in Latin letters",
     "tanglish": "Tanglish: Tamil and English mixed, written in Latin letters",
 }
-DEFAULT_MODELS = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
-
-
-def call(model: str, prompt: str, key: str, retries: int = 4) -> str:
-    body = json.dumps({"model": model, "temperature": 1.0,
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    for attempt in range(retries):
-        req = urllib.request.Request(f"{BASE_URL}/chat/completions", data=body, headers={
-            "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                return json.loads(resp.read())["choices"][0]["message"]["content"]
-        except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < retries - 1:
-                wait = int(e.headers.get("retry-after") or 20)
-                print(f"  rate limited, waiting {wait} s", file=sys.stderr)
-                time.sleep(wait)
-                continue
-            raise
-    raise RuntimeError("unreachable")
-
-
-def available_models(key: str) -> List[str]:
-    req = urllib.request.Request(f"{BASE_URL}/models", headers={"Authorization": f"Bearer {key}"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return [m["id"] for m in json.loads(resp.read())["data"]]
-
-
-def json_list(text: str) -> List:
-    match = re.search(r"\[.*\]", text, re.S)
-    return json.loads(match.group(0)) if match else []
+DEFAULT_MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
 
 
 def write_prompt(rules: str, label: str, lang: str, n: int) -> str:
@@ -113,27 +77,27 @@ def main() -> None:
         print(write_prompt(rules, LABELS[0], LANGS[1], args.per_call))
         return
 
-    key = os.environ.get("GROQ_API_KEY") or os.environ.get("OPENAI_API_KEY")
-    if not key:
-        sys.exit("Set GROQ_API_KEY first.")
-    served = available_models(key)
-    for m in args.models + ([args.check_with] if args.check_with else []):
-        if m not in served:
-            sys.exit(f"Groq does not serve {m!r} now. Pick from: {', '.join(sorted(served))}")
+    key = key_and_models(args.models + ([args.check_with] if args.check_with else []))
 
     rows: List[Dict] = []
     for model in args.models:
         for label in LABELS:
             for lang in LANGS:
-                replies = [str(r).strip() for r in json_list(call(model, write_prompt(rules, label, lang, args.per_call), key))]
+                replies = [str(r).strip() for r in json_list(
+                    call(model, write_prompt(rules, label, lang, args.per_call), key, temperature=1.0))]
                 rows += [{"text": r, "label": label, "lang": lang, "writer": model} for r in replies if r]
                 print(f"{model} {label} {lang}: {len(replies)}")
 
     if args.check_with:
+        # Written label by label, so shuffle: in file order the checker would see 20 replies
+        # with the same label and agree too easily.
+        random.Random(13).shuffle(rows)
         for start in range(0, len(rows), 20):
             chunk = rows[start:start + 20]
             labels = json_list(call(args.check_with, check_prompt(rules, [r["text"] for r in chunk]), key))
-            for row, got in zip(chunk, labels + [None] * (len(chunk) - len(labels))):
+            if len(labels) != len(chunk):  # cannot be lined up with the replies
+                labels = [None] * len(chunk)
+            for row, got in zip(chunk, labels):
                 row["checker_label"] = got
         agreed = [r for r in rows if r.get("checker_label") == r["label"]]
         print(f"checker agreed on {len(agreed)} of {len(rows)} replies ({len(agreed) / len(rows):.0%})")
