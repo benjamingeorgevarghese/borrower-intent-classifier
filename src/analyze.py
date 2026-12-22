@@ -101,7 +101,8 @@ def main() -> None:
     lines += section("challenge", "Challenge set (192 replies written by Claude, never trained on)")
     titles = {"groq_test": "Independent test set (written by other models through Groq)",
               "human_test": "Hand-typed test set",
-              "chatgpt_test": "Independent test set (written by ChatGPT)"}
+              "chatgpt_test": "Independent test set (504 replies written by ChatGPT)",
+              "gemini_test": "Independent test set (504 replies written by Gemini)"}
     from evaluate import extra_test_sets
     for name in extra_test_sets():
         lines += section(name, titles.get(name, f"Test set: {name}"))

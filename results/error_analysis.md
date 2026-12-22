@@ -55,3 +55,111 @@ Examples:
 - "is mahine ka ho chuka hai sir tension mat lo" (hinglish): already_paid read as financial_hardship
 
 Fine-tuned rows appear here after a Train run saves its full results.
+
+## Independent test set (504 replies written by ChatGPT)
+
+F1 by label (fine-tuned rows: mean over seeds):
+
+| Label | TF-IDF baseline |
+|---|---|
+| promise_to_pay | 0.790 |
+| already_paid | 0.748 |
+| financial_hardship | 0.741 |
+| refuses_to_pay | 0.736 |
+| dispute | 0.703 |
+| wrong_person | 0.810 |
+| call_back_later | 0.887 |
+| asks_for_details | 0.742 |
+
+Macro F1 by language:
+
+| Language | TF-IDF baseline |
+|---|---|
+| en | 0.767 |
+| hinglish | 0.776 |
+| tanglish | 0.766 |
+
+### TF-IDF baseline: most common mix-ups
+
+- wrong_person read as dispute: 10
+- promise_to_pay read as already_paid: 9
+- asks_for_details read as dispute: 8
+- refuses_to_pay read as dispute: 7
+- asks_for_details read as already_paid: 7
+- dispute read as asks_for_details: 5
+
+| true \ predicted | promise | paid | hardship | refuses | dispute | wrong | callback | details |
+|---|---|---|---|---|---|---|---|---|
+| promise | **47** | 9 | 3 | 1 | · | · | 1 | 2 |
+| paid | 2 | **52** | 3 | · | 3 | · | · | 3 |
+| hardship | 2 | 1 | **50** | 2 | 3 | 2 | 1 | 2 |
+| refuses | 4 | 2 | 4 | **39** | 7 | 2 | 3 | 2 |
+| dispute | · | 3 | 3 | · | **51** | 1 | · | 5 |
+| wrong | · | · | 4 | 1 | 10 | **47** | · | 1 |
+| callback | 1 | 2 | 5 | · | · | · | **55** | · |
+| details | · | 7 | · | · | 8 | 1 | 1 | **46** |
+
+Examples:
+
+- "My payment will go through once the bank app is back" (en): promise_to_pay read as already_paid
+- "On the 18th I will settle this, please update your notes" (en): promise_to_pay read as already_paid
+- "Give me two days, I have kept this amount aside" (en): promise_to_pay read as financial_hardship
+- "Please share the payment link, I am ready to complete it" (en): promise_to_pay read as already_paid
+- "My salary is credited tomorrow so I can clear the EMI then" (en): promise_to_pay read as financial_hardship
+- "I have the money with me, just need to reach a network area to transfer" (en): promise_to_pay read as financial_hardship
+
+Fine-tuned rows appear here after a Train run saves its full results.
+
+## Independent test set (504 replies written by Gemini)
+
+F1 by label (fine-tuned rows: mean over seeds):
+
+| Label | TF-IDF baseline |
+|---|---|
+| promise_to_pay | 0.837 |
+| already_paid | 0.817 |
+| financial_hardship | 0.806 |
+| refuses_to_pay | 0.748 |
+| dispute | 0.803 |
+| wrong_person | 0.829 |
+| call_back_later | 0.779 |
+| asks_for_details | 0.684 |
+
+Macro F1 by language:
+
+| Language | TF-IDF baseline |
+|---|---|
+| en | 0.818 |
+| hinglish | 0.785 |
+| tanglish | 0.760 |
+
+### TF-IDF baseline: most common mix-ups
+
+- asks_for_details read as already_paid: 9
+- asks_for_details read as dispute: 8
+- call_back_later read as promise_to_pay: 7
+- dispute read as already_paid: 6
+- refuses_to_pay read as asks_for_details: 5
+- wrong_person read as call_back_later: 4
+
+| true \ predicted | promise | paid | hardship | refuses | dispute | wrong | callback | details |
+|---|---|---|---|---|---|---|---|---|
+| promise | **54** | · | 1 | 1 | 1 | 1 | 3 | 2 |
+| paid | 1 | **58** | · | · | · | · | 2 | 2 |
+| hardship | 1 | 2 | **50** | 4 | · | 1 | 2 | 3 |
+| refuses | 2 | 3 | 2 | **43** | 1 | 4 | 3 | 5 |
+| dispute | · | 6 | 1 | 3 | **51** | 1 | 1 | · |
+| wrong | · | 1 | 2 | · | 3 | **51** | 4 | 2 |
+| callback | 7 | · | 4 | 1 | · | · | **51** | · |
+| details | 1 | 9 | 1 | · | 8 | 2 | 2 | **40** |
+
+Examples:
+
+- "pls send payment qr code, doing right away madam" (en): promise_to_pay read as asks_for_details
+- "money is stuck in another account, transferring tomorrow" (en): promise_to_pay read as financial_hardship
+- "arey baar baar call mat karo kal kar dunga" (hinglish): promise_to_pay read as call_back_later
+- "qr code bhej do abhi phonepe se kar raha hu" (hinglish): promise_to_pay read as asks_for_details
+- "abhi gaadi chala raha hu office jaake dalta hu" (hinglish): promise_to_pay read as call_back_later
+- "maine note kar liya hai 7 ko zaroor bhar dunga" (hinglish): promise_to_pay read as refuses_to_pay
+
+Fine-tuned rows appear here after a Train run saves its full results.

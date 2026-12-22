@@ -1,0 +1,506 @@
+# Written by ChatGPT on 22 Dec 2026 from the brief in this repo (no access to the challenge set).
+# Evaluation only: never train on it or tune on it.
+promise_to_pay | en | I can clear this by tonight after I finish work
+promise_to_pay | en | Please give me until Friday, I will transfer the instalment
+promise_to_pay | en | My payment will go through once the bank app is back
+promise_to_pay | en | I have arranged the amount and will deposit it tomorrow morning
+promise_to_pay | en | I will send the balance before the day ends
+promise_to_pay | en | Let me get home and I will make the payment online
+promise_to_pay | en | On the 18th I will settle this, please update your notes
+promise_to_pay | en | I am waiting for a client payment and will pay you as soon as it arrives
+promise_to_pay | en | Give me two days, I have kept this amount aside
+promise_to_pay | en | I can pay half now and the remaining part on Monday
+promise_to_pay | en | Please share the payment link, I am ready to complete it
+promise_to_pay | en | I will visit the branch during lunch and pay there
+promise_to_pay | en | My salary is credited tomorrow so I can clear the EMI then
+promise_to_pay | en | I will make the transfer after my shift finishes
+promise_to_pay | en | By next Wednesday the pending instalment will be paid
+promise_to_pay | en | I have the money with me, just need to reach a network area to transfer
+promise_to_pay | en | I will pay it along with my other bills this weekend
+promise_to_pay | en | Please wait till the afternoon, I am arranging the funds
+promise_to_pay | en | I can settle the overdue amount on the 25th
+promise_to_pay | en | I will clear it immediately after my reimbursement comes in
+promise_to_pay | en | Keep the reminder open, I am paying this evening
+promise_to_pay | hinglish | office se nikalte hi aaj payment kar dunga
+promise_to_pay | hinglish | salary kal subah credit hogi uske baad emi bhej dunga
+promise_to_pay | hinglish | Friday tak poora amount transfer kar doonga sir
+promise_to_pay | hinglish | thoda ruk jao paise arrange kar liye hain aaj raat bhar dunga
+promise_to_pay | hinglish | ghar pahunch kar app se instalment jama karunga
+promise_to_pay | hinglish | client ka payment aate hi aapka due clear kar dunga
+promise_to_pay | hinglish | iss Sunday tak pending amount settle kar dunga
+promise_to_pay | hinglish | abhi aadha bhej raha hoon baaki Tuesday ko de dunga
+promise_to_pay | hinglish | payment link bhej do main abhi process karta hoon
+promise_to_pay | hinglish | bank khulte hi branch jaake deposit karunga
+promise_to_pay | hinglish | agle mahine ki paanch tareekh ko pakka pay karunga
+promise_to_pay | hinglish | meri shift khatam hone do phir transfer karta hoon
+promise_to_pay | hinglish | reimbursement milte hi EMI bhar dunga
+promise_to_pay | hinglish | network milte hi UPI se bhej deta hoon
+promise_to_pay | hinglish | do din ka time do poora due chuka dunga
+promise_to_pay | hinglish | aaj raat tak payment receipt share kar dunga
+promise_to_pay | hinglish | salary account mein aane wali hai kal clear ho jayega
+promise_to_pay | hinglish | Monday morning tak amount jama ho jayega
+promise_to_pay | hinglish | thoda arrange kar raha hoon shaam ko bhejta hoon
+promise_to_pay | hinglish | 25 tareekh ko mera payment fix hai tab EMI kar dunga
+promise_to_pay | hinglish | abhi payment karne baith raha hoon bas link bhejiye
+promise_to_pay | tanglish | office mudinju vandhadhum inniku amount transfer panren
+promise_to_pay | tanglish | salary nalaiku varum adhukapram EMI kattiduren
+promise_to_pay | tanglish | Friday kulla full payment panniduven sir
+promise_to_pay | tanglish | konjam wait pannunga cash arrange panniten night pay panren
+promise_to_pay | tanglish | veetuku poitu app la instalment settle panren
+promise_to_pay | tanglish | client amount vandha udane unga payment clear panren
+promise_to_pay | tanglish | Sunday kulla pending amount anuppiduren
+promise_to_pay | tanglish | ippo half pay panren balance Tuesday ku katturen
+promise_to_pay | tanglish | payment link share pannunga ippo complete panren
+promise_to_pay | tanglish | bank open aanadhum branch la poi deposit panren
+promise_to_pay | tanglish | next month five date kandippa pay panniduven
+promise_to_pay | tanglish | shift mudiyattum apram transfer panren
+promise_to_pay | tanglish | reimbursement vandha udane EMI pay panren
+promise_to_pay | tanglish | network kedaicha UPI la anuppiduren
+promise_to_pay | tanglish | rendu naal time kudunga full due settle panren
+promise_to_pay | tanglish | inniku night receipt share panren
+promise_to_pay | tanglish | salary account la nalaiku credit aagum appo kattiduren
+promise_to_pay | tanglish | Monday morning kulla amount pay aagidum
+promise_to_pay | tanglish | evening varaikum arrange panni anuppuren
+promise_to_pay | tanglish | 25th enakku payment varum appo EMI katturen
+promise_to_pay | tanglish | link anuppunga anna ippo payment panna ready
+already_paid | en | I completed this instalment through the app yesterday
+already_paid | en | The amount left my account this morning, please verify it
+already_paid | en | I paid at the branch and have the stamped slip
+already_paid | en | That payment was made last weekend
+already_paid | en | My bank statement shows the EMI debit already
+already_paid | en | I transferred the instalment before receiving this reminder
+already_paid | en | The transaction is successful on my side
+already_paid | en | I have the receipt saved on my phone
+already_paid | en | The auto debit happened two days ago
+already_paid | en | I settled this month's instalment during the afternoon
+already_paid | en | Please refresh your records, I made the payment
+already_paid | en | The amount was deducted but your message still says unpaid
+already_paid | en | I paid using the QR code provided earlier
+already_paid | en | The payment confirmation came by SMS
+already_paid | en | I cleared the outstanding instalment on the 12th
+already_paid | en | My account was debited for this exact amount
+already_paid | en | I made the transfer from another bank account
+already_paid | en | The payment was successful, I can forward the reference
+already_paid | en | I deposited cash yesterday evening
+already_paid | en | This month's EMI has already been taken by auto pay
+already_paid | en | I have already settled it, kindly check the ledger
+already_paid | hinglish | maine kal app se instalment jama kar di thi
+already_paid | hinglish | mere account se subah hi amount debit ho gaya
+already_paid | hinglish | branch mein cash de diya tha receipt bhi hai
+already_paid | hinglish | payment Saturday ko complete ho gaya tha
+already_paid | hinglish | bank statement mein EMI ka debit dikh raha hai
+already_paid | hinglish | reminder aane se pehle hi transfer kar diya tha
+already_paid | hinglish | mere side transaction successful show ho raha hai
+already_paid | hinglish | receipt phone mein saved hai check kar lijiye
+already_paid | hinglish | auto debit parso hi ho chuka hai
+already_paid | hinglish | iss month ka payment dopahar mein kar diya
+already_paid | hinglish | records update kijiye maine amount bhej diya hai
+already_paid | hinglish | paise kat gaye lekin message abhi bhi due bol raha hai
+already_paid | hinglish | purane QR code se payment kar diya tha
+already_paid | hinglish | payment confirmation ka SMS bhi aaya tha
+already_paid | hinglish | 12 tareekh ko pending instalment clear ki thi
+already_paid | hinglish | mere account se exact amount deduct hua hai
+already_paid | hinglish | doosre bank account se transfer kiya tha
+already_paid | hinglish | transaction reference bhej sakta hoon successful hai
+already_paid | hinglish | kal shaam cash counter par jama kiya
+already_paid | hinglish | iss month EMI auto pay se kat gayi hai
+already_paid | hinglish | maine pehle hi settle kar diya please ledger dekho
+already_paid | tanglish | nethu app la instalment pay panniten
+already_paid | tanglish | kaalaiyileye en account la amount debit aayiduchu
+already_paid | tanglish | branch la cash kuduthuten receipt irukku
+already_paid | tanglish | Saturday annikke payment complete aayiduchu
+already_paid | tanglish | bank statement la EMI debit theriyudhu
+already_paid | tanglish | reminder varradhukku munnadiye transfer panniten
+already_paid | tanglish | en side transaction successful nu kaamikudhu
+already_paid | tanglish | receipt phone la save pannirukken check pannunga
+already_paid | tanglish | auto debit rendu naal munnadiye nadandhuduchu
+already_paid | tanglish | indha month payment afternoon la kattiten
+already_paid | tanglish | records update pannunga amount anuppiyachu
+already_paid | tanglish | panam debit aachu aana message due nu varudhu
+already_paid | tanglish | munnadi share panna QR use panni pay panniten
+already_paid | tanglish | payment confirmation SMS vandhuduchu
+already_paid | tanglish | 12th date annikke pending instalment clear panniten
+already_paid | tanglish | exact amount en account la irundhu deduct aachu
+already_paid | tanglish | vera bank account la irundhu transfer panninen
+already_paid | tanglish | transaction reference anuppuren successful dhaan
+already_paid | tanglish | nethu evening cash counter la deposit panniten
+already_paid | tanglish | indha maasam EMI auto pay la debit aayiduchu
+already_paid | tanglish | already settle panniten ledger check pannunga
+financial_hardship | en | My work contract ended and I have no income at present
+financial_hardship | en | I am managing household expenses with borrowed money
+financial_hardship | en | There has been a medical expense at home and funds are exhausted
+financial_hardship | en | I cannot arrange the instalment this month
+financial_hardship | en | My shop has had almost no customers lately
+financial_hardship | en | I am between jobs and do not have money available
+financial_hardship | en | The crop payment has not arrived and I am short of cash
+financial_hardship | en | I have urgent family expenses and cannot pay right now
+financial_hardship | en | My salary was delayed and I have nothing spare
+financial_hardship | en | I am struggling to cover rent and food this week
+financial_hardship | en | Business has been slow and I cannot manage this amount
+financial_hardship | en | I lost my job recently and am searching for another one
+financial_hardship | en | There is a hospital bill pending so I cannot pay the EMI
+financial_hardship | en | I do not have enough balance to make this payment
+financial_hardship | en | My income has dropped and I need some breathing room
+financial_hardship | en | I am waiting for work but currently have no earnings
+financial_hardship | en | I have several essential expenses and cannot pay today
+financial_hardship | en | The person who supports my household is unwell
+financial_hardship | en | I am unable to arrange funds at the moment
+financial_hardship | en | My daily wages have stopped for now
+financial_hardship | en | Please allow some more time, my finances are very tight
+financial_hardship | hinglish | meri naukri chali gayi hai abhi income nahi hai
+financial_hardship | hinglish | ghar ka kharcha udhaar lekar chala raha hoon
+financial_hardship | hinglish | family mein medical expense aa gaya saare paise wahin lag gaye
+financial_hardship | hinglish | iss mahine instalment arrange nahi ho paayegi
+financial_hardship | hinglish | dukaan mein kaafi din se customer nahi aa rahe
+financial_hardship | hinglish | abhi job change ke beech mein hoon paise nahi hain
+financial_hardship | hinglish | fasal ka paisa abhi tak nahi mila cash ki dikkat hai
+financial_hardship | hinglish | ghar mein zaroori kharcha hai filhaal pay nahi kar sakta
+financial_hardship | hinglish | salary late hai aur account mein kuch bacha nahi
+financial_hardship | hinglish | rent aur ration ke baad kuch amount nahi bachti
+financial_hardship | hinglish | business slow chal raha hai itna paisa manage nahi hoga
+financial_hardship | hinglish | recently job chhoot gayi abhi nayi dhoond raha hoon
+financial_hardship | hinglish | hospital ka bill bharna hai isliye EMI ke paise nahi hain
+financial_hardship | hinglish | account balance instalment ke liye sufficient nahi hai
+financial_hardship | hinglish | meri income kam ho gayi hai thoda waqt chahiye
+financial_hardship | hinglish | abhi kaam nahi mil raha earning band hai
+financial_hardship | hinglish | bahut zaroori expenses aa gaye aaj payment mushkil hai
+financial_hardship | hinglish | ghar ke kamane wale ki tabiyat theek nahi hai
+financial_hardship | hinglish | is waqt funds arrange karna possible nahi hai
+financial_hardship | hinglish | daily wage ka kaam filhaal ruk gaya hai
+financial_hardship | hinglish | thoda aur waqt de dijiye financial condition tight hai
+financial_hardship | tanglish | velai poiduchu ippo income edhuvum illa
+financial_hardship | tanglish | veetu selavukku kadan vaangi dhaan manage panren
+financial_hardship | tanglish | veetla medical expense vandhuduchu kaasu ellam mudinjiduchu
+financial_hardship | tanglish | indha maasam instalment arrange panna mudiyadhu
+financial_hardship | tanglish | shop la romba naala customers varala
+financial_hardship | tanglish | ippo job change gap la irukken kaiyila panam illa
+financial_hardship | tanglish | payir kaasu innum varala cash romba tight ah irukku
+financial_hardship | tanglish | veetla mukkiyamaana selavu irukku ippo pay panna mudiyadhu
+financial_hardship | tanglish | salary late aagudhu balance edhuvum illa
+financial_hardship | tanglish | rent groceries mudinja apram panam micham illa
+financial_hardship | tanglish | business slow ah pogudhu indha amount manage panna mudiyala
+financial_hardship | tanglish | recent ah job poiduchu vera velai thedittu irukken
+financial_hardship | tanglish | hospital bill irukku adhanala EMI ku kaasu illa
+financial_hardship | tanglish | account balance instalment ku podhadhu
+financial_hardship | tanglish | varumanam koranjiduchu konjam avagaasam venum
+financial_hardship | tanglish | ippo velai kedaikala sambalam varala
+financial_hardship | tanglish | neraya essential expenses irukku inniku pay panna kashtam
+financial_hardship | tanglish | veetla sambadhikkira aalukku udambu sari illa
+financial_hardship | tanglish | indha nerathula funds arrange panna mudiyala
+financial_hardship | tanglish | daily wage work ippo ninnuduchu
+financial_hardship | tanglish | konjam time kudunga financial situation romba kashtam
+refuses_to_pay | en | I have decided not to make any further payments
+refuses_to_pay | en | Stop calling, I will not send the money
+refuses_to_pay | en | I am not paying this instalment, do whatever you need to
+refuses_to_pay | en | Do not expect a transfer from me
+refuses_to_pay | en | I will not pay even if you keep sending reminders
+refuses_to_pay | en | Remove my number from your payment calls, I refuse to pay
+refuses_to_pay | en | I am not going to clear this amount
+refuses_to_pay | en | No, I will not make the payment
+refuses_to_pay | en | You can escalate it, my answer will remain the same
+refuses_to_pay | en | I have no intention of paying this now or later
+refuses_to_pay | en | Please mark it however you want, I am not paying
+refuses_to_pay | en | I will not send anything to your company
+refuses_to_pay | en | Calling repeatedly will not change my decision
+refuses_to_pay | en | I am refusing to pay this instalment
+refuses_to_pay | en | Do not send a link because I will not use it
+refuses_to_pay | en | I will not be making any payment today
+refuses_to_pay | en | Take whatever action you want, I am not paying
+refuses_to_pay | en | I am done paying and will not continue
+refuses_to_pay | en | There is no chance I will transfer the amount
+refuses_to_pay | en | I will not pay, so stop asking me
+refuses_to_pay | en | My decision is final, no payment from my side
+refuses_to_pay | hinglish | maine decide kar liya hai ab aur payment nahi karunga
+refuses_to_pay | hinglish | baar baar phone mat karo main paise nahi bhejunga
+refuses_to_pay | hinglish | ye instalment nahi bharni jo karna hai kar lo
+refuses_to_pay | hinglish | meri taraf se koi transfer expect mat karna
+refuses_to_pay | hinglish | reminder bhejte raho main payment nahi karunga
+refuses_to_pay | hinglish | mera number payment calls se hatao main mana kar raha hoon
+refuses_to_pay | hinglish | main ye amount clear karne wala nahi hoon
+refuses_to_pay | hinglish | nahi dene hain paise mujhe
+refuses_to_pay | hinglish | complaint karni hai kar lo mera jawab same rahega
+refuses_to_pay | hinglish | abhi ya baad mein mujhe pay karne ka irada nahi hai
+refuses_to_pay | hinglish | jo mark karna hai kar do main nahi bharunga
+refuses_to_pay | hinglish | tumhari company ko ek rupiya nahi bhejunga
+refuses_to_pay | hinglish | roz call karne se mera decision nahi badlega
+refuses_to_pay | hinglish | main instalment dene se inkaar karta hoon
+refuses_to_pay | hinglish | link bhejne ki zaroorat nahi main use nahi karunga
+refuses_to_pay | hinglish | aaj meri taraf se koi payment nahi hogi
+refuses_to_pay | hinglish | jo action lena hai le lo main nahi dunga
+refuses_to_pay | hinglish | ab bas aur payment continue nahi karunga
+refuses_to_pay | hinglish | amount transfer karne ka koi chance nahi hai
+refuses_to_pay | hinglish | paise nahi bharunga baar baar mat pucho
+refuses_to_pay | hinglish | mera faisla final hai meri taraf se payment nahi
+refuses_to_pay | tanglish | naan decide panniten inime payment panna maaten
+refuses_to_pay | tanglish | thirumba thirumba call pannadheenga panam anuppa maaten
+refuses_to_pay | tanglish | indha instalment katta maaten enna panna mudiyumo pannunga
+refuses_to_pay | tanglish | en kitta irundhu transfer expect pannadheenga
+refuses_to_pay | tanglish | reminder anuppitte irunga naan pay panna poradhilla
+refuses_to_pay | tanglish | payment call ku en number remove pannunga naan refuse panren
+refuses_to_pay | tanglish | indha amount naan clear panna maaten
+refuses_to_pay | tanglish | illa naan payment panna maaten
+refuses_to_pay | tanglish | complaint panna venumna pannunga en answer maaradhu
+refuses_to_pay | tanglish | ippo illa appuramum pay panna idea illa
+refuses_to_pay | tanglish | ungalukku epdi mark pannanumo pannunga naan katta maaten
+refuses_to_pay | tanglish | unga company ku panam anuppa maaten
+refuses_to_pay | tanglish | daily call pannalum en decision change aagadhu
+refuses_to_pay | tanglish | instalment pay panna naan marukkiren
+refuses_to_pay | tanglish | link anuppa vendam adha use panna maaten
+refuses_to_pay | tanglish | inniku en side la payment varaadhu
+refuses_to_pay | tanglish | enna action venumo edunga naan pay panna maaten
+refuses_to_pay | tanglish | ini payment continue panna viruppam illa
+refuses_to_pay | tanglish | amount transfer panna chance eh illa
+refuses_to_pay | tanglish | kaasu katta maaten adha thirumba kekkadheenga
+refuses_to_pay | tanglish | en mudivu final en side la payment illai
+dispute | en | The balance you quoted includes a charge I never agreed to
+dispute | en | This loan entry does not belong to my account
+dispute | en | Your statement has counted the same instalment twice
+dispute | en | The interest calculation in this notice is incorrect
+dispute | en | I never took the add-on service shown in this bill
+dispute | en | The amount due is different from the schedule I signed
+dispute | en | Why is there a late fee when the debit was on time
+dispute | en | Your records show a loan I did not request
+dispute | en | The repayment figure has an unexplained extra charge
+dispute | en | I returned the financed item and this demand is incorrect
+dispute | en | This account was closed but you are still billing me
+dispute | en | The principal shown here does not match my agreement
+dispute | en | You have applied a penalty for a date when the system was down
+dispute | en | I am being charged for an instalment already adjusted
+dispute | en | The loan details in your message are not my contract
+dispute | en | Your collection amount is higher than the written statement
+dispute | en | I did not authorise this insurance charge
+dispute | en | The due amount includes a fee that was never disclosed
+dispute | en | This loan was cancelled, why is a balance appearing
+dispute | en | The EMI schedule has the wrong tenure and amount
+dispute | en | I am the borrower but this loan balance is not correct
+dispute | hinglish | aapne jo balance bataya usmein galat charge joda hai
+dispute | hinglish | ye loan mere account ka nahi lag raha details galat hain
+dispute | hinglish | same instalment do baar count kar di aapne
+dispute | hinglish | notice mein interest calculation sahi nahi hai
+dispute | hinglish | bill mein jo extra service hai maine li hi nahi
+dispute | hinglish | agreement mein amount kuch aur tha yahan kuch aur hai
+dispute | hinglish | late fee kyun laga jab debit time par hua tha
+dispute | hinglish | mere naam par aisa loan record hi nahi hona chahiye
+dispute | hinglish | repayment figure mein bina wajah extra charge hai
+dispute | hinglish | maine financed item return kar diya phir demand kyun
+dispute | hinglish | account close ho chuka tha abhi bhi bill bhej rahe ho
+dispute | hinglish | principal amount agreement se match nahi karta
+dispute | hinglish | system down tha us date ka penalty galat hai
+dispute | hinglish | jo instalment adjust ho chuki us par phir charge hai
+dispute | hinglish | message mein loan details mere contract se alag hain
+dispute | hinglish | written statement se collection amount zyada hai
+dispute | hinglish | maine insurance charge approve nahi kiya tha
+dispute | hinglish | due mein aisi fee hai jo pehle batayi nahi gayi
+dispute | hinglish | loan cancel hua tha phir balance kyun dikha rahe ho
+dispute | hinglish | EMI schedule mein tenure aur amount dono galat hain
+dispute | hinglish | borrower main hoon lekin outstanding calculation galat hai
+dispute | tanglish | neenga sonna balance la thappana charge add pannirukkinga
+dispute | tanglish | indha loan en account oda details illa
+dispute | tanglish | ore instalment ah rendu vaati count pannirukkinga
+dispute | tanglish | notice la interest calculation correct illa
+dispute | tanglish | bill la irukkura extra service naan edukkave illa
+dispute | tanglish | agreement la amount vera inga vera amount kaamikudhu
+dispute | tanglish | debit correct time la aachu late fee yen potteenga
+dispute | tanglish | naan request pannadha loan en peru la kaamikudhu
+dispute | tanglish | repayment amount la reason illama extra charge irukku
+dispute | tanglish | finance panna item return panniten appuram demand yen
+dispute | tanglish | account close panniyachu innum bill anuppureenga
+dispute | tanglish | principal amount agreement oda match aagala
+dispute | tanglish | system down aana naaluku penalty podaradhu thappu
+dispute | tanglish | already adjust panna instalment ku marubadi charge potteenga
+dispute | tanglish | message la loan details en contract maari illa
+dispute | tanglish | written statement vida collection amount adhigam
+dispute | tanglish | insurance charge ku naan permission kudukkala
+dispute | tanglish | munnadi solladha fee due amount la irukku
+dispute | tanglish | loan cancel panniyachu balance yen varudhu
+dispute | tanglish | EMI schedule la tenure um amount um thappu
+dispute | tanglish | borrower naan dhaan aana outstanding calculation sari illa
+wrong_person | en | You have reached my number by mistake, I do not know the borrower
+wrong_person | en | This SIM was reassigned to me last month
+wrong_person | en | I am the borrower's colleague, not the person who took the loan
+wrong_person | en | There is nobody by that name at this address
+wrong_person | en | I purchased this number recently and cannot help with that account
+wrong_person | en | You are looking for someone else, I am not your customer
+wrong_person | en | This phone belongs to my daughter, not the applicant
+wrong_person | en | I am not the person mentioned in your message
+wrong_person | en | The borrower moved away and this is no longer their number
+wrong_person | en | I have never applied for a loan with you
+wrong_person | en | Please correct your contact list, this number is mine
+wrong_person | en | I am a neighbour, I cannot answer for that person
+wrong_person | en | The person you are asking for is not part of my family
+wrong_person | en | This is an office landline, not the borrower's phone
+wrong_person | en | I do not recognise that name at all
+wrong_person | en | You have the wrong contact, I have no loan with you
+wrong_person | en | I am using this number now, the previous owner is unknown to me
+wrong_person | en | That individual does not live in this house
+wrong_person | en | I am not connected to the person in your reminder
+wrong_person | en | You have called the wrong person again
+wrong_person | en | No borrower by that name uses this phone
+wrong_person | hinglish | ye number galti se lag gaya main borrower ko nahi jaanta
+wrong_person | hinglish | ye SIM mujhe pichhle mahine naya mila hai
+wrong_person | hinglish | main uska colleague hoon loan maine nahi liya
+wrong_person | hinglish | is address par us naam ka koi nahi rehta
+wrong_person | hinglish | ye number maine abhi liya hai account ke baare mein nahi pata
+wrong_person | hinglish | aap kisi aur ko dhoond rahe ho main customer nahi hoon
+wrong_person | hinglish | ye phone meri beti ka hai applicant ka nahi
+wrong_person | hinglish | message mein jis aadmi ka naam hai main woh nahi hoon
+wrong_person | hinglish | borrower yahan se shift ho gaya ab ye uska number nahi
+wrong_person | hinglish | maine aapke yahan kabhi loan apply nahi kiya
+wrong_person | hinglish | contact list correct karo ye mera number hai
+wrong_person | hinglish | main padosi hoon uske loan ka jawab nahi de sakta
+wrong_person | hinglish | jis vyakti ko pooch rahe ho woh mere parivaar mein nahi
+wrong_person | hinglish | ye office ka landline hai borrower ka phone nahi
+wrong_person | hinglish | ye naam maine kabhi suna hi nahi
+wrong_person | hinglish | galat contact hai mera aapke paas koi loan nahi
+wrong_person | hinglish | ab ye number main use karta hoon purane owner ko nahi jaanta
+wrong_person | hinglish | woh aadmi is ghar mein nahi rehta
+wrong_person | hinglish | reminder wale person se mera koi relation nahi
+wrong_person | hinglish | aapne phir wrong person ko call kiya hai
+wrong_person | hinglish | is phone par us naam ka borrower nahi hai
+wrong_person | tanglish | indha number thappa connect aagiduchu borrower enakku theriyadhu
+wrong_person | tanglish | indha SIM enakku pona maasam dhaan vandhadhu
+wrong_person | tanglish | naan avar colleague loan eduthadhu naan illa
+wrong_person | tanglish | indha address la andha per la yaarum illa
+wrong_person | tanglish | indha number pudhusa vaanginen account pathi theriyadhu
+wrong_person | tanglish | neenga vera yaaro thedureenga naan unga customer illa
+wrong_person | tanglish | indha phone en ponnu use panradhu applicant illa
+wrong_person | tanglish | message la sonna person naan illa
+wrong_person | tanglish | borrower vera oorukku poittaar idhu avar number illa
+wrong_person | tanglish | unga kitta naan loan apply pannave illa
+wrong_person | tanglish | contact list correct pannunga idhu en number
+wrong_person | tanglish | naan pakkathu veetukaaran avar loan pathi solla mudiyadhu
+wrong_person | tanglish | neenga kekkura aal en family la illa
+wrong_person | tanglish | idhu office landline borrower phone illa
+wrong_person | tanglish | andha name enakku suthama theriyadhu
+wrong_person | tanglish | wrong contact enakku unga kitta loan edhuvum illa
+wrong_person | tanglish | ippo indha number naan use panren old owner theriyadhu
+wrong_person | tanglish | andha person indha veetla vasikkala
+wrong_person | tanglish | reminder la irukkura person kum enakkum sambandham illa
+wrong_person | tanglish | marubadiyum wrong person ku call pannirukkeenga
+wrong_person | tanglish | indha phone la andha borrower use pannala
+call_back_later | en | I am on another call, try me after lunch
+call_back_later | en | I cannot speak while I am driving
+call_back_later | en | Please ring again once my meeting finishes
+call_back_later | en | I am at the hospital reception, call in an hour
+call_back_later | en | Now is not a good time to talk
+call_back_later | en | I am entering a work session, call later
+call_back_later | en | Can you try me tomorrow morning instead
+call_back_later | en | I am standing in a queue and cannot hear you
+call_back_later | en | Please call after 6 when I am free
+call_back_later | en | I am on the train, the signal is breaking
+call_back_later | en | Give me a call once I reach home
+call_back_later | en | I am with a customer right now
+call_back_later | en | Please contact me during the afternoon
+call_back_later | en | I cannot take a call at this moment
+call_back_later | en | Try again after my appointment
+call_back_later | en | I am in a noisy place, call back later
+call_back_later | en | Call me when the office break starts
+call_back_later | en | I am about to board a bus, speak later
+call_back_later | en | Please ring after dinner
+call_back_later | en | I am occupied at the moment, call another time
+call_back_later | en | Could you call me tomorrow after 10
+call_back_later | hinglish | abhi doosri call par hoon lunch ke baad phone karna
+call_back_later | hinglish | gaadi chala raha hoon baat nahi kar sakta
+call_back_later | hinglish | meeting khatam ho jaaye phir call karna
+call_back_later | hinglish | hospital reception par hoon ek ghante baad phone karo
+call_back_later | hinglish | abhi baat karne ka sahi time nahi hai
+call_back_later | hinglish | work session shuru ho raha hai baad mein call karo
+call_back_later | hinglish | kal subah try kar sakte ho
+call_back_later | hinglish | line mein khada hoon awaaz nahi aa rahi
+call_back_later | hinglish | shaam chhe baje ke baad call karna
+call_back_later | hinglish | train mein hoon signal break ho raha hai
+call_back_later | hinglish | ghar pahunchne ke baad phone kar lena
+call_back_later | hinglish | abhi customer ke saath busy hoon
+call_back_later | hinglish | dopahar ke time contact karna
+call_back_later | hinglish | is waqt call receive nahi kar paunga
+call_back_later | hinglish | appointment ke baad dobara try karna
+call_back_later | hinglish | bahut shor hai baad mein phone karo
+call_back_later | hinglish | office break mein call kar lena
+call_back_later | hinglish | bus mein chadh raha hoon baad mein baat karte hain
+call_back_later | hinglish | dinner ke baad ring karna
+call_back_later | hinglish | abhi occupied hoon kisi aur time call karo
+call_back_later | hinglish | kal das baje ke baad phone karna
+call_back_later | tanglish | ippo vera call la irukken lunch apram call pannunga
+call_back_later | tanglish | car drive panren ippo pesa mudiyadhu
+call_back_later | tanglish | meeting mudinja apram phone pannunga
+call_back_later | tanglish | hospital reception la irukken oru mani neram kazhichu call pannunga
+call_back_later | tanglish | ippo pesuradhukku correct time illa
+call_back_later | tanglish | work session start aagudhu later call pannunga
+call_back_later | tanglish | nalaiku morning try panna mudiyuma
+call_back_later | tanglish | queue la nikkiren unga voice kekkala
+call_back_later | tanglish | evening six ku apram call pannunga
+call_back_later | tanglish | train la irukken signal cut aagudhu
+call_back_later | tanglish | veetukku reach aanadhum call pannunga
+call_back_later | tanglish | ippo customer kooda busy ah irukken
+call_back_later | tanglish | afternoon time la contact pannunga
+call_back_later | tanglish | indha moment call edukka mudiyadhu
+call_back_later | tanglish | appointment mudinja apram try pannunga
+call_back_later | tanglish | inga romba noise irukku later call pannunga
+call_back_later | tanglish | office break time la call pannunga
+call_back_later | tanglish | bus era poren apram pesalaam
+call_back_later | tanglish | dinner mudinja apram ring pannunga
+call_back_later | tanglish | ippo konjam occupied vera time call pannunga
+call_back_later | tanglish | nalaiku ten ku apram phone pannunga
+asks_for_details | en | Can you tell me the exact outstanding balance
+asks_for_details | en | What date is this instalment supposed to be paid
+asks_for_details | en | Please explain how I can make the payment online
+asks_for_details | en | Which loan reference is this reminder about
+asks_for_details | en | Can you send the statement showing the calculation
+asks_for_details | en | What is the minimum amount I need to pay today
+asks_for_details | en | Please confirm the due date and the late fee separately
+asks_for_details | en | Where can I download the payment receipt
+asks_for_details | en | How much of the amount is principal and how much is interest
+asks_for_details | en | Could you share the official payment options
+asks_for_details | en | Which month has been marked as unpaid
+asks_for_details | en | Can you tell me the instalment number you are calling about
+asks_for_details | en | Please send the breakup of all pending charges
+asks_for_details | en | Is there a branch nearby where I can pay
+asks_for_details | en | What is the final date before an additional fee applies
+asks_for_details | en | Can you resend the account statement to my email
+asks_for_details | en | How do I check whether the auto debit is active
+asks_for_details | en | Please clarify the amount due after my last payment
+asks_for_details | en | Can you tell me which account this loan is linked to
+asks_for_details | en | What payment reference should I enter in the app
+asks_for_details | en | Please share the schedule for the remaining instalments
+asks_for_details | hinglish | exact outstanding balance kitna hai bata sakte ho
+asks_for_details | hinglish | is instalment ki payment kis date tak karni hai
+asks_for_details | hinglish | online payment kaise karna hai samjha dijiye
+asks_for_details | hinglish | ye reminder kis loan reference ke liye hai
+asks_for_details | hinglish | calculation wala statement bhej sakte ho
+asks_for_details | hinglish | aaj minimum kitna amount jama karna padega
+asks_for_details | hinglish | due date aur late fee alag alag confirm karo
+asks_for_details | hinglish | payment receipt download kahan se kar sakta hoon
+asks_for_details | hinglish | principal kitna hai aur interest kitna hai
+asks_for_details | hinglish | official payment options share kar dijiye
+asks_for_details | hinglish | kaunse month ko unpaid mark kiya gaya hai
+asks_for_details | hinglish | kis instalment number ke baare mein call hai
+asks_for_details | hinglish | pending charges ka poora breakup bhejo
+asks_for_details | hinglish | paas mein payment karne ke liye branch kahan hai
+asks_for_details | hinglish | extra fee lagne se pehle last date kya hai
+asks_for_details | hinglish | account statement mere email par dobara bhej do
+asks_for_details | hinglish | auto debit active hai ya nahi kaise check karun
+asks_for_details | hinglish | last payment ke baad ab kitna due bacha hai
+asks_for_details | hinglish | ye loan kis bank account se linked hai
+asks_for_details | hinglish | app mein kaunsa payment reference enter karna hai
+asks_for_details | hinglish | remaining instalments ka schedule share kar do
+asks_for_details | tanglish | exact outstanding balance evlo nu solla mudiyuma
+asks_for_details | tanglish | indha instalment endha date kulla pay pannanum
+asks_for_details | tanglish | online la payment eppadi panradhu explain pannunga
+asks_for_details | tanglish | indha reminder endha loan reference pathi
+asks_for_details | tanglish | calculation irukkura statement anuppa mudiyuma
+asks_for_details | tanglish | inniku minimum evlo amount kattanu sollunga
+asks_for_details | tanglish | due date um late fee um separate ah confirm pannunga
+asks_for_details | tanglish | payment receipt enga download pannalaam
+asks_for_details | tanglish | principal evlo interest evlo nu sollunga
+asks_for_details | tanglish | official payment options share pannunga
+asks_for_details | tanglish | endha month unpaid nu mark pannirukkinga
+asks_for_details | tanglish | neenga endha instalment number pathi call panreenga
+asks_for_details | tanglish | pending charges full breakup anuppunga
+asks_for_details | tanglish | nearby payment branch enga irukku
+asks_for_details | tanglish | extra fee apply aaguradhukku munnadi last date enna
+asks_for_details | tanglish | account statement en email ku marubadi anuppunga
+asks_for_details | tanglish | auto debit active ah irukka eppadi check panradhu
+asks_for_details | tanglish | last payment apram innum evlo due irukku
+asks_for_details | tanglish | indha loan endha bank account oda link aagiyirukku
+asks_for_details | tanglish | app la endha payment reference enter pannanum
+asks_for_details | tanglish | remaining instalments schedule share pannunga

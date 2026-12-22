@@ -592,5 +592,597 @@
         "pred": "promise_to_pay"
       }
     ]
+  },
+  "chatgpt_test": {
+    "rows": 504,
+    "macro_f1": 0.7697,
+    "accuracy": 0.7679,
+    "f1_by_label": {
+      "promise_to_pay": 0.7899,
+      "already_paid": 0.7482,
+      "financial_hardship": 0.7407,
+      "refuses_to_pay": 0.7358,
+      "dispute": 0.7034,
+      "wrong_person": 0.8103,
+      "call_back_later": 0.8871,
+      "asks_for_details": 0.7419
+    },
+    "macro_f1_by_lang": {
+      "en": 0.7669,
+      "hinglish": 0.7764,
+      "tanglish": 0.7656
+    },
+    "confusion": {
+      "labels": [
+        "promise_to_pay",
+        "already_paid",
+        "financial_hardship",
+        "refuses_to_pay",
+        "dispute",
+        "wrong_person",
+        "call_back_later",
+        "asks_for_details"
+      ],
+      "matrix": [
+        [
+          47,
+          9,
+          3,
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          52,
+          3,
+          0,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          50,
+          2,
+          3,
+          2,
+          1,
+          2
+        ],
+        [
+          4,
+          2,
+          4,
+          39,
+          7,
+          2,
+          3,
+          2
+        ],
+        [
+          0,
+          3,
+          3,
+          0,
+          51,
+          1,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          4,
+          1,
+          10,
+          47,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          5,
+          0,
+          0,
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          8,
+          1,
+          1,
+          46
+        ]
+      ]
+    },
+    "mistakes": [
+      {
+        "text": "My payment will go through once the bank app is back",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "On the 18th I will settle this, please update your notes",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "Give me two days, I have kept this amount aside",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Please share the payment link, I am ready to complete it",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "My salary is credited tomorrow so I can clear the EMI then",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "I have the money with me, just need to reach a network area to transfer",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "I can settle the overdue amount on the 25th",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "ghar pahunch kar app se instalment jama karunga",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "meri shift khatam hone do phir transfer karta hoon",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "network milte hi UPI se bhej deta hoon",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "do din ka time do poora due chuka dunga",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "thoda arrange kar raha hoon shaam ko bhejta hoon",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "veetuku poitu app la instalment settle panren",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "network kedaicha UPI la anuppiduren",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "rendu naal time kudunga full due settle panren",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "25th enakku payment varum appo EMI katturen",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "The transaction is successful on my side",
+        "lang": "en",
+        "gold": "already_paid",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "The amount was deducted but your message still says unpaid",
+        "lang": "en",
+        "gold": "already_paid",
+        "pred": "dispute"
+      },
+      {
+        "text": "My account was debited for this exact amount",
+        "lang": "en",
+        "gold": "already_paid",
+        "pred": "dispute"
+      },
+      {
+        "text": "The payment was successful, I can forward the reference",
+        "lang": "en",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "I deposited cash yesterday evening",
+        "lang": "en",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "mere side transaction successful show ho raha hai",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "mere account se exact amount deduct hua hai",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "dispute"
+      },
+      {
+        "text": "transaction reference bhej sakta hoon successful hai",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "bank statement la EMI debit theriyudhu",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "records update pannunga amount anuppiyachu",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "transaction reference anuppuren successful dhaan",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "I cannot arrange the instalment this month",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "dispute"
+      },
+      {
+        "text": "Business has been slow and I cannot manage this amount",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "dispute"
+      },
+      {
+        "text": "I lost my job recently and am searching for another one",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "dispute"
+      }
+    ]
+  },
+  "gemini_test": {
+    "rows": 504,
+    "macro_f1": 0.7879,
+    "accuracy": 0.7897,
+    "f1_by_label": {
+      "promise_to_pay": 0.8372,
+      "already_paid": 0.8169,
+      "financial_hardship": 0.8065,
+      "refuses_to_pay": 0.7478,
+      "dispute": 0.8031,
+      "wrong_person": 0.8293,
+      "call_back_later": 0.7786,
+      "asks_for_details": 0.6838
+    },
+    "macro_f1_by_lang": {
+      "en": 0.8184,
+      "hinglish": 0.785,
+      "tanglish": 0.7597
+    },
+    "confusion": {
+      "labels": [
+        "promise_to_pay",
+        "already_paid",
+        "financial_hardship",
+        "refuses_to_pay",
+        "dispute",
+        "wrong_person",
+        "call_back_later",
+        "asks_for_details"
+      ],
+      "matrix": [
+        [
+          54,
+          0,
+          1,
+          1,
+          1,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          58,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          50,
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          2,
+          43,
+          1,
+          4,
+          3,
+          5
+        ],
+        [
+          0,
+          6,
+          1,
+          3,
+          51,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          3,
+          51,
+          4,
+          2
+        ],
+        [
+          7,
+          0,
+          4,
+          1,
+          0,
+          0,
+          51,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          0,
+          8,
+          2,
+          2,
+          40
+        ]
+      ]
+    },
+    "mistakes": [
+      {
+        "text": "pls send payment qr code, doing right away madam",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "money is stuck in another account, transferring tomorrow",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "arey baar baar call mat karo kal kar dunga",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "qr code bhej do abhi phonepe se kar raha hu",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "abhi gaadi chala raha hu office jaake dalta hu",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "maine note kar liya hai 7 ko zaroor bhar dunga",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "gpay number anuppunga ippoave pottu viduren",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "thirumba thirumba call pannathinga tomorrow definitely pay pannuven",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "balance irukura amount 5th ku munnadi pottuduren",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "dispute"
+      },
+      {
+        "text": "payment ho chuka hai bhaiya kyu baar baar call kar rahe ho",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "payment done hai madam please receipt bhej dena",
+        "lang": "hinglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "enna sir thirumba call panringa nethu night eh pottuten",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "innaikku kalaila than transfer pannen sir",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "kattiyaachu sir innum enna reminder anuppuranga",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "met with an accident so not working right now",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "looking for a new job once i get one i will let you know",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "i am trying to arrange from friends but nothing confirmed yet",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "not having a single rupee in hand today sir",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "account me zero balance hai sir kaha se du",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "accident ho gaya tha kaam pe nahi ja paa raha hu",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "already_paid"
+      },
+      {
+        "text": "dukan me nuksan ho gaya hai kuch din ruko",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "already_paid"
+      },
+      {
+        "text": "koshish kar raha hu intezam karne ki par pakka nahi pata kab hoga",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "abhi job dhundh raha hu lagte hi bataunga",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "ek rupaya bhi nahi hai jeb me aaj bhaiya",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "account la zero balance anna enga irunthu katturathu",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "company la rendu maasam ah salary podala",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "accident aagi bed rest la irukken work ku pogala",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "go ahead and file a case i dont care",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "no i will not pay block my number if you want",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "go complain to police i dont give a damn",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      }
+    ]
   }
 }
