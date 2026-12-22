@@ -1,0 +1,513 @@
+{
+  "model": "openai/gpt-oss-120b, prompted with LABELS.md",
+  "training_on_our_data": "none",
+  "batch_size": 20,
+  "order": "shuffled, seed 13",
+  "temperature": 0.0,
+  "chatgpt_test": {
+    "rows": 504,
+    "macro_f1": 0.97,
+    "accuracy": 0.9702,
+    "f1_by_label": {
+      "promise_to_pay": 0.9921,
+      "already_paid": 0.9839,
+      "financial_hardship": 0.9545,
+      "refuses_to_pay": 0.9412,
+      "dispute": 0.9764,
+      "wrong_person": 0.9587,
+      "call_back_later": 0.9767,
+      "asks_for_details": 0.9767
+    },
+    "macro_f1_by_lang": {
+      "en": 0.9879,
+      "hinglish": 0.976,
+      "tanglish": 0.9455
+    },
+    "confusion": {
+      "labels": [
+        "promise_to_pay",
+        "already_paid",
+        "financial_hardship",
+        "refuses_to_pay",
+        "dispute",
+        "wrong_person",
+        "call_back_later",
+        "asks_for_details"
+      ],
+      "matrix": [
+        [
+          63,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          61,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          63,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          56,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          62,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          58,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          63,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          63
+        ]
+      ]
+    },
+    "mistakes": [
+      {
+        "text": "en side transaction successful nu kaamikudhu",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "indha month payment afternoon la kattiten",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "aaj meri taraf se koi payment nahi hogi",
+        "lang": "hinglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "amount transfer karne ka koi chance nahi hai",
+        "lang": "hinglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "complaint panna venumna pannunga en answer maaradhu",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "dispute"
+      },
+      {
+        "text": "ippo illa appuramum pay panna idea illa",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "instalment pay panna naan marukkiren",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "inniku en side la payment varaadhu",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "amount transfer panna chance eh illa",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "indha loan en account oda details illa",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "I have never applied for a loan with you",
+        "lang": "en",
+        "gold": "wrong_person",
+        "pred": "dispute"
+      },
+      {
+        "text": "I am using this number now, the previous owner is unknown to me",
+        "lang": "en",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "contact list correct karo ye mera number hai",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "ab ye number main use karta hoon purane owner ko nahi jaanta",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "contact list correct pannunga idhu en number",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      }
+    ],
+    "unusable_answers": 0,
+    "median_seconds_per_request": 1.1
+  },
+  "gemini_test": {
+    "rows": 504,
+    "macro_f1": 0.9268,
+    "accuracy": 0.9266,
+    "f1_by_label": {
+      "promise_to_pay": 0.9394,
+      "already_paid": 0.9593,
+      "financial_hardship": 0.8889,
+      "refuses_to_pay": 0.9322,
+      "dispute": 0.9344,
+      "wrong_person": 0.8926,
+      "call_back_later": 0.9134,
+      "asks_for_details": 0.9538
+    },
+    "macro_f1_by_lang": {
+      "en": 0.994,
+      "hinglish": 0.9464,
+      "tanglish": 0.8384
+    },
+    "confusion": {
+      "labels": [
+        "promise_to_pay",
+        "already_paid",
+        "financial_hardship",
+        "refuses_to_pay",
+        "dispute",
+        "wrong_person",
+        "call_back_later",
+        "asks_for_details"
+      ],
+      "matrix": [
+        [
+          62,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          59,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          5,
+          55,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          57,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          1,
+          54,
+          4,
+          0
+        ],
+        [
+          2,
+          0,
+          3,
+          0,
+          0,
+          0,
+          58,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          62
+        ]
+      ]
+    },
+    "mistakes": [
+      {
+        "text": "pls send payment qr code, doing right away madam",
+        "lang": "en",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "enna sir thirumba call panringa nethu night eh pottuten",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "branch la poi cash kattitu vandhuten morning",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "net banking la 1 hour munnadi anuppiten",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "en brother send pannitaru nethu madiyam",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "kaam band pada hai pichle mahine se kaise bharu",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "pudhu job theditu irukken kidaichadhum solren",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "yaarkitta vaangurathu nu theriyala anna konjam porunga",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "mujhse umeed mat rakho ek paisa nahi milega",
+        "lang": "hinglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "unga aatkal ah anuppunga naan bayapada maaten",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "sonnen la katta maaten nu yen uyira vanguringa",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "enta irunthu oru paisa kooda kidaikathu",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "miratti paakkathinga evlo kathunalum thara maaten",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "court la paathukalam ippo kudukka mudiyathu",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "antha panatha marandhurunga thirumba kidaikathu",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "dispute"
+      },
+      {
+        "text": "kattayam ah enna ennala katta mudiyathu",
+        "lang": "tanglish",
+        "gold": "refuses_to_pay",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "mera phone hack karke kisi ne loan le liya hai",
+        "lang": "hinglish",
+        "gold": "dispute",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "mujhe pichle saal hi noc mil gaya tha",
+        "lang": "hinglish",
+        "gold": "dispute",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "intha loan aaru maasam munnadiye close panniten",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "already_paid"
+      },
+      {
+        "text": "en phone hack aagi yaaro loan eduthutanga",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "12 maasam than tenure ippo 13vathu emi kekuringa",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "idhu en loan eh illa en cibil la irunthu remove pannunga",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "wo abhi ghar pe nahi hai baad me try karo",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "ye office ka number hai wo job chhod ke chala gaya",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "sorry madam yaha koi pooja nahi rehti",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "unhone ye company kab ki chhod di",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "avar ippo veetla illa veliya poirukaru",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "naan avanga amma pesuren avar ooruku poirukaru",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "avar eppovo velaiya vittu poitaru",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "thappana idathuku call pannitinga sir",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      }
+    ],
+    "unusable_answers": 0,
+    "median_seconds_per_request": 1.2
+  }
+}

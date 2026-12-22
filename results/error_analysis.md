@@ -257,24 +257,24 @@ Fine-tuned rows appear here after a Train run saves its full results.
 
 F1 by label (fine-tuned rows: mean over seeds):
 
-| Label | TF-IDF baseline | Zero-shot (no training) | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
-|---|---|---|---|---|---|---|
-| promise_to_pay | 0.790 | 0.510 | 0.902 | 0.861 | 0.906 | 0.887 |
-| already_paid | 0.748 | 0.410 | 0.862 | 0.816 | 0.837 | 0.837 |
-| financial_hardship | 0.741 | 0.350 | 0.886 | 0.837 | 0.833 | 0.818 |
-| refuses_to_pay | 0.736 | 0.469 | 0.878 | 0.768 | 0.875 | 0.808 |
-| dispute | 0.703 | 0.271 | 0.783 | 0.746 | 0.756 | 0.752 |
-| wrong_person | 0.810 | 0.377 | 0.871 | 0.834 | 0.867 | 0.848 |
-| call_back_later | 0.887 | 0.535 | 0.935 | 0.934 | 0.910 | 0.908 |
-| asks_for_details | 0.742 | 0.506 | 0.840 | 0.823 | 0.846 | 0.832 |
+| Label | TF-IDF baseline | Zero-shot (no training) | Prompted gpt-oss-120b | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
+|---|---|---|---|---|---|---|---|
+| promise_to_pay | 0.790 | 0.510 | 0.992 | 0.902 | 0.861 | 0.906 | 0.887 |
+| already_paid | 0.748 | 0.410 | 0.984 | 0.862 | 0.816 | 0.837 | 0.837 |
+| financial_hardship | 0.741 | 0.350 | 0.955 | 0.886 | 0.837 | 0.833 | 0.818 |
+| refuses_to_pay | 0.736 | 0.469 | 0.941 | 0.878 | 0.768 | 0.875 | 0.808 |
+| dispute | 0.703 | 0.271 | 0.976 | 0.783 | 0.746 | 0.756 | 0.752 |
+| wrong_person | 0.810 | 0.377 | 0.959 | 0.871 | 0.834 | 0.867 | 0.848 |
+| call_back_later | 0.887 | 0.535 | 0.977 | 0.935 | 0.934 | 0.910 | 0.908 |
+| asks_for_details | 0.742 | 0.506 | 0.977 | 0.840 | 0.823 | 0.846 | 0.832 |
 
 Macro F1 by language:
 
-| Language | TF-IDF baseline | Zero-shot (no training) | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
-|---|---|---|---|---|---|---|
-| en | 0.767 | 0.612 | 0.920 | 0.870 | 0.898 | 0.872 |
-| hinglish | 0.776 | 0.457 | 0.872 | 0.823 | 0.875 | 0.838 |
-| tanglish | 0.766 | 0.186 | 0.816 | 0.786 | 0.787 | 0.798 |
+| Language | TF-IDF baseline | Zero-shot (no training) | Prompted gpt-oss-120b | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
+|---|---|---|---|---|---|---|---|
+| en | 0.767 | 0.612 | 0.988 | 0.920 | 0.870 | 0.898 | 0.872 |
+| hinglish | 0.776 | 0.457 | 0.976 | 0.872 | 0.823 | 0.875 | 0.838 |
+| tanglish | 0.766 | 0.186 | 0.946 | 0.816 | 0.786 | 0.787 | 0.798 |
 
 ### TF-IDF baseline: most common mix-ups
 
@@ -333,6 +333,35 @@ Examples:
 - "client ka payment aate hi aapka due clear kar dunga" (hinglish): promise_to_pay read as asks_for_details
 - "iss Sunday tak pending amount settle kar dunga" (hinglish): promise_to_pay read as dispute
 - "payment link bhej do main abhi process karta hoon" (hinglish): promise_to_pay read as dispute
+
+### Prompted gpt-oss-120b: most common mix-ups
+
+- refuses_to_pay read as financial_hardship: 6
+- wrong_person read as call_back_later: 3
+- wrong_person read as dispute: 1
+- wrong_person read as asks_for_details: 1
+- refuses_to_pay read as dispute: 1
+- dispute read as asks_for_details: 1
+
+| true \ predicted | promise | paid | hardship | refuses | dispute | wrong | callback | details |
+|---|---|---|---|---|---|---|---|---|
+| promise | **63** | · | · | · | · | · | · | · |
+| paid | 1 | **61** | · | · | · | · | · | 1 |
+| hardship | · | · | **63** | · | · | · | · | · |
+| refuses | · | · | 6 | **56** | 1 | · | · | · |
+| dispute | · | · | · | · | **62** | · | · | 1 |
+| wrong | · | · | · | · | 1 | **58** | 3 | 1 |
+| callback | · | · | · | · | · | · | **63** | · |
+| details | · | · | · | · | · | · | · | **63** |
+
+Examples:
+
+- "en side transaction successful nu kaamikudhu" (tanglish): already_paid read as asks_for_details
+- "indha month payment afternoon la kattiten" (tanglish): already_paid read as promise_to_pay
+- "aaj meri taraf se koi payment nahi hogi" (hinglish): refuses_to_pay read as financial_hardship
+- "amount transfer karne ka koi chance nahi hai" (hinglish): refuses_to_pay read as financial_hardship
+- "complaint panna venumna pannunga en answer maaradhu" (tanglish): refuses_to_pay read as dispute
+- "ippo illa appuramum pay panna idea illa" (tanglish): refuses_to_pay read as financial_hardship
 
 ### Fine-tuned alone: most common mix-ups, summed over 3 seeds
 
@@ -454,24 +483,24 @@ Examples:
 
 F1 by label (fine-tuned rows: mean over seeds):
 
-| Label | TF-IDF baseline | Zero-shot (no training) | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
-|---|---|---|---|---|---|---|
-| promise_to_pay | 0.837 | 0.529 | 0.852 | 0.889 | 0.860 | 0.899 |
-| already_paid | 0.817 | 0.395 | 0.829 | 0.830 | 0.856 | 0.860 |
-| financial_hardship | 0.806 | 0.333 | 0.803 | 0.826 | 0.784 | 0.814 |
-| refuses_to_pay | 0.748 | 0.440 | 0.824 | 0.822 | 0.785 | 0.795 |
-| dispute | 0.803 | 0.284 | 0.818 | 0.869 | 0.826 | 0.876 |
-| wrong_person | 0.829 | 0.137 | 0.835 | 0.883 | 0.862 | 0.863 |
-| call_back_later | 0.779 | 0.568 | 0.864 | 0.861 | 0.831 | 0.852 |
-| asks_for_details | 0.684 | 0.571 | 0.901 | 0.799 | 0.901 | 0.848 |
+| Label | TF-IDF baseline | Zero-shot (no training) | Prompted gpt-oss-120b | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
+|---|---|---|---|---|---|---|---|
+| promise_to_pay | 0.837 | 0.529 | 0.939 | 0.852 | 0.889 | 0.860 | 0.899 |
+| already_paid | 0.817 | 0.395 | 0.959 | 0.829 | 0.830 | 0.856 | 0.860 |
+| financial_hardship | 0.806 | 0.333 | 0.889 | 0.803 | 0.826 | 0.784 | 0.814 |
+| refuses_to_pay | 0.748 | 0.440 | 0.932 | 0.824 | 0.822 | 0.785 | 0.795 |
+| dispute | 0.803 | 0.284 | 0.934 | 0.818 | 0.869 | 0.826 | 0.876 |
+| wrong_person | 0.829 | 0.137 | 0.893 | 0.835 | 0.883 | 0.862 | 0.863 |
+| call_back_later | 0.779 | 0.568 | 0.913 | 0.864 | 0.861 | 0.831 | 0.852 |
+| asks_for_details | 0.684 | 0.571 | 0.954 | 0.901 | 0.799 | 0.901 | 0.848 |
 
 Macro F1 by language:
 
-| Language | TF-IDF baseline | Zero-shot (no training) | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
-|---|---|---|---|---|---|---|
-| en | 0.818 | 0.617 | 0.905 | 0.908 | 0.903 | 0.916 |
-| hinglish | 0.785 | 0.378 | 0.843 | 0.844 | 0.831 | 0.849 |
-| tanglish | 0.760 | 0.178 | 0.771 | 0.789 | 0.775 | 0.782 |
+| Language | TF-IDF baseline | Zero-shot (no training) | Prompted gpt-oss-120b | Fine-tuned alone | Ensemble | Fine-tuned alone (muril_tanglish_adapted) | Ensemble (muril_tanglish_adapted) |
+|---|---|---|---|---|---|---|---|
+| en | 0.818 | 0.617 | 0.994 | 0.905 | 0.908 | 0.903 | 0.916 |
+| hinglish | 0.785 | 0.378 | 0.946 | 0.843 | 0.844 | 0.831 | 0.849 |
+| tanglish | 0.760 | 0.178 | 0.838 | 0.771 | 0.789 | 0.775 | 0.782 |
 
 ### TF-IDF baseline: most common mix-ups
 
@@ -530,6 +559,35 @@ Examples:
 - "sorry sir missed the date, paying tonight itself" (en): promise_to_pay read as already_paid
 - "bhaiya aaj shaam tak dal dunga tension mat lo" (hinglish): promise_to_pay read as dispute
 - "abhi bank server down hai raat ko try karke bhej dunga" (hinglish): promise_to_pay read as dispute
+
+### Prompted gpt-oss-120b: most common mix-ups
+
+- refuses_to_pay read as financial_hardship: 5
+- wrong_person read as financial_hardship: 4
+- wrong_person read as call_back_later: 4
+- dispute read as wrong_person: 3
+- call_back_later read as financial_hardship: 3
+- already_paid read as promise_to_pay: 3
+
+| true \ predicted | promise | paid | hardship | refuses | dispute | wrong | callback | details |
+|---|---|---|---|---|---|---|---|---|
+| promise | **62** | · | · | · | · | · | · | 1 |
+| paid | 3 | **59** | · | · | · | · | 1 | · |
+| hardship | 1 | · | **60** | · | · | · | · | 2 |
+| refuses | 1 | · | 5 | **55** | 1 | · | 1 | · |
+| dispute | · | 1 | · | · | **57** | 3 | · | 2 |
+| wrong | · | · | 4 | · | 1 | **54** | 4 | · |
+| callback | 2 | · | 3 | · | · | · | **58** | · |
+| details | · | · | · | · | · | 1 | · | **62** |
+
+Examples:
+
+- "pls send payment qr code, doing right away madam" (en): promise_to_pay read as asks_for_details
+- "enna sir thirumba call panringa nethu night eh pottuten" (tanglish): already_paid read as call_back_later
+- "branch la poi cash kattitu vandhuten morning" (tanglish): already_paid read as promise_to_pay
+- "net banking la 1 hour munnadi anuppiten" (tanglish): already_paid read as promise_to_pay
+- "en brother send pannitaru nethu madiyam" (tanglish): already_paid read as promise_to_pay
+- "kaam band pada hai pichle mahine se kaise bharu" (hinglish): financial_hardship read as asks_for_details
 
 ### Fine-tuned alone: most common mix-ups, summed over 3 seeds
 
