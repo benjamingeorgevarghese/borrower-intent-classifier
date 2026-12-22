@@ -55,4 +55,33 @@ is decided on the choosing set (`data/test_human.txt`), not on these test sets.
 code-mixed languages, and the large real Hinglish corpus (L3Cube-HingCorpus,
 52.9M tweets) needs a separate download and sampling plan.
 
-**Result.** Pending.
+**Result** (GitHub Actions run 50992962838; `results/adapt_tanglish.json`,
+`results/finetune_muril_tanglish_adapted.json`): **no gain. Not adopted.**
+
+Step 1 worked as a language-learning step. 41,926 usable comments were found
+in the Tamil files, 12,000 were used, and the masked-word loss on the 500
+held-out comments fell from 7.14 to 4.00, so the model did get much better at
+predicting real Tanglish text. The pass took 77 minutes.
+
+Step 2, MuRIL alone, mean ± std over seeds 13, 21, 42:
+
+| Test set | Measure | Reference | Adapted | Change |
+| --- | --- | --- | --- | --- |
+| ChatGPT's replies | Tanglish | 0.816 ± 0.024 | 0.787 ± 0.025 | -0.029 |
+| ChatGPT's replies | All languages | 0.870 ± 0.011 | 0.854 ± 0.008 | -0.016 |
+| Gemini's replies | Tanglish | 0.771 ± 0.042 | 0.775 ± 0.016 | +0.004 |
+| Gemini's replies | All languages | 0.841 ± 0.020 | 0.838 ± 0.002 | -0.003 |
+| Claude's challenge set | All languages | 0.816 ± 0.025 | 0.830 ± 0.004 | +0.014 |
+
+By the rule set before the run, this is not a gain: Tanglish did not rise on
+either independent set by more than the reference spread, and on ChatGPT's
+replies both Tanglish and the overall score fell by more than it. The adapted
+model was steadier across seeds (spreads of 0.002 to 0.008 overall, against
+0.011 to 0.020), and it scored higher on Claude's own challenge set, but that
+set shares the training data's writer and is not the test that matters.
+
+Likely reasons, untested: YouTube film comments ("padam semma mass") share
+little vocabulary with loan replies; the word embeddings stayed frozen, so new
+spellings could not get vectors of their own; and one pass over 12,000
+comments is small. A second attempt would need its own plan written here
+first, not a tweak chosen after seeing these numbers.
