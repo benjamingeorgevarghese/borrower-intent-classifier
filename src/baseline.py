@@ -30,7 +30,8 @@ def main() -> None:
     model.fit([r["text"] for r in train], [r["label"] for r in train])
 
     result = {"model": "tfidf-char-word + logistic regression", "train_rows": len(train)}
-    for name, rows in [("val", val), ("challenge", challenge), *extra_test_sets().items()]:
+    seen = [r["text"] for r in train + val]
+    for name, rows in [("val", val), ("challenge", challenge), *extra_test_sets(seen).items()]:
         pred = list(model.predict([r["text"] for r in rows]))
         result[name] = score([r["label"] for r in rows], pred, [r["lang"] for r in rows])
         result[name]["mistakes"] = mistakes(rows, pred)

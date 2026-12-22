@@ -1,5 +1,6 @@
 """Shared data loading and scoring, used by the baseline and the fine-tuned model."""
 import json
+import re
 from pathlib import Path
 from typing import Dict, List, Sequence
 
@@ -36,15 +37,37 @@ def load_human_test(path: Path) -> List[Dict]:
     return rows
 
 
-def extra_test_sets() -> Dict[str, List[Dict]]:
-    """Test sets that exist only after someone builds them (make_test_set.py, or typed by hand)."""
-    sets = {}
+def norm_text(text: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", "", text.lower()).split())
+
+
+def extra_test_sets(exclude: Sequence[str] = ()) -> Dict[str, List[Dict]]:
+    """Test sets that exist only after someone adds them: data/test_groq.jsonl from
+    make_test_set.py, and any data/test_<name>.txt in the "label | lang | reply" format
+    (typed by hand, or written by another model such as ChatGPT).
+
+    Replies that repeat a training or validation text (pass those texts as exclude),
+    or repeat an earlier reply in the same set, are dropped, so they cannot flatter the score."""
+    found = {}
     groq = ROOT / "data" / "test_groq.jsonl"
-    human = ROOT / "data" / "test_human.txt"
     if groq.exists():
-        sets["groq_test"] = load_jsonl(groq)
-    if human.exists():
-        sets["human_test"] = load_human_test(human)
+        found["groq_test"] = load_jsonl(groq)
+    for path in sorted((ROOT / "data").glob("test_*.txt")):
+        if ".example" not in path.name:
+            found[path.stem.replace("test_", "", 1) + "_test"] = load_human_test(path)
+    seen_outside = {norm_text(t) for t in exclude}
+    sets = {}
+    for name, rows in found.items():
+        kept, seen = [], set()
+        for r in rows:
+            key = norm_text(r["text"])
+            if key and key not in seen and key not in seen_outside:
+                seen.add(key)
+                kept.append(r)
+        if len(kept) < len(rows):
+            print(f"{name}: dropped {len(rows) - len(kept)} of {len(rows)} replies that repeat training text "
+                  f"or an earlier reply")
+        sets[name] = kept
     return sets
 
 

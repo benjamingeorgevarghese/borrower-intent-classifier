@@ -59,12 +59,22 @@ def test_hand_typed_test_file_format(tmp_path):
     assert [r["label"] for r in rows] == ["promise_to_pay", "wrong_person"]
 
 
-def test_extra_test_sets_share_no_text_with_training():
+def test_extra_test_sets_load_and_drop_repeats(tmp_path, monkeypatch):
+    import evaluate
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "test_other.txt").write_text(
+        "wrong_person | en | Wrong number.\n"
+        "wrong_person | en | wrong number\n"
+        "dispute | hinglish | ye charge maine kabhi nahi liya\n")
+    monkeypatch.setattr(evaluate, "ROOT", tmp_path)
+    sets = evaluate.extra_test_sets(exclude=["wrong number!"])
+    assert [r["text"] for r in sets["other_test"]] == ["ye charge maine kabhi nahi liya"]
+
+
+def test_committed_extra_test_files_are_well_formed():
     train, val = build()
-    seen = {norm(r["text"]) for r in train + val}
-    for name, rows in extra_test_sets().items():
-        overlap = [r["text"] for r in rows if norm(r["text"]) in seen]
-        assert len(overlap) <= len(rows) * 0.02, (name, overlap[:5])
+    for name, rows in extra_test_sets([r["text"] for r in train + val]).items():
+        assert rows, name
 
 
 def test_confidence_table():

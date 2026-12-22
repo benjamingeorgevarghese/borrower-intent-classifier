@@ -257,7 +257,7 @@ def main() -> None:
     train = load_jsonl(ROOT / "data" / "train.jsonl")
     val = load_jsonl(ROOT / "data" / "val.jsonl")
     challenge = load_challenge()
-    args.extra = {} if args.smoke else extra_test_sets()
+    args.extra = {} if args.smoke else extra_test_sets([r["text"] for r in train + val])
     if args.smoke:
         train, val, challenge = train[:64], val[:24], challenge[:24]
         args.epochs, args.seeds, args.model = 1, args.seeds[:1], "smoke-tiny-bert"

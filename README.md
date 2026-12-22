@@ -115,6 +115,11 @@ Fine-tuning:
 - **Colab:** open [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)
   on a free T4 GPU. It can also publish the model to Hugging Face.
 
+A test set written by any other model (ChatGPT, for example) can be added as
+`data/test_<name>.txt`, one `label | lang | reply` per line. Every such file is
+scored by the baseline and the Train workflow. Replies that repeat a training
+text, or repeat each other, are dropped first.
+
 Everything can also be started from a phone, in the GitHub app or a browser:
 
 1. Add the `GROQ_API_KEY` secret (and `HF_TOKEN` to publish): repo **Settings → Secrets and variables → Actions → New repository secret**.
