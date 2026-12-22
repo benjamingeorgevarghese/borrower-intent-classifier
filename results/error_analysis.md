@@ -199,6 +199,60 @@ Examples:
 - "i have the screenshot of the payment can i send it" (en): already_paid read as asks_for_details
 - "payment ka screenshot hai mere paas bhej du kya" (hinglish): already_paid read as asks_for_details
 
+## Independent test set (written by other models through Groq)
+
+F1 by label (fine-tuned rows: mean over seeds):
+
+| Label | TF-IDF baseline |
+|---|---|
+| promise_to_pay | 0.848 |
+| already_paid | 0.862 |
+| financial_hardship | 0.739 |
+| refuses_to_pay | 0.812 |
+| dispute | 0.674 |
+| wrong_person | 0.855 |
+| call_back_later | 0.926 |
+| asks_for_details | 0.727 |
+
+Macro F1 by language:
+
+| Language | TF-IDF baseline |
+|---|---|
+| en | 0.796 |
+| hinglish | 0.842 |
+| tanglish | 0.774 |
+
+### TF-IDF baseline: most common mix-ups
+
+- asks_for_details read as dispute: 9
+- dispute read as already_paid: 5
+- asks_for_details read as promise_to_pay: 5
+- wrong_person read as call_back_later: 4
+- refuses_to_pay read as dispute: 4
+- financial_hardship read as promise_to_pay: 4
+
+| true \ predicted | promise | paid | hardship | refuses | dispute | wrong | callback | details |
+|---|---|---|---|---|---|---|---|---|
+| promise | **50** | 2 | 1 | · | 1 | · | · | 1 |
+| paid | 1 | **53** | 2 | · | 1 | · | · | 2 |
+| hardship | 4 | 2 | **34** | 3 | · | · | · | · |
+| refuses | 1 | 2 | 1 | **28** | 4 | 1 | · | · |
+| dispute | · | 5 | 3 | · | **32** | 4 | · | 2 |
+| wrong | · | · | 3 | 1 | 2 | **47** | 4 | 1 |
+| callback | 2 | · | 2 | · | · | · | **56** | · |
+| details | 5 | · | 3 | · | 9 | · | 1 | **32** |
+
+Examples:
+
+- "Nala epatta payment vechchirukkan sir, account statement send pannunga sari" (tanglish): already_paid read as asks_for_details
+- "I'm having cash crunch, will pay once I get my next paycheck." (en): financial_hardship read as promise_to_pay
+- "Stop calling me about this. I bought the laptop on cash, you dont have any record of this transaction" (en): dispute read as already_paid
+- "Can you give me the breakdown of principal, interest and fees?" (en): asks_for_details read as financial_hardship
+- "Naan kaithu? amount?" (tanglish): asks_for_details read as dispute
+- "Koodiya link?" (tanglish): asks_for_details read as promise_to_pay
+
+Fine-tuned rows appear here after a Train run saves its full results.
+
 ## Independent test set (504 replies written by ChatGPT)
 
 F1 by label (fine-tuned rows: mean over seeds):

@@ -1,0 +1,408 @@
+{"text": "Mujhe aaj hi pay karna hai, link bhej do please", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "I'm not sure why this is being charged, it doesn't look like my loan", "label": "dispute", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Sir, due date enthu? Naan 15th ku only panna vadathu, 28th ku pannudena, chikku fee kooda irukum na?", "label": "asks_for_details", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Naan already transfer panra, verify pannikonga", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Will pay the pending EMI by end of today, just a few minutes", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Paid already, check ur portal properly dont bother me", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Nahi bhai, ye interest kitni hai na? Isliye toh humare contract mein fixed tha. Ab aap unilateral change kya kar rahe ho?", "label": "dispute", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Bank transfer karna hai toh account details bhejo, kahan pe pay karna hai?", "label": "asks_for_details", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Bro, wrong concat. Keerthi? Ellaam oru person ela?", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Nala epatta payment vechchirukkan sir, account statement send pannunga sari", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "I'm having cash crunch, will pay once I get my next paycheck.", "label": "financial_hardship", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Hello, this is not my number. Please call the right person.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Salary asraa 5th la irukku, adha varum maaram undu pay pannuren", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "I'm out of funds till my next salary, can I pay in 2 weeks?", "label": "financial_hardship", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Bhai main kaam pe hoon, 9 baje tak account mein paisa hoga, jab tak tension mat lo.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Stop calling me about this. I bought the laptop on cash, you dont have any record of this transaction", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Sir, kya payment link bhej sakte ho? UPI se kya de sakte hain?", "label": "asks_for_details", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "I’ll settle it tomorrow after my salary is credited, no problem", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Can you give me the breakdown of principal, interest and fees?", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Driving la, call pannunga nalla", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Due date kya hai exactly?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Naan kaithu? amount?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Sir, naan 5th day ah hi transfer panniran, statement aatchu", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Pa last month eemi ehadi pay pannirukken, check pannunga", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Why asking again? Same day same time paid ah irukku... verify pannu naan ni", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "I will pay tomorrow, but first I need to do my salary deposit", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Koodiya link?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "I think there is a typo in my loan amount, it should be lower", "label": "dispute", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Maine dekha hai, 10 pm tak hi paisa transfer ho jayega", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "I will clear the balance by weekend", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Aaj raat se hi pay kar dunga, kuch minute bachaoge?", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Naan aana, eppadi? I am not the borrower", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Bhaiya itna gham nahi karoge. Main toh bilkul alag hoon. Ye toh purana numbar hai jo maine bech diya tha asli owner ko.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Spok? Inga oru anna illa nee, veliku", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "I’m tied up, call me back after the meeting.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Kitna amount due hai?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Sorry sir, but I don't know this person. Maybe you dialed the wrong number? I am just my neighbor.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Wrong number! Naan appo inga illa", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I am not paying, the service is not good, I will not continue", "label": "refuses_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Meeting schedule tight hai, thodi der ke baad connect ho jayein.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Wrong number! I am not associated with any loan of yours.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Pay karunga, lekin pehle receipt bhejo", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Arre yaar, kaise pata aapko ye numbar? Main toh naya rehne aaya hoon. Pehle wale logon se baat karo, main nahi hoon woh.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "It was deducted from salary account already, stop calling", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Nahi nahi nahi, teen baar bola, is amount pe meri taraf se koi movement nahi hoga ab aage.", "label": "refuses_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "i am at hospital, can talk later today", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Bhaiya pyaar se bolta hoon, ye loan hamesha ke liye freeze hai mere liye, nahi dunga kisi bhi dam tak.", "label": "refuses_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "I have already cleared the payment for this month.", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Bhai itni der se bulaye ghumaye, poora EMI 2 hafte pehle hi khatam hai. Fir kyun bulate ho?", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Already clear ah paattu sir, do not call again for this one", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Wrong number, main Yash nahi hoon, please check your records.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "send upi request, will transfer now", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Yeh account detail galat hai, main is loan se jure nahi hoon", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Abhi kaam pe hun, 10 baje ke baad jorne jaroori hai", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Who is this? I don't know your name or company. Wrong number velikka dhan", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Bhai tu kya boluga, abhi hospital ja rha hun. Baad me", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "No cash this month, can I delay till next pay?", "label": "financial_hardship", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Please share the GST invoice for the processing fee, I need it for reimbursement", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "The due date shown is today but my contract clearly states it is due on the 5th, ur records are incorrect", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Sir, my husband did the payment from his app last night, ask him if needed", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Paid already, please verify and update the status", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Thana kiduvam varudhu, stress la irukken. Money collect panna ikkalam illa.", "label": "financial_hardship", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "u are harassment. i dont have money. stop calling. i will pay when i get paid.", "label": "financial_hardship", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Bro I cleared it yestrdy check ur system lag is high", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Main payment nahi karunga, mujhe aisa lagta hai ki yeh galat loan hai", "label": "refuses_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Wrong number mate my wife has registered with a different EMI scheme", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "What’s the due date and how much do I need to pay?", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Payment already done, please ignore this reminder", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Pothu velli, call pannanum", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Ingaa phone kodo, 10 min la call pannunga", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Please stop calling, I have already told you I am not paying this", "label": "refuses_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Thoda traffic mein fasa hu, ek hour baad call karna hoga.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "I think you sent the message to the wrong person. I'm not involved.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "What is the last date to pay to avoid penalty? I am planning to transfer it", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Indha loan naan eduthadhu, naan kitta dhan illa, number check pannunga", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Sorry boss, na periya sum pay pannalaam 12th till", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Can you send the payment link again? The previous one expired and I am confused about the UPI ID", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Abhi meeting mein hoon, baad mein call karunga.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "I did the transfer at 11pm last night, so it should be in your account now.", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Family emergency ho gaya, abhi pay nahi kar sakte", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Kya? Loan? Main toh student hoon. Ye gadbad numbar hai, call karo baad me. Bye.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Mujhe abhi drive karni hai, later baat karte hain.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Mere saathi ne paisa wapas kar diya, abhi payment ka paisa nahi", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "I refuse to pay, I am not responsible", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "thodda time do, petra kattu pay karuvenna", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Now busy, shift end aana varum ruko", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "I paid the EMI, but my statement still shows it as unpaid.", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Stuck with medical bills, can't pay now, will settle soon.", "label": "financial_hardship", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Naan 3rd day eppadi irukku? I will pay that day", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Vaangam problem, kidanga money all. So EMI pay pannalam illa. Time konjam venum.", "label": "financial_hardship", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "No thanks, I am not interested. And I am sure you have the wrong person. This is a private number.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Medical bill kaattiduchu, EMI pay panla. Kaatthala?", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Call back later, abhi mandi ja rha hun", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "I am not the borrower, you have called me by mistake", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I think the amount mentioned is wrong, please double check", "label": "dispute", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Do I have to pay in full or can I pay half now? Need to know the minimum due", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Naan 5 k katta pottirukken, adhu dhan cut aagala, idhu galati", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "I think you misdialed me, main Kabir nahin hoon.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Naan Sarah. Idhu enna loan company? Naan businesspanna, eli eduthu illa sir", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Please provide the account details where I should transfer the EMI.", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Sorry, I think you have the wrong contact. I am not the borrower.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Loan ka name aur account number bhejo.", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "call in 20 mins, i am eating", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Im driving right now so I cannot speak but I can tell u its not my account", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Wrong person, I don't have any loan with you. Please check the details.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I am not the borrower. My sister uses this SIM card sometimes, but she is not here right now. Please call her directly.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Maine yeh loan sirf emergency ke liye liya tha, tab interest rate kam tha. Ab aap bade rate laga rahe ho, ye fraud hai.", "label": "dispute", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Khair, interest chahiye toh de doonga, principal ke liye 2 din do meri stock ki payment aane mein.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Idhu edhu bank ku? Naan HDFC la panna due irukku, evlo overdue?", "label": "asks_for_details", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Sir I am Ravi Kumar not the person you are looking for check your records", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Pls call after 7 pm, stuck in office traffic right now", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Pay panthitten, ungalukku confirm panna mudiyuma?", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Ipsos, maine payment complete kar di thi. Status abhi 'processing' mein tha shayad isliye dikh raha hai.", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Office ka call back schedule hai, thoda wait karna padega.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Office il, call panna mudiyathu, 20 minutesla thirumba call pannu", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Athi, I will pay by next Friday as I get my bonus", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Sir, the EMI you are reminding me of is wrong. I have already paid it last month.", "label": "dispute", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Hey, what’s the exact amount I owe for this month?", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "This is my final answer, I will not be paying the remaining balance.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Ruko agala, room kooduthu vachuna mu kaami", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Boss ne kaam ki deadline badha di, abhi paisa nahi hoga", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Kya EMI amount reduce ho sakta hai?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Naan drive pannitu iruken, 2 min illana call pannanum", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Sorry, but this bill seems wrong. I didn’t agree to these terms", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Paid the amount earlier today. Could you double-check?", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "The amount is 2x higher than what i agreed to pay last month, double check ur system", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Naya salary aane se pehle hi EMI bhar denge", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "I have already paid, please check the account", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Can u ring later? am in call with client", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Kalai send panra mail illai, appo na 8th kku pay panren", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Maal pay seiyyidichu, adha check pannunga", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Hey, I’m in a meeting right now, call you later.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Mujhe lagta hai ki 2pm tak hi paisa aapke paas aa jayega", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Velai la busy, 6pm la call pannunga please", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Enakku ithu illa, please reach the correct person", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I’m in the middle of something, please ring me later.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Road accident aayathu, doctor fees pay panni. EMI kidaya?", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Will pay by 5th, give me link", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Kal tak full payment kar dunga, bas thoda wait karein", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Koi baat nahi, par main abhi pay nahi karunga", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Abhi busy hun, call later mate", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "I’m at work, call me after 6.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "i am in chennai but work is not happening. no income. please give me time. i will pay as soon as i get money.", "label": "financial_hardship", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Umm, sorry but I think you have the wrong number. I am Rajesh, not Rohan.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Sure, will pay the EMI next week before my paycheck", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "I didn't receive any loan disbursement, so this can't be my EMI", "label": "dispute", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Pay panniduren, but please confirm the exact amount first", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Haan bhai, thoda der lag rahi hai processing mein, kal subah tak clear ho jayega.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "I can pay the remaining balance today, will call you after I transfer", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Mere paas sirf emergency cash bacha hai, EMI ke liye nahi", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Paid kar diya hai kal subah, receipt bhi save hai mere paas. Check karo apni taraf se.", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Busy driving, can you call back after 5 pm?", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "I won't be able to pay this time, sorry", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Hey, I already paid the EMI yesterday. Please check the app.", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Naan eppadi? I am not the one who borrowed", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I am not Rahul. This is a mistake, please update your records.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Oru week time kudunga, then I will clear the dues", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "bhai payment kal subah karunga", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Oru meetingla iruke, thodangappadum 30 min call pannanum", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Sorry, aapne galat number pe call kiya hai, main 2nd brother hoon.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I made the payment yesterday evening. Please look into the delay.", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Kal hi online transfer kar diya, check kar lo", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "I won't pay this month", "label": "refuses_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "I was told a different interest rate; this charge seems incorrect", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Gilaam hai ye sab, bahut tension hai par paise kaise dunga? Abhi kabhi nahi hoga paisa", "label": "financial_hardship", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Main thak gaya is bhari-bharkam eemi ke saath, ab se kisi bhi tarah se pay nahi karunga, tum chaaho toh court lane.", "label": "refuses_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Stop sending these messages. I am done with this loan.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Kitta link vechuna? QR code sollunga, naan ippo pay pannen", "label": "asks_for_details", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Paid it last night, but it still shows as due. Can you verify?", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Stop calling this number we moved out of that house 3 years ago", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "No stress, 7th la salary varum, adha varum maaram pay pannuren", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Kya? Abhi auto me baithi hu, baat nahi kar sakti. Baad me", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Idha amount galat la irukku, naan full pay pannirukken adhu dhan due cheya", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Cant talk now but when u call back tell u its not the person u want", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Interest rate change pannudhu, contract la irundhu higher ah gaapiruchirukku, thadava", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Check your bank statement, it was debited successfully from my account three days ago. No need to remind me.", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "I will not pay this amount, it is too high for now, please don't call", "label": "refuses_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Hello? Abhi ghar ja rahi hu, baad me call karunga", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Meeting la irukken, office close aana varum ruko", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Sir, mein har mahine auto debit se pay karta hoon. Next month ki EMI toh aane wali hai, ye current month ka notice hai toh mistake hai.", "label": "dispute", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Intha amount naku puriyuthu, 9am kku bank account open panrum", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Naan illai, this is a wrong number", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Koi bhi amount pay nahi karunga", "label": "refuses_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Driving irukken, 5 minutesla call pannu", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "I paid via UPI yesterday, sir, why bill still showing due?", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Mujhe lagta hai ki yeh payment miss ho gaya, isliye amount wrong hai", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "I'll send the money via UPI in the next hour", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Pay karne ka link milega?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Why is this loan showing in my account? I only took a personal loan there, not this credit card one.", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "I am receiving wrong notifications, the balance shown is not right", "label": "dispute", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Already paid last month, this is wrong reminder", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Nahi, main abhi se pay nahi kar raha", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Thiruvizha kuda vangi, paise illa. Evide kaatla?", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "I’ll pay it in cash tomorrow at your office, thanks", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "i am not free now, contact me on whatsapp later", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Galat details bheji hain. Mera loan amount sirf 20000 tha, ye 35000 kyun dikha rahe ho? Clearly your system is wrong.", "label": "dispute", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Why are you calling? I already cleared this EMI last Friday. Stop wasting my time.", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Sir, problem aagichu. Doctor bill nu pay panna vachchu. Eppadi vadhiya konjam time kudunga.", "label": "financial_hardship", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Ok ok, bas itna hi bolna tha na, 5000 as a part payment today baaki kal.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Ingaa loud aa, market la irukku, evvela la talk pannom", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Sir maine kal hi bhar diya, please confirm", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Tomorrow morning hi full amount transfer kar dena, thanks", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Arre madam, main toh pay karna chahta hoon par salary 30 tak aati hai, usse baad main turant transfer kar doonga.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Idha amount naan agree pannadhu, naan edutha dhan 10k, ethuva 15k ah irukku?", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Sir, bill already paid, bank statement mein dekho", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "I will not pay a single rupee. Do whatever you want.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Aasai venum, 15th la gna pay pannuren", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Paid via UPI last week, ask ur team to verify", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "cheks clear ho gaye the next week tak mil jayega", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Sir, naan already EMI pay pannichu, check pannunga", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Naan 3 months mudhalum pay seiyya padam. Idhu penmai? I think the interest is high.", "label": "dispute", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Ek aur loan ke liye bhi apply kiya hai, abhi pay karne ka option nahi", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Enaka illa naal konjam paaru, pa ne pay pannirukkon irukku...", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Bhaiya maine 2 din pehle hi transfer kar diya tha, aapka system update nahi hua hai shayad.", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Bro what is the exact amount due? I checked my bank app and it shows 0 balance", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "can you call at night? am running late for work", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "The amount quoted is higher than the original agreement, I want to dispute", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Yes, I will pay. Please send the payment details to my email", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Kya charges extra add ho rahe hain?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Naan solli irukka, pay panna kaapathu", "label": "refuses_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Yen amount?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Already done the payment on 5th, why calling again?", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Wrong number ah sir? Naan enna loan pathi pona?", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Bhai, yeh call meri wife ka number hai, main borrower nahin.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Yes, will pay the full amount by 10th, thanks for the reminder", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Abhi busy hoon, baad mein zaroor call karunga.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Leave me alone. I dont care if you blacklist me or not.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "This is a temp SIM card I bought yesterday how would u have this data", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "I lost my job temporarily, cannot pay until I get a new one.", "label": "financial_hardship", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Thank you for reminding, I will pay by tomorrow evening", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Nahi pay karunga, maaf kijiye", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Are you blind? I paid it yesterday. Look at your records before calling me again.", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "This is not me, I have not taken any loan from your bank.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Mama atam pako, konjam paak irukkey, 1 hr la call pannu", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Bhai kya baat hai? Paise ki baat karo toh sab theek hai, par maine koi loan nahi liya. mera naam Gautam hai.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Maaf kijiye, maine pehle hi pay kar diya tha, aap check karen", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Tum log sirf paisa bhagwane aate ho, main apni zindagi jiunga aur ye loan chhod denge, mat pareshaan karo.", "label": "refuses_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Kootam illness, paise illa. EMI pay panna plan?", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Naan last month dhan extend pannirukken, adhu dhan due cheya, new EMI illa", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "ur fines are illegal, i have the receipt showing i paid full amount on time", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "I am not the person you are trying to reach. Please correct the number.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "This is not my number, I am not responsible for any loan.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Mikkavum busy aachu, 10 min panni call pannanum", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Mere bachche ka tuition aaj due hai, EMI abhi pay nahi kar sakte", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Ye amount galat lag raha hai, please double check karo", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Tell me due balance for account 5678", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Doctor ke paas 10000 gaye kal, abhis ek rupya bhi nahi hai payment ke liye, thodo time dena", "label": "financial_hardship", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Jaldi se link send karo, main abhi pay karta hoon", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Raat 8 baje se baat kar skta hun", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Nahi, mujhe abhi paisa nahi hai, main pay nahi karunga", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "No no, I am not paying, the interest rate is too high, talk to someone else", "label": "refuses_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Got the money, will transfer the amount right now", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Thank you, I will transfer the EMI today even if it's late", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "I’d like to know the exact balance and due date for my loan.", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Already settled the amount, just waiting for the confirmation", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Abhi main payment nahi karna chahta, aap mujhe samajh nahi aate", "label": "refuses_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Nikala nahi kya? Mera khata band hai, ATM nahi chal raha, paas mein cash nahi hai koi, kabhi bhi na", "label": "financial_hardship", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Idhu enna call? Naan kannaaya eduthu illa, naan aana nalla", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Hello? Ye kiska call hai? Main toh office pe hoon, ghar pe toh koi aur rehta hai. Wrong number lagta hai.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Aaj nahi ho payega, GPay down hai, kal fresh attempt karunga.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Maam, innum yenakku loan illai. Pothu aayiram kaattum endha account la irunthirukkanga?", "label": "dispute", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Sorry, but I am not the right person. Please contact the actual borrower.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Sure, I'll pay the EMI by 5th of this month", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Cleared the cheque last Fri, not due anymore", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "I keep getting this notice for a loan that I don't have. The account number is wrong.", "label": "dispute", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Bhaiya, ek baar verify karo toh. Last quarter mein ek EMI double cut hui thi, kya wo adjustment hua hai ya nahi? Isliye amount odd lag raha hai.", "label": "dispute", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Ingaa mic illa, later call pannunga", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "I need a receipt for my last payment, can you send it?", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "I think the penalty added is incorrect, can you explain the calculation?", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Sure, I will pay by 5th of the month as promised", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "I sent the payment via net banking on the due date itself. Please verify the reference number I sent last time.", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Ayyo, wrong number kan piyakkam. Naan evaru eduthu illa", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "I am not the borrower, is this a wrong number? Sorry.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I’m on a call, can you call back?", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "I have already settled the EMI, why is it still pending?", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Nahi, main is EMI ko nahi de raha", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Wrong person here. I have no loan with you", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I’m in a conference, will call you later.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Done before EOD yesterday, have proof on my side", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Business la loss vachu, kattu illa. So pay pannalam illa. Condone pannunga please.", "label": "financial_hardship", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Boss, naan biweekly first week ah hi pay cheythaan, issue va pay vechu", "label": "already_paid", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Paid in full yesterday, apko koi problem ho toh batana", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Ungaloda pressure naan oru mone. But right now paise illa. Give me some time.", "label": "financial_hardship", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Nope. Not happening. I am refusing to pay.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Mrs Rao passed away last month so this number is inactive plz do not dial", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Get lost. I have no intention of clearing this debt.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "I am not Mr. Ramesh. He stayed here for 2 months only. Now he is in Chennai.", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Kellam aaga payment seiyyidichu, please confirm", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Naan already money transfer pannichu, confirm pannunga", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "pls call tomorrow morning after 11, cannot speak now", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Chalo chalo, fine, main 10pm tak full amount settle kar deta hoon.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Pay pannichu irukku, check pannikonga", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Mere ghar ka electricity bill jam gaya, abhi EMI ke liye fund nahi", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Pehle toh mujhe sirf pressure karte ho, par ab main clearly bata raha hoon, ye installment sirf aur sirf ignore kiya jaayega.", "label": "refuses_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "The due date on the message is incorrect, I need clarification", "label": "dispute", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "i never signed the paper for this extra fee, its fraud", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Sorry, no money to pay this time, can you postpone the due?", "label": "financial_hardship", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Bhai ye baat samjho, ghar mein chhat ka kaam hua hai pura paisa udas, abhi kuch nahi de sakta", "label": "financial_hardship", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "I am not paying this month, please stop calling", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Sorry, I will pay at the end of this month after my salary comes", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Driving last, phone hold nahi kar sakti. 5 min me call back", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Baki balance kitna bacha hai?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Hello, is this Rahul? I'm not the person who took the loan.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Naan oru student. I don't have any loans. Please stop calling, it's annoying ayya", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Sir, which loan account number is this reminder for? I have two active loans", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "No, I'm not the borrower. You have the wrong number.", "label": "wrong_person", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Kaatu kaam, paise illa. EMI pay panna chance irundha?", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Main Pooja nahi hoon, yeh koi aur ho sakta hai.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I refuse to pay right now", "label": "refuses_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Haan bhai, 15th ko hi bank transfer karunga", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Bill itna zyada kaise jagar? Main ek chalta hoon, is waqt paise kahan se laun? Nahi hai mere paas", "label": "financial_hardship", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Enaku receipt kaudum?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Poorthu madhiri illa, but 10th la full amount transfer panniduren nodu", "label": "promise_to_pay", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Is this for the personal loan or the car loan? Not mentioned in the message", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "I don't recognize this loan, please verify my details", "label": "dispute", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "salary aaja raha hai aaj", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Yaar, abhi ghar aaya hu, sona chahiye. Kal subah 9 baje call karna", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Naan edhuku pay panna valarchu? Loan amount confuse irukku, interest or principal?", "label": "asks_for_details", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Job loss aayi, next month kuda paise illa. Sothi", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Adha? amount ethavathu?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Kal kaam se free hoon, uss time call karunga.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "I paid the full amount via NEFT 2 days back", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "We had a medical emergency at home. All savings are gone. Please understand my situation and ask for payment after 15th.", "label": "financial_hardship", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "right now i am in a meeting, call back later", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Naan avarum pay panna will not", "label": "refuses_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "I already told you I wont pay. Why are you still calling?", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Yo, you are charging me for a penalty that doesn't exist. My balance should be zero.", "label": "dispute", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Kya ho, maine to already payment kar diya, confirm karo", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "You are charging 2500 interest but the agreement says max 1500. This is wrong.", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Could you please tell me the due date and the total amount?", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Bhai, aaj raat ko transfer kar deta hoon, kabhi bhi ho jaata hai", "label": "promise_to_pay", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Already pay seiyidichu, idharkku receipt tharu", "label": "already_paid", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Mujhe loan ka receipt bhej do, please.", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Bus la telungaa, signal illa, 5 min la ring pannunga", "label": "call_back_later", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "EMI double la show aagudhu, naan single naan pay pannirukken, system error ah ivvu", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Naan edho office la iruken, later call pannanum", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Enna amount demand pannudhen? Naan last month only 5000 kudan, balance enthu?", "label": "asks_for_details", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Bhai abhi meeting ja rahi hun, baad me call karna", "label": "call_back_later", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "You cannot charge late fees for a bank server down, that was on your end not mine, remove the penalty", "label": "dispute", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Office ki deadline hai, thodi der baad call karunga.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Will pay today, but i need the link to transfer", "label": "promise_to_pay", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "Kal se office join nahi kar raha, isliye kyon laga ke main in cheezon pe focus karunga, reject done.", "label": "refuses_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Kitta varum amount?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Bro I am not returning the money. Keep it.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Paid today, but the dashboard is still showing a balance. Kindly confirm.", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Kya late fee exempt ho sakti hai? Pehle batao total kitna dena hai.", "label": "asks_for_details", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Maine kabhi is EMI ke liye sign nahi kiya, isliye mein dispute kar raha hoon", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Dost, job loss ho gaya hai, is waqt kuch nahi kar sakte", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Pehle hi ek mahine pehle pay kar diya tha, system me update ho gaya", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Itne sone pe call mat karo, due date confirm toh karo pehle, phir baat karte hain.", "label": "asks_for_details", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Meetingla busy aachu, call maathi venga", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Family emergency, paise illa. Pay panna oru thirku?", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "I'm not the person you are looking for, please update your list.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "I'm in a tough spot, can you give me a grace period?", "label": "financial_hardship", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Dont call this number again. This is my mother's phone. She is sick in bed.", "label": "wrong_person", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Bro i just lost my job last week so no salary coming in. Please give me some time, i will arrange once i find new work.", "label": "financial_hardship", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Sorry, but I am not going to pay", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "Yar ye numbar kaisa hai? Main toh Sharma nahi hoon. Pehle hi bolte na.", "label": "wrong_person", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Bank account balance 0. Pay panradhukku oru idam kudunga.", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "What’s the exact EMI amount for my loan ID 12345?", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "i am working, pls call after 6", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "How much interest will be charged if I delay by 2 days? Want to know before I pay", "label": "asks_for_details", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Bhai, aaj hi transfer kiya, bank ke pass confirmation hai", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Maine aaj 2nd Oct ko card se payment kar diya, thoda delay lag gaya", "label": "already_paid", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Naan intha loan-la pay maattadhu. I was never told about the 5% fee.", "label": "dispute", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Will pay the amount today, just waiting for the link", "label": "promise_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "promise_to_pay"}
+{"text": "i am busy with my son exam paper, call in evening", "label": "call_back_later", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "call_back_later"}
+{"text": "Bhai ye amount itna kyon badha hai? Koi hidden charges toh nahi add kar diye aap ne? Mera EMI 5500 tha na, 8200 kyun dikh raha hai?", "label": "dispute", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Oru meeting end panni, 15 min later call", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Boss salary aane mein 5 din baaki hai, tab tak kuch nahi paaunga, please demand mat karo", "label": "financial_hardship", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Due date kya hai exact? Kal tak kya dena hai ya is mahine ka poora?", "label": "asks_for_details", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "I’m not sure how much I need to pay, can you confirm?", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Oru confusion irukku, naan edhu loan panraan? Principal ivlo irukku?", "label": "asks_for_details", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "Not a good time, I’ll call you back in a bit.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Hey, enakku loan illa. I think you have wrong number", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Sorry, but I am not the person you want to speak to", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Arre, main kaun? Yeh number galat dial kiya hai.", "label": "wrong_person", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "Sir, maine 15th ko hi UPI se bhar diya tha. Abhi tak pending dikh raha hai aapko?", "label": "already_paid", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "Bank account number confirm kar sakte ho?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "I’m busy right now, I’ll call you back soon.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Naan edutha loan amount ku penalty add pannunga? Idhu wrong ah irukku", "label": "dispute", "lang": "tanglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}
+{"text": "Promise I will pay before Friday, trust me", "label": "promise_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Mere ghar ki bimar ko surgery ki jarurat hai, abhi payment nahi kar sakte", "label": "financial_hardship", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Please give me details of loan id 12345", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "I’m in the middle of something, call me later.", "label": "call_back_later", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "I am sick and bedridden, no one at home to help. I have no money right now. Please wait for 2-3 days.", "label": "financial_hardship", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Bhai kitna amount due hai exactly? Mera account se cut hua nahi tha.", "label": "asks_for_details", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "asks_for_details"}
+{"text": "theek hai ji, link forward kariye, abhi exactly pay kar raha hoon.", "label": "promise_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "promise_to_pay"}
+{"text": "Who is this guy? I dont know him maybe he changed his phone", "label": "wrong_person", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "wrong_person"}
+{"text": "Sir, the amount is wrong. I have paid only Rs 5,000 but you are demanding Rs 20,000.", "label": "dispute", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Mere paas koi intention nahi hai ki me ye amount complete karun, tum apni tension socho, main nahi bhargunga.", "label": "refuses_to_pay", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Kal ko ghar pe hoon, tab phone kar deta hoon.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Just sent the amount 2 hours ago. It must be pending to sync.", "label": "already_paid", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "already_paid"}
+{"text": "Stop botherng, already settled the dueness", "label": "already_paid", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "already_paid"}
+{"text": "My salary got cut from 5k to 2k this month. I literally cannot pay the full EMI. Can I pay half now and half next week?", "label": "financial_hardship", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "Enna due amount, please?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Mujhe lagta hai ki aapne wrong account number use kiya, please correct", "label": "dispute", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "dispute"}
+{"text": "Aarogyam sir, paise illa. EMI pay panna time kudunga.", "label": "financial_hardship", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "financial_hardship"}
+{"text": "Irukkira work la busy, thodangappattal call", "label": "call_back_later", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Koi job nahi hai bhai, kya karun? Paise nahi paa raha abhi, ektu saara dena", "label": "financial_hardship", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "financial_hardship"}
+{"text": "I refuse to pay, you have no right to call me", "label": "refuses_to_pay", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "refuses_to_pay"}
+{"text": "I am not paying. You can sue me if you want.", "label": "refuses_to_pay", "lang": "en", "writer": "qwen/qwen3.8-27b", "checker_label": "refuses_to_pay"}
+{"text": "Please send me the payment link and the amount due.", "label": "asks_for_details", "lang": "en", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Abhi thoda busy hoon, thoda time milega toh wapas call karunga.", "label": "call_back_later", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "call_back_later"}
+{"text": "Naan vishayam illai, please call someone else", "label": "wrong_person", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "wrong_person"}
+{"text": "How much more due?", "label": "asks_for_details", "lang": "tanglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Payment schedule ka kya plan hai?", "label": "asks_for_details", "lang": "hinglish", "writer": "openai/gpt-oss-20b", "checker_label": "asks_for_details"}
+{"text": "Galat call hai ye. Maine yeh loan le hi nahi tha. Kisko dena hoga bhaav do.", "label": "dispute", "lang": "hinglish", "writer": "qwen/qwen3.8-27b", "checker_label": "dispute"}

@@ -593,6 +593,302 @@
       }
     ]
   },
+  "groq_test": {
+    "rows": 408,
+    "macro_f1": 0.8051,
+    "accuracy": 0.8137,
+    "f1_by_label": {
+      "promise_to_pay": 0.8475,
+      "already_paid": 0.8618,
+      "financial_hardship": 0.7391,
+      "refuses_to_pay": 0.8116,
+      "dispute": 0.6737,
+      "wrong_person": 0.8545,
+      "call_back_later": 0.9256,
+      "asks_for_details": 0.7273
+    },
+    "macro_f1_by_lang": {
+      "en": 0.7963,
+      "hinglish": 0.842,
+      "tanglish": 0.7737
+    },
+    "confusion": {
+      "labels": [
+        "promise_to_pay",
+        "already_paid",
+        "financial_hardship",
+        "refuses_to_pay",
+        "dispute",
+        "wrong_person",
+        "call_back_later",
+        "asks_for_details"
+      ],
+      "matrix": [
+        [
+          50,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          53,
+          2,
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          4,
+          2,
+          34,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          28,
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          3,
+          0,
+          32,
+          4,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          2,
+          47,
+          4,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          56,
+          0
+        ],
+        [
+          5,
+          0,
+          3,
+          0,
+          9,
+          0,
+          1,
+          32
+        ]
+      ]
+    },
+    "mistakes": [
+      {
+        "text": "Nala epatta payment vechchirukkan sir, account statement send pannunga sari",
+        "lang": "tanglish",
+        "gold": "already_paid",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "I'm having cash crunch, will pay once I get my next paycheck.",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Stop calling me about this. I bought the laptop on cash, you dont have any record of this transaction",
+        "lang": "en",
+        "gold": "dispute",
+        "pred": "already_paid"
+      },
+      {
+        "text": "Can you give me the breakdown of principal, interest and fees?",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Naan kaithu? amount?",
+        "lang": "tanglish",
+        "gold": "asks_for_details",
+        "pred": "dispute"
+      },
+      {
+        "text": "Koodiya link?",
+        "lang": "tanglish",
+        "gold": "asks_for_details",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Spok? Inga oru anna illa nee, veliku",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Nahi nahi nahi, teen baar bola, is amount pe meri taraf se koi movement nahi hoga ab aage.",
+        "lang": "hinglish",
+        "gold": "refuses_to_pay",
+        "pred": "dispute"
+      },
+      {
+        "text": "i am at hospital, can talk later today",
+        "lang": "en",
+        "gold": "call_back_later",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Please share the GST invoice for the processing fee, I need it for reimbursement",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "dispute"
+      },
+      {
+        "text": "The due date shown is today but my contract clearly states it is due on the 5th, ur records are incorrect",
+        "lang": "en",
+        "gold": "dispute",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "u are harassment. i dont have money. stop calling. i will pay when i get paid.",
+        "lang": "en",
+        "gold": "financial_hardship",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "Indha loan naan eduthadhu, naan kitta dhan illa, number check pannunga",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "wrong_person"
+      },
+      {
+        "text": "Can you send the payment link again? The previous one expired and I am confused about the UPI ID",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Kya? Loan? Main toh student hoon. Ye gadbad numbar hai, call karo baad me. Bye.",
+        "lang": "hinglish",
+        "gold": "wrong_person",
+        "pred": "call_back_later"
+      },
+      {
+        "text": "Mere saathi ne paisa wapas kar diya, abhi payment ka paisa nahi",
+        "lang": "hinglish",
+        "gold": "financial_hardship",
+        "pred": "already_paid"
+      },
+      {
+        "text": "Now busy, shift end aana varum ruko",
+        "lang": "tanglish",
+        "gold": "call_back_later",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Medical bill kaattiduchu, EMI pay panla. Kaatthala?",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Do I have to pay in full or can I pay half now? Need to know the minimum due",
+        "lang": "en",
+        "gold": "asks_for_details",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Naan Sarah. Idhu enna loan company? Naan businesspanna, eli eduthu illa sir",
+        "lang": "tanglish",
+        "gold": "wrong_person",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "Im driving right now so I cannot speak but I can tell u its not my account",
+        "lang": "en",
+        "gold": "wrong_person",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Khair, interest chahiye toh de doonga, principal ke liye 2 din do meri stock ki payment aane mein.",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "asks_for_details"
+      },
+      {
+        "text": "Sir, the EMI you are reminding me of is wrong. I have already paid it last month.",
+        "lang": "tanglish",
+        "gold": "dispute",
+        "pred": "already_paid"
+      },
+      {
+        "text": "This is my final answer, I will not be paying the remaining balance.",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "Ruko agala, room kooduthu vachuna mu kaami",
+        "lang": "tanglish",
+        "gold": "call_back_later",
+        "pred": "financial_hardship"
+      },
+      {
+        "text": "Naya salary aane se pehle hi EMI bhar denge",
+        "lang": "hinglish",
+        "gold": "promise_to_pay",
+        "pred": "already_paid"
+      },
+      {
+        "text": "Road accident aayathu, doctor fees pay panni. EMI kidaya?",
+        "lang": "tanglish",
+        "gold": "financial_hardship",
+        "pred": "refuses_to_pay"
+      },
+      {
+        "text": "Stop sending these messages. I am done with this loan.",
+        "lang": "en",
+        "gold": "refuses_to_pay",
+        "pred": "dispute"
+      },
+      {
+        "text": "Kitta link vechuna? QR code sollunga, naan ippo pay pannen",
+        "lang": "tanglish",
+        "gold": "asks_for_details",
+        "pred": "promise_to_pay"
+      },
+      {
+        "text": "No stress, 7th la salary varum, adha varum maaram pay pannuren",
+        "lang": "tanglish",
+        "gold": "promise_to_pay",
+        "pred": "financial_hardship"
+      }
+    ]
+  },
   "chatgpt_test": {
     "rows": 504,
     "macro_f1": 0.7697,
