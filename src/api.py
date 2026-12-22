@@ -1,7 +1,7 @@
 """HTTP API: label borrower replies.
 
     uvicorn api:app --app-dir src                     # TF-IDF baseline, no download
-    MODEL_DIR=model uvicorn api:app --app-dir src     # a folder saved by train.py --save-dir
+    MODEL_DIR=model uvicorn api:app --app-dir src     # a folder saved by train.py --save-dir, or a Hugging Face repo id
 
     curl -X POST localhost:8000/predict -H 'Content-Type: application/json' \\
          -d '{"texts": ["salary aate hi bhar dunga", "wrong number"]}'

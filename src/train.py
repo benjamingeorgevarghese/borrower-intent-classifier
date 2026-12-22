@@ -28,6 +28,7 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
 
 from baseline import make_model as make_tfidf
 from build_dataset import LABELS, ROOT
+from classifier import TFIDF_TRAIN_FILE
 from evaluate import (confidence_table, extra_test_sets, load_challenge, load_jsonl, mistakes, score,
                       write_result)
 from model_card import model_card
@@ -233,6 +234,12 @@ def average_confidence(runs: List[Dict], key: str = "ensemble_confidence") -> Di
     return out
 
 
+def pick_best(results: List[Dict]) -> Dict:
+    """The run to save: best validation score of the chosen model, MuRIL + TF-IDF. MuRIL's own score breaks a tie.
+    Test sets play no part."""
+    return max(results, key=lambda r: (r["run"]["ensemble"]["val"]["macro_f1"], r["run"]["val"]["macro_f1"]))
+
+
 def mean_std(values: List[float]) -> Dict:
     return {"mean": round(statistics.mean(values), 4),
             "std": round(statistics.stdev(values), 4) if len(values) > 1 else 0.0,
@@ -272,7 +279,7 @@ def main() -> None:
                                                 "by_lang": run["challenge"]["macro_f1_by_lang"],
                                                 "minutes": round(run["train_seconds"] / 60, 1)}))
     runs = [r["run"] for r in results]
-    best = max(results, key=lambda r: r["run"]["val"]["macro_f1"])
+    best = pick_best(results)
 
     summary = {
         "base_model": args.model,
@@ -296,6 +303,7 @@ def main() -> None:
         "latency_ms_cpu_one_reply": statistics.median(r["latency_ms_cpu_one_reply"] for r in runs),
         "train_minutes_per_seed": round(statistics.mean(r["train_seconds"] for r in runs) / 60, 1),
         "parameters_millions": runs[0]["parameters_millions"],
+        "best_seed": best["run"]["seed"],
         "runs": runs,
     }
     name = args.name or ("smoke" if args.smoke else "finetune_" + args.model.split("/")[-1])
@@ -307,11 +315,11 @@ def main() -> None:
         save_dir = Path(args.save_dir or ROOT / "model")
         best["model"].save_pretrained(save_dir)
         best["tokenizer"].save_pretrained(save_dir)
-        import joblib
-        joblib.dump(tfidf, save_dir / "tfidf.joblib")
+        (save_dir / TFIDF_TRAIN_FILE).write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in train), encoding="utf-8")
         (save_dir / "ensemble.json").write_text(json.dumps(
             {"weight_on_finetuned": best["run"]["ensemble_weight_on_finetuned"], "labels": LABELS}), encoding="utf-8")
-        (save_dir / "README.md").write_text(model_card(summary), encoding="utf-8")
+        (save_dir / "README.md").write_text(model_card(summary, args.push_to_hub), encoding="utf-8")
         print(f"saved the best run to {save_dir}")
         if args.push_to_hub:
             from huggingface_hub import HfApi
