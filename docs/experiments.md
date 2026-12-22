@@ -129,4 +129,12 @@ spend the test sets. The choice is made on a separate **choosing set** instead:
   0.9) at which the chosen model is at least 95% accurate on the choosing set.
 - ChatGPT's and Gemini's sets play no part. They stay the final test.
 
-**Outcome.** Pending the choosing set.
+**The choosing set**, noted 22 Dec 2026 before any fine-tuned model was scored on it. `data/test_groq.jsonl` holds 408
+replies written by `qwen/qwen3.8-27b` and `openai/gpt-oss-20b` (run 51059738840). `openai/gpt-oss-120b` labelled all
+480 without seeing the intended label, and only the 85% where it agreed were kept. None repeats a training text.
+
+- `refuses_to_pay` has the fewest replies (37) and `call_back_later` the most (60). Macro F1 weighs them equally.
+- Its Tanglish is weaker than ChatGPT's and Gemini's: some replies are not natural Tamil. The rule above stays as it
+  is, but this set is a way to choose, not a result to quote.
+
+**Outcome.** Pending the Train run that scores both models on it.
