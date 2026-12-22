@@ -1,0 +1,48 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .dockerignore, requirements-serve.txt, "src/**", data/train.jsonl, .github/workflows/docker.yml]
+  pull_request:
+    paths: [Dockerfile, .dockerignore, requirements-serve.txt, "src/**", data/train.jsonl, .github/workflows/docker.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Build and smoke test the API image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: docker build -t borrower-intent .
+
+      - name: Start and wait for the health check
+        run: |
+          docker run -d --name api -p 8000:8000 borrower-intent
+          for i in $(seq 1 40); do
+            if curl -fsS localhost:8000/health; then echo; break; fi
+            sleep 3
+          done
+          curl -fsS localhost:8000/health
+
+      - name: Ask it to label replies
+        run: |
+          body=$(curl -fsS -X POST localhost:8000/predict -H 'Content-Type: application/json' \
+            -d '{"texts": ["wrong number, I am not Rahul", "already kattiten sir"]}')
+          echo "$body"
+          python3 - "$body" <<'PY'
+          import json, sys
+          labels = [p["top_label"] for p in json.loads(sys.argv[1])["predictions"]]
+          assert labels == ["wrong_person", "already_paid"], labels
+          PY
+          size=$(docker image inspect borrower-intent --format '{{.Size}}')
+          echo "::notice title=Image size::$((size / 1000000)) MB"
+
+      - name: Logs
+        if: always()
+        run: docker logs api || true

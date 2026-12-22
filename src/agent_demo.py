@@ -83,30 +83,14 @@ def build_agent(classify: Classifier, min_confidence: float = MIN_CONFIDENCE):
     return graph.compile(checkpointer=InMemorySaver())
 
 
-def tfidf_classifier() -> Classifier:
-    from baseline import make_model
-    from evaluate import load_jsonl
-    rows = load_jsonl(ROOT / "data" / "train.jsonl")
-    model = make_model().fit([r["text"] for r in rows], [r["label"] for r in rows])
+def as_router(folder: Optional[str] = None) -> Classifier:
+    """The shared classifier (classifier.py) as a text -> (label, confidence) function."""
+    from classifier import load_classifier
+    clf = load_classifier(folder)
 
     def classify(text: str) -> Tuple[str, float]:
-        probs = model.predict_proba([text])[0]
-        best = probs.argmax()
-        return str(model.classes_[best]), float(probs[best])
-    return classify
-
-
-def trained_classifier(folder: str) -> Classifier:
-    import torch
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    tokenizer = AutoTokenizer.from_pretrained(folder)
-    model = AutoModelForSequenceClassification.from_pretrained(folder).eval()
-
-    def classify(text: str) -> Tuple[str, float]:
-        with torch.no_grad():
-            probs = model(**tokenizer([text], return_tensors="pt", truncation=True, max_length=64)).logits.softmax(-1)[0]
-        conf, idx = probs.max(0)
-        return model.config.id2label[int(idx)], float(conf)
+        result = clf.predict([text], min_confidence=0.0)[0]
+        return result["top_label"], result["confidence"]
     return classify
 
 
@@ -121,7 +105,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("replies", nargs="*")
     args = parser.parse_args(argv)
 
-    classify = trained_classifier(args.model) if args.model else tfidf_classifier()
+    classify = as_router(args.model)
     agent = build_agent(classify)
     replies = args.replies or (["salary aate hi bhar dunga"] if not args.chat else [])
     for reply in replies:

@@ -17,3 +17,23 @@ def test_training_runs_end_to_end_on_a_tiny_model():
     assert 0.0 <= result["challenge_macro_f1"]["mean"] <= 1.0
     assert result["runs"][0]["epochs"][0]["epoch"] == 1
     assert result["latency_ms_cpu_one_reply"] > 0
+
+
+def test_saved_model_loads_for_prediction_and_the_api(tmp_path, monkeypatch):
+    from classifier import load_classifier
+    folder = tmp_path / "model"
+    subprocess.run([sys.executable, "src/build_dataset.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "src/train.py", "--smoke", "--save-dir", str(folder)], cwd=ROOT, check=True)
+    assert (folder / "tfidf.joblib").exists() and (folder / "ensemble.json").exists()
+    clf = load_classifier(str(folder))
+    probs = clf.predict_proba(["salary aate hi bhar dunga", "wrong number"])
+    assert probs.shape == (2, 8) and abs(probs.sum(axis=1) - 1).max() < 1e-4
+    assert clf.name.endswith("+ tfidf")
+
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    import api
+    monkeypatch.setenv("MODEL_DIR", str(folder))
+    with TestClient(api.app) as c:
+        assert c.get("/health").json()["model"].endswith("+ tfidf")
+        assert len(c.post("/predict", json={"texts": ["ok"]}).json()["predictions"]) == 1

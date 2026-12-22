@@ -1,0 +1,11 @@
+# What the API and the Docker image need. torch is installed first, on its own:
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+safetensors==0.8.0
+scikit-learn==1.9.1
+numpy==2.4.6
+PyYAML==6.0.5
+fastapi==0.168.4
+uvicorn==0.58.0

@@ -19,6 +19,10 @@ src/train.py         PyTorch fine-tuning loop, several seeds, optional publish
 src/predict.py       label replies with a trained model
 src/make_test_set.py independent test set through Groq
 src/agent_demo.py    LangGraph demo: the classifier routes an EMI reminder conversation
+src/classifier.py    one loader for the baseline or a saved model (used by api, predict, agent_demo)
+src/api.py           FastAPI service: POST /predict, GET /health, GET /labels
+src/analyze.py       writes results/error_analysis.md (per-label F1, mix-ups, confusion matrices)
+Dockerfile           the API image; requirements-serve.txt is what it installs
 results/*.json       scores; finetune_*.json come from the Train workflow
 notebooks/train_colab.ipynb   same training on a free Colab GPU
 ```
