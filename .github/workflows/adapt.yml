@@ -1,0 +1,82 @@
+name: Tanglish adaptation experiment
+
+# Experiment 1 in docs/experiments.md: continue MuRIL's pretraining on real
+# Tamil-English comments, then fine-tune exactly as the reported run.
+# Run from Actions -> Tanglish adaptation experiment -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      comments:
+        description: Tamil-English comments to adapt on (registered value 12000)
+        default: "12000"
+      seeds:
+        description: Fine-tuning seeds (registered values 13 21 42)
+        default: "13 21 42"
+
+permissions:
+  contents: write
+
+jobs:
+  adapt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-google/muril-base-cased
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Download DravidianCodeMix (Zenodo 4750858, CC BY 4.0)
+        run: |
+          curl -fsSL -o DravidianCodeMix-2020.zip "https://zenodo.org/records/4750858/files/DravidianCodeMix-2020.zip?download=1"
+          echo "7850be52919a387f5b36c7a09b05ad87  DravidianCodeMix-2020.zip" | md5sum -c -
+
+      - name: Step 1, adapt on Tanglish comments
+        env:
+          COMMENTS: ${{ inputs.comments }}
+        run: |
+          set +e
+          python src/adapt.py --zip DravidianCodeMix-2020.zip --out adapted --comments "$COMMENTS" 2>&1 | tee adapt.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Adaptation failed::$(tail -c 3000 adapt.log | tr '\n' ' ')"
+            exit "$status"
+          fi
+
+      - name: Step 2, fine-tune the adapted model
+        env:
+          SEEDS: ${{ inputs.seeds }}
+        run: |
+          set +e
+          # shellcheck disable=SC2086
+          python src/train.py --model adapted --name finetune_muril_tanglish_adapted --epochs 6 --lr 5e-5 --seeds $SEEDS 2>&1 | tee train.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Fine-tuning failed::$(tail -c 3000 train.log | tr '\n' ' ')"
+            exit "$status"
+          fi
+          grep '^SUMMARY ' train.log | sed 's/^SUMMARY /::notice title=Adapted model scores::/'
+
+      - name: Save the scores to the repo
+        run: |
+          python src/analyze.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/adapt_tanglish.json results/finetune_muril_tanglish_adapted.json results/error_analysis.md
+          git commit -m "Experiment 1 results from run ${{ github.run_id }}" || exit 0
+          git pull --rebase -q && git push

@@ -1,0 +1,58 @@
+# Experiments
+
+Each experiment is written down here before it runs: the question, the exact
+settings, and what result would count as a gain. Results are added afterwards,
+whatever they show.
+
+## Experiment 1: teach MuRIL real Tanglish before fine-tuning
+
+Registered 22 Dec 2026, before any run.
+
+**Question.** Tanglish is the fine-tuned model's weakest language. Does
+continuing MuRIL's pretraining on real Tamil-English text, before fine-tuning
+on our 8 labels, raise its Tanglish scores on replies from other writers?
+
+**Why it might work.** Our Tanglish training replies are synthetic and use one
+writer's spellings ("maatten", "kattiduren"). Real comments spell the same words
+many ways ("maaten", "katturen"). Continued pretraining with the masked-word
+objective MuRIL was built with (hide 15% of word pieces, predict them) exposes
+the model to those spellings without needing labels. This is domain-adaptive
+pretraining (Gururangan et al., 2020).
+
+**Data.** Tamil-English YouTube comments from DravidianCodeMix (Chakravarthi et
+al., 2022; [Zenodo record 4750858](https://zenodo.org/record/4750858),
+CC BY 4.0). Labels are ignored. Only comments mostly in Latin letters with 3 to
+60 words are kept, duplicates and any text equal to one of our replies are
+dropped, and 12,000 are drawn at random (seed 13), plus 500 more held out. The
+data is downloaded during the run and not committed.
+
+**Step 1, adaptation** (`src/adapt.py`): 1 pass over the 12,000 comments,
+learning rate 5e-5 with 10% warm-up, batch 32, at most 64 word pieces, word
+embeddings frozen (as in our fine-tuning). The masked-word loss on the 500
+held-out comments is measured before and after, to confirm the model adapted.
+
+**Step 2, fine-tuning**: exactly the settings of the reported MuRIL run (6
+epochs, learning rate 5e-5, batch 16, word embeddings frozen, seeds 13, 21 and
+42, best epoch picked on validation), starting from the adapted model.
+
+**Reference** (reported run 50966867224, MuRIL alone, mean ± std over seeds):
+
+| Test set | Tanglish | All languages |
+| --- | --- | --- |
+| ChatGPT's replies | 0.816 ± 0.024 | 0.870 ± 0.011 |
+| Gemini's replies | 0.771 ± 0.042 | 0.841 ± 0.020 |
+
+**What counts as a gain.** Tanglish macro F1 higher on both the ChatGPT and
+the Gemini sets by more than that set's reference standard deviation, and the
+all-language macro F1 not lower by more than its standard deviation on either.
+Anything else is reported as no clear effect. Runs on GitHub's CPUs are not
+exactly repeatable, so smaller differences are noise.
+
+**What it does not decide.** Whether the adapted model replaces the current one
+is decided on the choosing set (`data/test_human.txt`), not on these test sets.
+
+**Not in this experiment.** Hinglish. It is already the stronger of the two
+code-mixed languages, and the large real Hinglish corpus (L3Cube-HingCorpus,
+52.9M tweets) needs a separate download and sampling plan.
+
+**Result.** Pending.

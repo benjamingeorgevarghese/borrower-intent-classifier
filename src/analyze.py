@@ -41,8 +41,9 @@ def models_for(test_set: str) -> Dict[str, Dict]:
         if "try" in path.stem:
             continue
         runs = (load(path) or {}).get("runs") or []
-        for name, pick in (("Fine-tuned alone", lambda r: r.get(test_set)),
-                           ("Ensemble", lambda r: (r.get("ensemble") or {}).get(test_set))):
+        variant = "" if path.stem == "finetune_muril-base-cased" else f" ({path.stem.replace('finetune_', '')})"
+        for name, pick in ((f"Fine-tuned alone{variant}", lambda r: r.get(test_set)),
+                           (f"Ensemble{variant}", lambda r: (r.get("ensemble") or {}).get(test_set))):
             parts = [pick(r) for r in runs if pick(r)]
             if not parts:
                 continue
