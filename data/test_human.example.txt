@@ -1,8 +1,18 @@
-# Copy this file to data/test_human.txt and type real-style replies, one per line:
-#   label | lang | reply
-# Labels: promise_to_pay, already_paid, financial_hardship, refuses_to_pay,
-#         dispute, wrong_person, call_back_later, asks_for_details (rules in LABELS.md)
+# Your own replies: the "choosing set". Used to pick between MuRIL alone and the
+# combination, and to set the "unclear" cut-off. ChatGPT's and Gemini's sets stay
+# the final exam and are never used for a choice.
+#
+# Easiest from a phone: paste your replies into the Claude chat in any format,
+# grouped by label, and Claude turns them into data/test_human.txt.
+# Or create data/test_human.txt on GitHub (Add file -> Create new file) with
+# one reply per line:   label | lang | reply
+#
+# Aim for at least 3 replies per label in each language (8 x 3 x 3 = 72 lines).
+# Write them the way people really text or speak. Don't look at the training data.
+#
+# Labels (full rules in LABELS.md; when a reply fits two, the first in this list wins):
+#   wrong_person, dispute, already_paid, promise_to_pay, refuses_to_pay,
+#   financial_hardship, asks_for_details, call_back_later
 # Languages: en, hinglish, tanglish
-# Write them the way people really type. Don't look at the training data first.
 promise_to_pay | tanglish | salary vandhadhum kattiduren sir
 wrong_person | hinglish | aap galat number pe call kar rahe ho
