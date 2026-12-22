@@ -22,7 +22,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   train:
@@ -94,6 +94,16 @@ jobs:
                             "challenge_mistakes": run["challenge"]["mistakes"][:20]}
                   print(f"::notice title={f.stem} seed {run['seed']}::{json.dumps(detail, ensure_ascii=False)}")
           PY
+
+      - name: Save the scores to the repo
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/*.json
+          git reset -q results/smoke.json 2>/dev/null || true
+          git commit -m "Scores from Train run ${{ github.run_id }}" || exit 0
+          git pull --rebase -q && git push
 
       - uses: actions/upload-artifact@v4
         if: always()

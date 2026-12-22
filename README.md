@@ -115,6 +115,12 @@ Fine-tuning:
 - **Colab:** open [notebooks/train_colab.ipynb](notebooks/train_colab.ipynb)
   on a free T4 GPU. It can also publish the model to Hugging Face.
 
+Everything can also be started from a phone, in the GitHub app or a browser:
+
+1. Add the `GROQ_API_KEY` secret (and `HF_TOKEN` to publish): repo **Settings → Secrets and variables → Actions → New repository secret**.
+2. **Actions → Make test set → Run workflow** writes the independent test set, scores the baseline on it and commits it.
+3. **Actions → Train → Run workflow** fine-tunes, scores every test set and commits the scores to `results/`. Fill in `hub_repo` to publish the best run to Hugging Face.
+
 Label replies with a trained model:
 
 ```bash

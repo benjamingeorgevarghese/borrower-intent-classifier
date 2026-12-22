@@ -1,0 +1,72 @@
+name: Make test set
+
+# Writes an independent test set with other models through Groq, scores the
+# TF-IDF baseline on it, and commits data/test_groq.jsonl. After this, the
+# Train workflow scores the fine-tuned model on it too.
+# Needs the GROQ_API_KEY repository secret. Run from Actions -> Make test set.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Models that write the replies, space-separated (Groq model ids)
+        default: "llama-3.3-70b-versatile openai/gpt-oss-120b"
+      check_with:
+        description: Model that labels every reply without seeing the intended label; only agreements are kept. Empty to skip.
+        default: "openai/gpt-oss-120b"
+      per_call:
+        description: Replies per label, language and model
+        default: "10"
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install scikit-learn==1.9.1 PyYAML==6.0.5 numpy==2.4.6
+
+      - name: Write the test set
+        env:
+          MODELS: ${{ inputs.models }}
+          CHECK_WITH: ${{ inputs.check_with }}
+          PER_CALL: ${{ inputs.per_call }}
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::error title=Missing secret::Add GROQ_API_KEY under Settings, Secrets and variables, Actions."
+            exit 1
+          fi
+          set +e
+          check=()
+          if [ -n "$CHECK_WITH" ]; then check=(--check-with "$CHECK_WITH"); fi
+          # shellcheck disable=SC2086
+          python src/make_test_set.py --models $MODELS --per-call "$PER_CALL" "${check[@]}" 2>&1 | tee make.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Test set failed::$(tail -c 3000 make.log | tr '\n' ' ')"
+            exit "$status"
+          fi
+          echo "::notice title=Test set::$(grep -E 'agreed|wrote' make.log | tr '\n' ' ')"
+
+      - name: Score the baseline on it
+        run: |
+          python src/baseline.py | tee baseline.log
+          echo "::notice title=Baseline::$(tr '\n' ' ' < baseline.log)"
+
+      - name: Commit the test set
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/test_groq.jsonl results/baseline.json
+          git commit -m "Add the independent test set from Groq models (run ${{ github.run_id }})"
+          git push

@@ -33,7 +33,10 @@ python -m pytest -q
 python src/train.py --smoke      # tiny model, no download
 ```
 
-Full training runs on GitHub (Actions → Train → Run workflow) or in Colab.
+Full training runs on GitHub (Actions → Train → Run workflow) or in Colab. Train commits its scores to
+`results/`. Actions → Make test set builds `data/test_groq.jsonl` with the `GROQ_API_KEY` secret and
+commits it. Both can be started from a phone; workflow logs are not readable through this session's
+proxy, so they report through annotations (`::notice` / `::error`) on the run.
 
 ## Conventions
 
