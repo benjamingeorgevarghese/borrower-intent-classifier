@@ -22,6 +22,7 @@ data and validation set only.
 | TF-IDF + logistic regression (baseline) | 0.838 | 0.770 | 0.788 |
 | Fine-tuned MuRIL | 0.816 ± 0.025 | **0.870 ± 0.011** | 0.841 ± 0.020 |
 | MuRIL + TF-IDF ensemble | **0.860 ± 0.005** | 0.827 ± 0.010 | **0.847 ± 0.014** |
+| Zero-shot mDeBERTa, no training on our data | 0.420 | 0.428 | 0.406 |
 
 Macro F1: the F1 score of each of the eight labels, averaged, so every label
 counts equally. Fine-tuned rows are the mean and standard deviation over three
@@ -32,6 +33,13 @@ and [results/baseline.json](results/baseline.json)).
 The ChatGPT and Gemini sets were written from [a brief](docs/test_set_brief.md) without
 access to the training or challenge data, so they test whether the models learnt
 the task or only Claude's way of writing. Neither was trained or tuned on.
+
+**Is fine-tuning worth it?** An open multilingual model used zero-shot
+([MoritzLaurer/mDeBERTa-v3-base-mnli-xnli](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli),
+given one plain-English description per label, written once and not tuned)
+scores 0.41 to 0.43, and only 0.17 to 0.21 on Tanglish. Fine-tuning on 1,493
+replies roughly doubles that. A large chat model given the label rules is the
+next comparison to run; it needs an API key.
 
 **What the independent sets show:**
 
@@ -67,6 +75,15 @@ replies. The threshold should be set on validation for whichever model is used.
 
 An earlier run with the same settings scored the ensemble at 0.868 on the
 challenge set; this run's 0.860 is within the run-to-run spread.
+
+### Experiments
+
+[docs/experiments.md](docs/experiments.md) records each experiment's plan
+before it runs and its result after. Experiment 1 continued MuRIL's
+pretraining on 12,000 real Tamil-English YouTube comments before fine-tuning.
+The model learnt the text (masked-word loss on unseen comments fell from 7.1
+to 4.0) but its Tanglish scores on the independent sets did not rise, so by
+the rule set in advance it was not adopted.
 
 ### What did not work first
 
