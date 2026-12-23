@@ -1,8 +1,8 @@
 """One way to load a classifier, shared by the API, the agent demo and predict.py.
 
     clf = load_classifier()            # TF-IDF baseline, trained from data/train.jsonl in a second
-    clf = load_classifier("model")     # a folder saved by train.py --save-dir (MuRIL, plus the
-                                       # TF-IDF ensemble when tfidf.joblib is in the folder)
+    clf = load_classifier("model")     # a folder saved by train.py --save-dir: MuRIL averaged with TF-IDF
+    clf = load_classifier("name/repo") # the same folder, downloaded from Hugging Face
     clf.predict_proba(["salary aate hi bhar dunga"])   # rows of probabilities, LABELS order
 """
 import json
@@ -15,6 +15,16 @@ from build_dataset import LABELS, ROOT
 
 MIN_CONFIDENCE = 0.6           # default cut-off below which a reply is "unclear"
 ENSEMBLE_MIN_CONFIDENCE = 0.5  # MuRIL + TF-IDF, the chosen model: Decision 1 in docs/experiments.md
+
+
+TFIDF_TRAIN_FILE = "tfidf_train.jsonl"  # saved next to the weights by train.py
+
+
+def fit_tfidf(path: Path):
+    from baseline import make_model
+    from evaluate import load_jsonl
+    rows = load_jsonl(path)
+    return make_model().fit([r["text"] for r in rows], [r["label"] for r in rows])
 
 
 class Classifier:
@@ -53,10 +63,7 @@ class TfidfClassifier(Classifier):
 
     def __init__(self, model=None):
         if model is None:
-            from baseline import make_model
-            from evaluate import load_jsonl
-            rows = load_jsonl(ROOT / "data" / "train.jsonl")
-            model = make_model().fit([r["text"] for r in rows], [r["label"] for r in rows])
+            model = fit_tfidf(ROOT / "data" / "train.jsonl")
         self.model = model
 
     def predict_proba(self, texts: Sequence[str]) -> np.ndarray:
@@ -64,9 +71,12 @@ class TfidfClassifier(Classifier):
 
 
 class FineTunedClassifier(Classifier):
-    """A saved transformer, averaged with the saved TF-IDF model when the folder has one."""
+    """A saved transformer, averaged with TF-IDF when the folder has an ensemble.json.
 
-    def __init__(self, folder: str, max_len: int = 64):
+    The TF-IDF half is trained again from the replies saved with the model, which takes about a second. A saved
+    scikit-learn model would be a pickle: it can run code when opened, and may not open in another version."""
+
+    def __init__(self, folder: str, max_len: int = 64, name: Optional[str] = None):
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         self.torch = torch
@@ -78,12 +88,13 @@ class FineTunedClassifier(Classifier):
             raise ValueError(f"model labels {saved} do not match {LABELS}")
         self.tfidf, self.weight = None, 1.0
         path = Path(folder)
-        if (path / "ensemble.json").exists() and (path / "tfidf.joblib").exists():
-            import joblib
-            self.tfidf = joblib.load(path / "tfidf.joblib")
+        if (path / "ensemble.json").exists():
+            if not (path / TFIDF_TRAIN_FILE).exists():     # never fall back to half a model without saying so
+                raise ValueError(f"{folder} has ensemble.json but no {TFIDF_TRAIN_FILE}; save the model again")
+            self.tfidf = fit_tfidf(path / TFIDF_TRAIN_FILE)
             self.weight = float(json.loads((path / "ensemble.json").read_text())["weight_on_finetuned"])
             self.min_confidence = ENSEMBLE_MIN_CONFIDENCE
-        self.name = f"{self.model.config.name_or_path or 'fine-tuned'}" + (" + tfidf" if self.tfidf else "")
+        self.name = f"{name or self.model.config.name_or_path or 'fine-tuned'}" + (" + tfidf" if self.tfidf else "")
 
     def predict_proba(self, texts: Sequence[str]) -> np.ndarray:
         with self.torch.no_grad():
@@ -96,5 +107,11 @@ class FineTunedClassifier(Classifier):
         return probs
 
 
-def load_classifier(folder: Optional[str] = None) -> Classifier:
-    return FineTunedClassifier(folder) if folder else TfidfClassifier()
+def load_classifier(source: Optional[str] = None) -> Classifier:
+    """`source` is a saved folder or a Hugging Face repo id; without one, the TF-IDF baseline."""
+    if not source:
+        return TfidfClassifier()
+    if Path(source).is_dir():
+        return FineTunedClassifier(source)
+    from huggingface_hub import snapshot_download
+    return FineTunedClassifier(snapshot_download(source), name=source)

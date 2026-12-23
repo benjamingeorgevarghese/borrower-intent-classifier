@@ -187,14 +187,18 @@ Everything can also be started from a phone, in the GitHub app or a browser:
 
 1. Add the `GROQ_API_KEY` secret (and `HF_TOKEN` to publish): repo **Settings → Secrets and variables → Actions → New repository secret**.
 2. **Actions → Make test set → Run workflow** writes the independent test set, scores the baseline on it and commits it.
-3. **Actions → Train → Run workflow** fine-tunes, scores every test set and commits the scores to `results/`. Fill in `hub_repo` to publish the best run to Hugging Face.
+3. **Actions → Train → Run workflow** fine-tunes, scores every test set and commits the scores to `results/`. Fill in `hub_repo` to publish the run with the best validation score (of MuRIL + TF-IDF, the chosen model) to Hugging Face.
 
 Label replies with a trained model:
 
 ```bash
 python src/predict.py --model model "salary aate hi bhar dunga" "already kattiten sir"
+python src/predict.py --model yourname/your-repo "wrong number"   # a published model
 python src/predict.py "wrong number"   # no --model: the TF-IDF baseline
 ```
+
+A saved model is a folder with MuRIL's weights and `tfidf_train.jsonl`, the replies the TF-IDF half is trained on again
+when the model loads (about a second). Loading only the weights with `AutoModel` gives MuRIL alone, not the chosen model.
 
 ## Serve it: HTTP API and Docker
 
@@ -204,7 +208,7 @@ threshold), the confidence and all eight probabilities.
 
 ```bash
 uvicorn api:app --app-dir src            # TF-IDF baseline, no download
-MODEL_DIR=model uvicorn api:app --app-dir src   # a folder saved by train.py --save-dir
+MODEL_DIR=model uvicorn api:app --app-dir src   # a folder saved by train.py --save-dir, or a Hugging Face repo id
 
 curl -X POST localhost:8000/predict -H 'Content-Type: application/json' \
      -d '{"texts": ["salary aate hi bhar dunga", "wrong number"]}'
