@@ -1,0 +1,94 @@
+{
+  "model": "tfidf-baseline",
+  "threshold": 0.6,
+  "synthetic_roleplay": {
+    "rows": 24,
+    "macro_f1": 0.783,
+    "macro_f1_by_lang": {
+      "en": 0.6667,
+      "hinglish": 1.0,
+      "tanglish": 0.5417
+    },
+    "changed": 0,
+    "accepted": 16,
+    "accepted_errors": 0,
+    "false_promises": 0,
+    "coverage": 0.6667,
+    "accepted_accuracy": 1.0
+  },
+  "clean": {
+    "rows": 1008,
+    "macro_f1": 0.7784,
+    "macro_f1_by_lang": {
+      "en": 0.7923,
+      "hinglish": 0.7804,
+      "tanglish": 0.7618
+    },
+    "changed": 0,
+    "accepted": 567,
+    "accepted_errors": 35,
+    "false_promises": 4,
+    "coverage": 0.5625,
+    "accepted_accuracy": 0.9383
+  },
+  "unpunctuated": {
+    "rows": 1008,
+    "macro_f1": 0.7784,
+    "macro_f1_by_lang": {
+      "en": 0.7922,
+      "hinglish": 0.7804,
+      "tanglish": 0.7618
+    },
+    "changed": 210,
+    "accepted": 566,
+    "accepted_errors": 35,
+    "false_promises": 4,
+    "coverage": 0.5615,
+    "accepted_accuracy": 0.9382
+  },
+  "disfluent": {
+    "rows": 1008,
+    "macro_f1": 0.7735,
+    "macro_f1_by_lang": {
+      "en": 0.8157,
+      "hinglish": 0.771,
+      "tanglish": 0.7329
+    },
+    "changed": 1008,
+    "accepted": 540,
+    "accepted_errors": 33,
+    "false_promises": 2,
+    "coverage": 0.5357,
+    "accepted_accuracy": 0.9389
+  },
+  "join_words": {
+    "rows": 1008,
+    "macro_f1": 0.7592,
+    "macro_f1_by_lang": {
+      "en": 0.7718,
+      "hinglish": 0.7499,
+      "tanglish": 0.7538
+    },
+    "changed": 1008,
+    "accepted": 549,
+    "accepted_errors": 42,
+    "false_promises": 4,
+    "coverage": 0.5446,
+    "accepted_accuracy": 0.9235
+  },
+  "drop_one": {
+    "rows": 1008,
+    "macro_f1": 0.7511,
+    "macro_f1_by_lang": {
+      "en": 0.7637,
+      "hinglish": 0.7494,
+      "tanglish": 0.7375
+    },
+    "changed": 1008,
+    "accepted": 547,
+    "accepted_errors": 48,
+    "false_promises": 6,
+    "coverage": 0.5427,
+    "accepted_accuracy": 0.9122
+  }
+}

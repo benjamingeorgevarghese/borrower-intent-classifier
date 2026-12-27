@@ -270,3 +270,24 @@ download; `--model <folder>` uses a trained model instead. Money questions
 - Latin letters only. Devanagari and Tamil script are out of scope for now.
 - One label per reply. Replies with two intents are resolved by the tie-break
   order, which suits an agent but loses information.
+
+## Simulated transcript errors
+
+Run `python src/stress.py` for the baseline or `python src/stress.py --model model`
+for a saved ensemble. Train also includes the ensemble report in its results
+artifact. Leave hub_repo empty for an evaluation-only run before publication.
+
+The test compares the same 1,008 synthetic ChatGPT and Gemini replies under
+four separate changes. It removes punctuation and lowercases, adds a hesitation
+and repeats the first word, merges a word pair, or deletes one word. Each
+score compares the prediction to the original intended meaning, even when a
+lost word such as "not" makes that meaning impossible to recover.
+
+Macro F1 uses every top prediction. Coverage, accepted errors and false
+promises use the model's confidence cutoff. A false promise means a reply
+with another gold label was accepted as a promise to pay.
+
+The 24 additional [synthetic role-play examples](data/roleplay.txt) cover
+each language and intent once. These are diagnostic examples with related
+scenarios across languages. Neither test measures real speech recognition
+quality or validates performance on human conversations.
