@@ -291,3 +291,11 @@ The 24 additional [synthetic role-play examples](data/roleplay.txt) cover
 each language and intent once. These are diagnostic examples with related
 scenarios across languages. Neither test measures real speech recognition
 quality or validates performance on human conversations.
+
+## Interactive demo
+
+Run `uvicorn api:app --app-dir src` and open http://127.0.0.1:8000/.
+The default is TF-IDF. For the ensemble, extract the evaluated-ensemble
+artifact into model/ and run `MODEL_DIR=model uvicorn api:app --app-dir src`.
+Use fictional text only. The page shows the active model, top three scores,
+confidence cutoff and inference time. It performs no account actions.

@@ -40,3 +40,10 @@ def test_low_confidence_is_unclear(monkeypatch):
     with TestClient(api.app) as c:
         pred = c.post("/predict", json={"texts": ["hmm ok"]}).json()["predictions"][0]
     assert pred["label"] == "unclear" and pred["top_label"] in LABELS
+
+
+def test_demo(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "text/html" in page.headers["content-type"]
+    assert "fetch('/predict'" in page.text
