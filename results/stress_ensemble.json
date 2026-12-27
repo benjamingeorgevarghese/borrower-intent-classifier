@@ -1,0 +1,94 @@
+{
+  "model": "model + tfidf",
+  "threshold": 0.5,
+  "synthetic_roleplay": {
+    "rows": 24,
+    "macro_f1": 0.7946,
+    "macro_f1_by_lang": {
+      "en": 0.6875,
+      "hinglish": 1.0,
+      "tanglish": 0.5208
+    },
+    "changed": 0,
+    "accepted": 18,
+    "accepted_errors": 2,
+    "false_promises": 0,
+    "coverage": 0.75,
+    "accepted_accuracy": 0.8889
+  },
+  "clean": {
+    "rows": 1008,
+    "macro_f1": 0.8681,
+    "macro_f1_by_lang": {
+      "en": 0.9203,
+      "hinglish": 0.8716,
+      "tanglish": 0.8096
+    },
+    "changed": 0,
+    "accepted": 641,
+    "accepted_errors": 22,
+    "false_promises": 1,
+    "coverage": 0.6359,
+    "accepted_accuracy": 0.9657
+  },
+  "unpunctuated": {
+    "rows": 1008,
+    "macro_f1": 0.867,
+    "macro_f1_by_lang": {
+      "en": 0.9172,
+      "hinglish": 0.8716,
+      "tanglish": 0.8096
+    },
+    "changed": 210,
+    "accepted": 641,
+    "accepted_errors": 22,
+    "false_promises": 1,
+    "coverage": 0.6359,
+    "accepted_accuracy": 0.9657
+  },
+  "disfluent": {
+    "rows": 1008,
+    "macro_f1": 0.862,
+    "macro_f1_by_lang": {
+      "en": 0.9231,
+      "hinglish": 0.8641,
+      "tanglish": 0.7963
+    },
+    "changed": 1008,
+    "accepted": 608,
+    "accepted_errors": 21,
+    "false_promises": 1,
+    "coverage": 0.6032,
+    "accepted_accuracy": 0.9655
+  },
+  "join_words": {
+    "rows": 1008,
+    "macro_f1": 0.8339,
+    "macro_f1_by_lang": {
+      "en": 0.8884,
+      "hinglish": 0.8243,
+      "tanglish": 0.788
+    },
+    "changed": 1008,
+    "accepted": 596,
+    "accepted_errors": 27,
+    "false_promises": 1,
+    "coverage": 0.5913,
+    "accepted_accuracy": 0.9547
+  },
+  "drop_one": {
+    "rows": 1008,
+    "macro_f1": 0.8493,
+    "macro_f1_by_lang": {
+      "en": 0.8904,
+      "hinglish": 0.8392,
+      "tanglish": 0.8169
+    },
+    "changed": 1008,
+    "accepted": 591,
+    "accepted_errors": 28,
+    "false_promises": 2,
+    "coverage": 0.5863,
+    "accepted_accuracy": 0.9526
+  }
+}

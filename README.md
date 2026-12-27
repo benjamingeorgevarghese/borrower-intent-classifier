@@ -299,3 +299,21 @@ The default is TF-IDF. For the ensemble, extract the evaluated-ensemble
 artifact into model/ and run `MODEL_DIR=model uvicorn api:app --app-dir src`.
 Use fictional text only. The page shows the active model, top three scores,
 confidence cutoff and inference time. It performs no account actions.
+
+### Evaluated ensemble
+
+[Training run 52154561678](https://github.com/benjamingeorgevarghese/borrower-intent-classifier/actions/runs/52154561678)
+selected one checkpoint by validation score. Its [stress report](results/stress_ensemble.json)
+uses a 0.5 cutoff. The earlier three-seed comparison above describes a separate run.
+
+| Simulated condition | Macro F1 | Accepted out of 1,008 | Errors among accepted | False promises |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.868 | 641 | 22 | 1 |
+| Lowercase without punctuation | 0.867 | 641 | 22 | 1 |
+| Hesitation and repetition | 0.862 | 608 | 21 | 1 |
+| Two words joined | 0.834 | 596 | 27 | 1 |
+| One word missing | 0.849 | 591 | 28 | 2 |
+
+The model accepted 18 of 24 additional role-play replies and got two of those
+wrong. Confirm payment commitments explicitly. These synthetic tests do not
+establish performance on real calls.
