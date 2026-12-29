@@ -89,3 +89,10 @@ def predict(request: PredictRequest) -> PredictResponse:
         milliseconds=elapsed,
         predictions=[Prediction(text=t, **r) for t, r in zip(texts, results)],
     )
+
+
+@app.get("/", include_in_schema=False)
+def demo():
+    from pathlib import Path
+    from fastapi.responses import FileResponse
+    return FileResponse(Path(__file__).with_name("demo.html"))

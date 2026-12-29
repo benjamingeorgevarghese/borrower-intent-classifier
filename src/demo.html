@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borrower intent · Interactive demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#182e2d;font:16px/1.5 system-ui}
+main{max-width:1040px;margin:6vh auto;padding:24px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd5cf;padding-bottom:18px}b{color:#00695a}small,footer{color:#536663}
+h1{font:normal clamp(36px,5vw,60px)/1.1 Georgia;margin:50px 0 12px;letter-spacing:-.04em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:32px 0}article{background:white;padding:26px;border:1px solid #dce2df;border-radius:18px}
+textarea{width:100%;resize:vertical;font:20px/1.5 system-ui;background:#f8faf8;padding:16px;border:1px solid #ccd5cf;border-radius:10px;margin:16px 0}
+button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #ccd5cf;padding:7px 12px;border-radius:22px;margin:5px 4px 5px 0}
+button:hover{background:#e0f4ec}button[type=submit]{display:block;background:#00695a;color:white;width:100%;margin-top:25px;padding:13px;font-weight:600}button:disabled{opacity:.6}
+h2{margin:12px 0;font-size:29px}progress{width:100%;accent-color:#00876d;height:12px;display:block;margin:6px 0 18px}footer{font-size:14px}
+@media(max-width:740px){section{grid-template-columns:1fr}main{margin:0;padding:16px}article{padding:18px}}
+</style>
+<main>
+<header><strong>Borrower intent classifier</strong><small id="model">Connecting…</small></header>
+<h1>What did the borrower mean?</h1>
+Try a reply to an EMI reminder in English, Hinglish or Tanglish.
+<section>
+<article><form>
+<label for="reply"><b>Borrower reply</b></label>
+<textarea id="reply" rows="4" maxlength="500" required>I already paid yesterday, please check again</textarea>
+<small>Try an example</small><br>
+<button type="button">English</button><button type="button">Hinglish</button><button type="button">Tanglish</button>
+<button type="submit">Classify reply →</button>
+</form></article>
+<article aria-live="polite"><b>Predicted intent</b><h2 id="intent">Waiting for a reply</h2>
+<p id="note"></p><div id="scores"></div><small id="stats"></small></article>
+</section>
+<footer>Research demo · Use fictional replies only. No messages are sent to borrowers and no account records are changed.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), form=document.querySelector('form'), reply=el('reply')
+const samples=[reply.value,'Salary aate hi bhar dunga','Ippo kaasu illa konjam time kudunga']
+const title=s=>s.replaceAll('_',' ').replace(/^./,x=>x.toUpperCase())
+const percent=x=>(x*100).toFixed(1)+'%'
+let version=0
+reply.oninput=()=>{version++;el('intent').textContent='Ready to classify';for(const id of ['scores','note','stats'])el(id).replaceChildren()}
+document.querySelectorAll('button[type=button]').forEach((button,i)=>button.onclick=()=>{
+ reply.value=samples[i];form.requestSubmit()
+})
+form.onsubmit=async event=>{
+ event.preventDefault();reply.oninput()
+ if(!reply.value.trim()){reply.focus();return}
+ const current=version
+ el('intent').textContent='Classifying…'
+ try{
+ const res=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texts:[reply.value]})})
+ if(!res.ok)throw Error()
+ const data=await res.json()
+ if(current!==version)return
+ const p=data.predictions[0]
+ el('model').textContent=data.model
+ el('intent').textContent=title(p.label)
+ el('note').textContent=p.label==='unclear'?'Below the confidence cutoff. Ask for clarification.':
+ ['dispute','refuses_to_pay','financial_hardship'].includes(p.label)?'Refer to a person for review.':'Confirm the interpretation before taking action.'
+ for(const [label,value] of Object.entries(p.probabilities).sort((a,b)=>b[1]-a[1]).slice(0,3)){
+ const row=document.createElement('div'),bar=document.createElement('progress')
+ row.className='line';row.append(title(label),Object.assign(document.createElement('strong'),{textContent:percent(value)}))
+ bar.value=value;bar.setAttribute('aria-label',title(label));el('scores').append(row,bar)
+ }
+ el('stats').textContent='Confidence cutoff '+percent(data.min_confidence)+' · '+data.milliseconds+' ms'
+ }catch{if(current===version){el('intent').textContent='Prediction unavailable';el('model').textContent='Check the API and retry'}}
+}
+form.requestSubmit()
+</script>
+</html>

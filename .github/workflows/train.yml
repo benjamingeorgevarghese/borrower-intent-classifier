@@ -68,12 +68,23 @@ jobs:
           extra=()
           if [ -n "$HUB_REPO" ]; then extra=(--push-to-hub "$HUB_REPO"); fi
           # shellcheck disable=SC2086
-          python src/train.py --model "$MODEL" --epochs "$EPOCHS" --lr "$LR" --seeds $SEEDS "${extra[@]}" 2>&1 | tee train.log
+          python src/train.py --save-dir model --model "$MODEL" --epochs "$EPOCHS" --lr "$LR" --seeds $SEEDS "${extra[@]}" 2>&1 | tee train.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             echo "::error title=Training failed::$(tail -c 4000 train.log | tr '\n' ' ')"
             exit "$status"
           fi
+
+      - name: Evaluate simulated transcript errors on the saved ensemble
+        run: python src/stress.py --model model > results/stress_ensemble.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: evaluated-ensemble
+          path: model/
+          retention-days: 14
+          compression-level: 0
+
 
       - name: Report scores
         if: always()

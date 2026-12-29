@@ -270,3 +270,50 @@ download; `--model <folder>` uses a trained model instead. Money questions
 - Latin letters only. Devanagari and Tamil script are out of scope for now.
 - One label per reply. Replies with two intents are resolved by the tie-break
   order, which suits an agent but loses information.
+
+## Simulated transcript errors
+
+Run `python src/stress.py` for the baseline or `python src/stress.py --model model`
+for a saved ensemble. Train also includes the ensemble report in its results
+artifact. Leave hub_repo empty for an evaluation-only run before publication.
+
+The test compares the same 1,008 synthetic ChatGPT and Gemini replies under
+four separate changes. It removes punctuation and lowercases, adds a hesitation
+and repeats the first word, merges a word pair, or deletes one word. Each
+score compares the prediction to the original intended meaning, even when a
+lost word such as "not" makes that meaning impossible to recover.
+
+Macro F1 uses every top prediction. Coverage, accepted errors and false
+promises use the model's confidence cutoff. A false promise means a reply
+with another gold label was accepted as a promise to pay.
+
+The 24 additional [synthetic role-play examples](data/roleplay.txt) cover
+each language and intent once. These are diagnostic examples with related
+scenarios across languages. Neither test measures real speech recognition
+quality or validates performance on human conversations.
+
+## Interactive demo
+
+Run `uvicorn api:app --app-dir src` and open http://127.0.0.1:8000/.
+The default is TF-IDF. For the ensemble, extract the evaluated-ensemble
+artifact into model/ and run `MODEL_DIR=model uvicorn api:app --app-dir src`.
+Use fictional text only. The page shows the active model, top three scores,
+confidence cutoff and inference time. It performs no account actions.
+
+### Evaluated ensemble
+
+[Training run 52154561678](https://github.com/benjamingeorgevarghese/borrower-intent-classifier/actions/runs/52154561678)
+selected one checkpoint by validation score. Its [stress report](results/stress_ensemble.json)
+uses a 0.5 cutoff. The earlier three-seed comparison above describes a separate run.
+
+| Simulated condition | Macro F1 | Accepted out of 1,008 | Errors among accepted | False promises |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0.868 | 641 | 22 | 1 |
+| Lowercase without punctuation | 0.867 | 641 | 22 | 1 |
+| Hesitation and repetition | 0.862 | 608 | 21 | 1 |
+| Two words joined | 0.834 | 596 | 27 | 1 |
+| One word missing | 0.849 | 591 | 28 | 2 |
+
+The model accepted 18 of 24 additional role-play replies and got two of those
+wrong. Confirm payment commitments explicitly. These synthetic tests do not
+establish performance on real calls.

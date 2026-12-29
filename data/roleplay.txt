@@ -1,0 +1,25 @@
+# Synthetic role-play only. Written for evaluation after model development.
+promise_to_pay | en | Can't do it today sorry I mean Friday when my shift ends I'll transfer it
+promise_to_pay | hinglish | abhi nahi ji haan parso duty ke baad bhar dungi
+promise_to_pay | tanglish | inniku mudiyathu aana friday shift mudinja udane katturen
+already_paid | en | Your app froze but I've paid it and the receipt is in my inbox
+already_paid | hinglish | app atak gaya tha ji par bhar diya receipt bhi aa gayi
+already_paid | tanglish | app hang aachu aana kaasu kattiten receipt um vanthuruchu
+financial_hardship | en | I was going to pay Friday but they cut my hours and now I can't
+financial_hardship | hinglish | friday bola tha lekin naukri chali gayi ab paise nahi hain
+financial_hardship | tanglish | friday nu sonnen aana vela pochu ippo kaasu illa
+refuses_to_pay | en | I could pay the full amount right now but I won't
+refuses_to_pay | hinglish | paise hain mere paas phir bhi nahi bharunga bas
+refuses_to_pay | tanglish | account la kaasu irukku aana naan katta maaten avlo thaan
+dispute | en | Yes this is my account but that late fee is wrong I paid on time
+dispute | hinglish | haan loan mera hai par late fee galat hai time par diya tha
+dispute | tanglish | loan ennodathu thaan aana late fee thappu correct time ku kattiten
+wrong_person | en | That's my dad's loan I'm his daughter he left his phone here
+wrong_person | hinglish | papa ka loan hai main unki beti hoon phone ghar pe hai
+wrong_person | tanglish | appa loan idhu naan avaru ponnu phone veetla irukku
+call_back_later | en | Hang on no sorry they're boarding us now try me after landing
+call_back_later | hinglish | ek minute nahi boarding shuru ho gayi utarne ke baad call karo
+call_back_later | tanglish | oru nimisham illa boarding aarambichachu land aanathum koopdunga
+asks_for_details | en | Before I say yes could you read out the exact balance again
+asks_for_details | hinglish | haan bolne se pehle exact kitna baaki hai bataoge
+asks_for_details | tanglish | seri nu solrathukku munnaadi balance evlo nu sollunga
