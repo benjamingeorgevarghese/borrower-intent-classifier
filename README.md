@@ -1,5 +1,9 @@
 # Borrower intent classifier
 
+[Try the live demo](https://huggingface.co/spaces/BenjaminGV/borrower-intent-classifier) · [Download the evaluated model](https://huggingface.co/BenjaminGV/borrower-intent-classifier)
+
+Use fictional replies only. The Space runs in your browser. Start with TF-IDF or select **Load MuRIL + TF-IDF** for the full ensemble (about 970 MB). All evaluation data is synthetic.
+
 A small fine-tuned model that reads a borrower's reply to an EMI reminder and
 says what they mean: will pay, already paid, can't pay, refuses, disputes the
 amount, wrong person, call back later, or a question. It works on English,
@@ -295,8 +299,8 @@ quality or validates performance on human conversations.
 ## Interactive demo
 
 Run `uvicorn api:app --app-dir src` and open http://127.0.0.1:8000/.
-The default is TF-IDF. For the ensemble, extract the evaluated-ensemble
-artifact into model/ and run `MODEL_DIR=model uvicorn api:app --app-dir src`.
+The default is TF-IDF. To run the published MuRIL + TF-IDF ensemble locally, use
+`MODEL_DIR=BenjaminGV/borrower-intent-classifier uvicorn api:app --app-dir src`.
 Use fictional text only. The page shows the active model, top three scores,
 confidence cutoff and inference time. It performs no account actions.
 
